@@ -1,0 +1,528 @@
+[
+    {
+        "name": "InventoryMetricsService",
+        "package": "com.gradlemedium206.inventory.service",
+        "type": "service",
+        "description": "Service for collecting and providing inventory metrics for monitoring and analytics using Micrometer",
+        "dependencies": ["io.micrometer.core.instrument.MeterRegistry", "com.gradlemedium206.inventory.repository.InventoryRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "meterRegistry",
+                "type": "MeterRegistry",
+                "description": "Micrometer meter registry for metrics collection"
+            },
+            {
+                "name": "inventoryRepository",
+                "type": "InventoryRepository",
+                "description": "Repository for inventory data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "recordInventoryCount",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "count",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Record inventory count metrics"
+            },
+            {
+                "name": "recordStockMovement",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "movementType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Record stock movement metrics"
+            },
+            {
+                "name": "getTotalInventoryValue",
+                "returnType": "Double",
+                "parameters": [],
+                "description": "Get total inventory value metric"
+            }
+        ]
+    },
+    {
+        "name": "InventoryRepository",
+        "package": "com.gradlemedium206.inventory.repository",
+        "type": "repository",
+        "description": "JPA repository for inventory entity operations including stock level queries and inventory data persistence",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Inventory"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "Optional<Inventory>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find inventory by product ID"
+            },
+            {
+                "name": "findByAvailableQuantityLessThan",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Find inventories with available quantity less than specified"
+            },
+            {
+                "name": "findByLastUpdatedAfter",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "lastUpdated",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find inventories updated after specified date"
+            }
+        ]
+    },
+    {
+        "name": "StockRepository",
+        "package": "com.gradlemedium206.inventory.repository",
+        "type": "repository",
+        "description": "JPA repository for stock entity operations including stock queries and stock data persistence",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Stock"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "Optional<Stock>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find stock by product ID"
+            },
+            {
+                "name": "findByCurrentQuantityLessThanReorderPoint",
+                "returnType": "List<Stock>",
+                "parameters": [],
+                "description": "Find stocks that need reordering"
+            },
+            {
+                "name": "findByWarehouseId",
+                "returnType": "List<Stock>",
+                "parameters": [
+                    {
+                        "name": "warehouseId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find stocks by warehouse ID"
+            }
+        ]
+    },
+    {
+        "name": "StockMovementRepository",
+        "package": "com.gradlemedium206.inventory.repository",
+        "type": "repository",
+        "description": "JPA repository for stock movement entity operations including movement history and audit trails",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.StockMovement"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<StockMovement>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find stock movements by product ID"
+            },
+            {
+                "name": "findByProductIdAndMovementDateBetween",
+                "returnType": "List<StockMovement>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find stock movements by product ID within date range"
+            },
+            {
+                "name": "findByMovementType",
+                "returnType": "List<StockMovement>",
+                "parameters": [
+                    {
+                        "name": "movementType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find stock movements by movement type"
+            }
+        ]
+    },
+    {
+        "name": "StockReservationRepository",
+        "package": "com.gradlemedium206.inventory.repository",
+        "type": "repository",
+        "description": "JPA repository for stock reservation entity operations including reservation queries and management",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.StockReservation"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<StockReservation>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find stock reservations by order ID"
+            },
+            {
+                "name": "findByProductId",
+                "returnType": "List<StockReservation>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find stock reservations by product ID"
+            },
+            {
+                "name": "findByExpirationTimeBefore",
+                "returnType": "List<StockReservation>",
+                "parameters": [
+                    {
+                        "name": "expirationTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find expired stock reservations"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<StockReservation>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find stock reservations by status"
+            }
+        ]
+    },
+    {
+        "name": "ReorderRepository",
+        "package": "com.gradlemedium206.inventory.repository",
+        "type": "repository",
+        "description": "JPA repository for reorder entity operations including reorder point management and supplier information",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Reorder"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "Optional<Reorder>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find reorder configuration by product ID"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Reorder>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find reorders by status"
+            },
+            {
+                "name": "findBySupplierId",
+                "returnType": "List<Reorder>",
+                "parameters": [
+                    {
+                        "name": "supplierId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find reorders by supplier ID"
+            }
+        ]
+    },
+    {
+        "name": "WarehouseRepository",
+        "package": "com.gradlemedium206.inventory.repository",
+        "type": "repository",
+        "description": "JPA repository for warehouse entity operations including warehouse information and management",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Warehouse"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<Warehouse>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find warehouse by name"
+            },
+            {
+                "name": "findByLocation",
+                "returnType": "List<Warehouse>",
+                "parameters": [
+                    {
+                        "name": "location",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find warehouses by location"
+            },
+            {
+                "name": "findByActive",
+                "returnType": "List<Warehouse>",
+                "parameters": [
+                    {
+                        "name": "active",
+                        "type": "Boolean"
+                    }
+                ],
+                "description": "Find warehouses by active status"
+            }
+        ]
+    },
+    {
+        "name": "WarehouseInventoryRepository",
+        "package": "com.gradlemedium206.inventory.repository",
+        "type": "repository",
+        "description": "JPA repository for warehouse inventory entity operations including warehouse-specific inventory tracking",
+        "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.WarehouseInventory"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByWarehouseId",
+                "returnType": "List<WarehouseInventory>",
+                "parameters": [
+                    {
+                        "name": "warehouseId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find warehouse inventory by warehouse ID"
+            },
+            {
+                "name": "findByProductId",
+                "returnType": "List<WarehouseInventory>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find warehouse inventory by product ID"
+            },
+            {
+                "name": "findByWarehouseIdAndProductId",
+                "returnType": "Optional<WarehouseInventory>",
+                "parameters": [
+                    {
+                        "name": "warehouseId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find warehouse inventory by warehouse ID and product ID"
+            }
+        ]
+    },
+    {
+        "name": "Inventory",
+        "package": "com.gradlemedium206.inventory.model",
+        "type": "model",
+        "description": "JPA entity representing inventory information including product stock levels, availability, and inventory metadata",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for inventory"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "Integer",
+                "description": "Available quantity in inventory"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Reserved quantity for pending orders"
+            },
+            {
+                "name": "totalQuantity",
+                "type": "Integer",
+                "description": "Total quantity in inventory"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last update timestamp"
+            },
+            {
+                "name": "version",
+                "type": "Long",
+                "description": "Version for optimistic locking"
+            }
+        ],
+        "methods": [
+            {
+                "name": "updateQuantities",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "availableQuantity",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "reservedQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update inventory quantities"
+            },
+            {
+                "name": "calculateTotalQuantity",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Calculate total quantity from available and reserved"
+            }
+        ]
+    },
+    {
+        "name": "Stock",
+        "package": "com.gradlemedium206.inventory.model",
+        "type": "model",
+        "description": "JPA entity representing stock information including current stock levels, reserved stock, and stock thresholds",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for stock"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "warehouseId",
+                "type": "Long",
+                "description": "Warehouse identifier"
+            },
+            {
+                "name": "currentQuantity",
+                "type": "Integer",
+                "description": "Current stock quantity"
+            },
+            {
+                "name": "reorderPoint",
+                "type": "Integer",
+                "description": "Reorder point threshold"
+            },
+            {
+                "name": "maxQuantity",
+                "type": "Integer",
+                "description": "Maximum stock capacity"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "adjustQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "adjustment",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Adjust stock quantity by specified amount"
+            },
+            {
+                "name": "needsReorder",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if stock needs reordering"
+            }
+        ]
+    }
+]

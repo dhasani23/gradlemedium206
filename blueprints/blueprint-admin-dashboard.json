@@ -1,0 +1,247 @@
+{
+    "module": "AdminDashboard",
+    "description": "Administrative dashboard module that provides comprehensive management interfaces for system administrators and business users. This module includes user management interfaces, product catalog administration, inventory monitoring dashboards, order management tools, payment transaction monitoring, system health monitoring, and business analytics reporting. It provides role-based access to different administrative functions and includes real-time monitoring dashboards with metrics and alerts for system performance and business KPIs.",
+    "file_count": 22,
+    "module_path": "admin-dashboard",
+    "internal_dependencies": ["common", "user-management", "product-catalog", "inventory-management", "order-processing", "payment-gateway"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.0.RELEASE",
+        "spring-boot-starter-thymeleaf": "2.0.0.RELEASE",
+        "spring-boot-starter-actuator": "2.0.0.RELEASE",
+        "micrometer-registry-prometheus": "1.0.0"
+    },
+    "classes": [
+        {
+            "name": "AdminDashboardApplication",
+            "package": "com.gradlemedium206.admindashboard",
+            "type": "application",
+            "description": "Main application class for AdminDashboard module with Spring Boot configuration and component scanning",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DashboardController",
+            "package": "com.gradlemedium206.admindashboard.controller",
+            "type": "controller",
+            "description": "Main dashboard controller that provides endpoints for administrative dashboard views and summary statistics",
+            "dependencies": ["com.gradlemedium206.admindashboard.service.DashboardService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserManagementController",
+            "package": "com.gradlemedium206.admindashboard.controller",
+            "type": "controller",
+            "description": "Controller for user management operations including user listing, creation, updates, and role management",
+            "dependencies": ["com.gradlemedium206.admindashboard.service.UserManagementService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductAdminController",
+            "package": "com.gradlemedium206.admindashboard.controller",
+            "type": "controller",
+            "description": "Controller for product catalog administration including product CRUD operations and category management",
+            "dependencies": ["com.gradlemedium206.admindashboard.service.ProductAdminService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryDashboardController",
+            "package": "com.gradlemedium206.admindashboard.controller",
+            "type": "controller",
+            "description": "Controller for inventory monitoring dashboard with stock level alerts and inventory reports",
+            "dependencies": ["com.gradlemedium206.admindashboard.service.InventoryDashboardService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderManagementController",
+            "package": "com.gradlemedium206.admindashboard.controller",
+            "type": "controller",
+            "description": "Controller for order management operations including order tracking, status updates, and order reports",
+            "dependencies": ["com.gradlemedium206.admindashboard.service.OrderManagementService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentMonitoringController",
+            "package": "com.gradlemedium206.admindashboard.controller",
+            "type": "controller",
+            "description": "Controller for payment transaction monitoring and financial reporting dashboards",
+            "dependencies": ["com.gradlemedium206.admindashboard.service.PaymentMonitoringService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemHealthController",
+            "package": "com.gradlemedium206.admindashboard.controller",
+            "type": "controller",
+            "description": "Controller for system health monitoring and performance metrics display",
+            "dependencies": ["com.gradlemedium206.admindashboard.service.SystemHealthService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DashboardService",
+            "package": "com.gradlemedium206.admindashboard.service",
+            "type": "service",
+            "description": "Service layer for dashboard operations providing summary statistics and KPI calculations",
+            "dependencies": ["com.gradlemedium206.admindashboard.repository.DashboardRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserManagementService",
+            "package": "com.gradlemedium206.admindashboard.service",
+            "type": "service",
+            "description": "Service layer for user management operations including user CRUD and role management",
+            "dependencies": ["com.gradlemedium206.usermanagement.service.UserService", "com.gradlemedium206.admindashboard.repository.UserManagementRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductAdminService",
+            "package": "com.gradlemedium206.admindashboard.service",
+            "type": "service",
+            "description": "Service layer for product administration operations including product management and category operations",
+            "dependencies": ["com.gradlemedium206.productcatalog.service.ProductService", "com.gradlemedium206.admindashboard.repository.ProductAdminRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryDashboardService",
+            "package": "com.gradlemedium206.admindashboard.service",
+            "type": "service",
+            "description": "Service layer for inventory monitoring providing stock alerts and inventory analytics",
+            "dependencies": ["com.gradlemedium206.inventorymanagement.service.InventoryService", "com.gradlemedium206.admindashboard.repository.InventoryDashboardRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderManagementService",
+            "package": "com.gradlemedium206.admindashboard.service",
+            "type": "service",
+            "description": "Service layer for order management operations including order tracking and status management",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderService", "com.gradlemedium206.admindashboard.repository.OrderManagementRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentMonitoringService",
+            "package": "com.gradlemedium206.admindashboard.service",
+            "type": "service",
+            "description": "Service layer for payment monitoring providing transaction analytics and financial reporting",
+            "dependencies": ["com.gradlemedium206.paymentgateway.service.PaymentService", "com.gradlemedium206.admindashboard.repository.PaymentMonitoringRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemHealthService",
+            "package": "com.gradlemedium206.admindashboard.service",
+            "type": "service",
+            "description": "Service layer for system health monitoring and performance metrics collection",
+            "dependencies": ["com.gradlemedium206.admindashboard.repository.SystemHealthRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DashboardRepository",
+            "package": "com.gradlemedium206.admindashboard.repository",
+            "type": "repository",
+            "description": "Repository for dashboard data access providing methods for KPI and summary statistics queries",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserManagementRepository",
+            "package": "com.gradlemedium206.admindashboard.repository",
+            "type": "repository",
+            "description": "Repository for user management data access providing admin-specific user queries and reports",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductAdminRepository",
+            "package": "com.gradlemedium206.admindashboard.repository",
+            "type": "repository",
+            "description": "Repository for product administration data access providing admin-specific product queries and reports",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryDashboardRepository",
+            "package": "com.gradlemedium206.admindashboard.repository",
+            "type": "repository",
+            "description": "Repository for inventory dashboard data access providing stock level queries and inventory analytics",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderManagementRepository",
+            "package": "com.gradlemedium206.admindashboard.repository",
+            "type": "repository",
+            "description": "Repository for order management data access providing order queries and reporting capabilities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentMonitoringRepository",
+            "package": "com.gradlemedium206.admindashboard.repository",
+            "type": "repository",
+            "description": "Repository for payment monitoring data access providing transaction queries and financial analytics",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SystemHealthRepository",
+            "package": "com.gradlemedium206.admindashboard.repository",
+            "type": "repository",
+            "description": "Repository for system health data access providing performance metrics and system monitoring queries",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "admin-dashboard/build.gradle",
+            "description": "Gradle build configuration file for the AdminDashboard module with dependencies and build settings"
+        },
+        {
+            "path": "admin-dashboard/src/main/resources/application-admin.properties",
+            "description": "Configuration properties for the AdminDashboard module including dashboard settings and monitoring configuration"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium206.admindashboard.repository.DashboardRepository",
+        "com.gradlemedium206.admindashboard.repository.UserManagementRepository",
+        "com.gradlemedium206.admindashboard.repository.ProductAdminRepository",
+        "com.gradlemedium206.admindashboard.repository.InventoryDashboardRepository",
+        "com.gradlemedium206.admindashboard.repository.OrderManagementRepository",
+        "com.gradlemedium206.admindashboard.repository.PaymentMonitoringRepository",
+        "com.gradlemedium206.admindashboard.repository.SystemHealthRepository",
+        "com.gradlemedium206.admindashboard.service.DashboardService",
+        "com.gradlemedium206.admindashboard.service.UserManagementService",
+        "com.gradlemedium206.admindashboard.service.ProductAdminService",
+        "com.gradlemedium206.admindashboard.service.InventoryDashboardService",
+        "com.gradlemedium206.admindashboard.service.OrderManagementService",
+        "com.gradlemedium206.admindashboard.service.PaymentMonitoringService",
+        "com.gradlemedium206.admindashboard.service.SystemHealthService",
+        "com.gradlemedium206.admindashboard.controller.DashboardController",
+        "com.gradlemedium206.admindashboard.controller.UserManagementController",
+        "com.gradlemedium206.admindashboard.controller.ProductAdminController",
+        "com.gradlemedium206.admindashboard.controller.InventoryDashboardController",
+        "com.gradlemedium206.admindashboard.controller.OrderManagementController",
+        "com.gradlemedium206.admindashboard.controller.PaymentMonitoringController",
+        "com.gradlemedium206.admindashboard.controller.SystemHealthController",
+        "com.gradlemedium206.admindashboard.AdminDashboardApplication"
+    ]
+}

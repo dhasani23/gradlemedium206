@@ -1,0 +1,176 @@
+[
+    {
+        "name": "WebConfiguration",
+        "package": "com.gradlemedium206.config",
+        "type": "configuration",
+        "description": "Web configuration class that sets up CORS, security headers, and global web settings for the application.",
+        "dependencies": [
+            "org.springframework.web.servlet.config.annotation.WebMvcConfigurer",
+            "org.springframework.web.servlet.config.annotation.CorsRegistry",
+            "org.springframework.context.annotation.Configuration"
+        ],
+        "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+        "fields": [],
+        "methods": [
+            {
+                "name": "addCorsMappings",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "CorsRegistry"
+                    }
+                ],
+                "description": "Configures CORS mappings to allow cross-origin requests from frontend applications"
+            }
+        ]
+    },
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium206.config",
+        "type": "controller",
+        "description": "Global exception handler that catches and processes exceptions from all modules, providing consistent error responses across the application.",
+        "dependencies": [
+            "org.springframework.http.ResponseEntity",
+            "org.springframework.web.bind.annotation.ExceptionHandler",
+            "org.springframework.web.bind.annotation.ControllerAdvice",
+            "org.springframework.http.HttpStatus"
+        ],
+        "implements": [],
+        "fields": [
+            {
+                "name": "logger",
+                "type": "org.slf4j.Logger",
+                "description": "Logger instance for logging exception details"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleGlobalException",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles all uncaught exceptions and returns appropriate error response"
+            },
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "IllegalArgumentException"
+                    }
+                ],
+                "description": "Handles validation exceptions and returns bad request response"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationController",
+        "package": "com.gradlemedium206.controller",
+        "type": "controller",
+        "description": "Main application controller that provides health check endpoints and application information APIs.",
+        "dependencies": [
+            "org.springframework.web.bind.annotation.RestController",
+            "org.springframework.web.bind.annotation.GetMapping",
+            "org.springframework.boot.actuate.health.Health",
+            "org.springframework.http.ResponseEntity"
+        ],
+        "implements": [],
+        "fields": [
+            {
+                "name": "applicationName",
+                "type": "String",
+                "description": "Name of the application"
+            },
+            {
+                "name": "version",
+                "type": "String",
+                "description": "Version of the application"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "ResponseEntity<Health>",
+                "parameters": [],
+                "description": "Returns application health status"
+            },
+            {
+                "name": "info",
+                "returnType": "ResponseEntity<Map<String, String>>",
+                "parameters": [],
+                "description": "Returns application information including name and version"
+            }
+        ]
+    },
+    {
+        "name": "ApiGatewayController",
+        "package": "com.gradlemedium206.gateway",
+        "type": "controller",
+        "description": "API Gateway controller that provides unified access to endpoints from various modules through a single interface.",
+        "dependencies": [
+            "org.springframework.web.bind.annotation.RestController",
+            "org.springframework.web.bind.annotation.RequestMapping",
+            "org.springframework.http.ResponseEntity",
+            "org.springframework.web.bind.annotation.GetMapping"
+        ],
+        "implements": [],
+        "fields": [
+            {
+                "name": "moduleEndpoints",
+                "type": "Map<String, String>",
+                "description": "Map of module names to their base endpoints"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAvailableModules",
+                "returnType": "ResponseEntity<Map<String, String>>",
+                "parameters": [],
+                "description": "Returns list of available modules and their endpoints"
+            },
+            {
+                "name": "getModuleInfo",
+                "returnType": "ResponseEntity<String>",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns information about a specific module"
+            }
+        ]
+    },
+    {
+        "name": "GradleMedium206Application",
+        "package": "com.gradlemedium206",
+        "type": "application",
+        "description": "Main Spring Boot application class that serves as the entry point for the entire application. Configures component scanning for all modules and handles application startup.",
+        "dependencies": [
+            "org.springframework.boot.SpringApplication",
+            "org.springframework.boot.autoconfigure.SpringBootApplication",
+            "org.springframework.context.annotation.ComponentScan"
+        ],
+        "implements": [],
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method that starts the Spring Boot application"
+            }
+        ]
+    }
+]

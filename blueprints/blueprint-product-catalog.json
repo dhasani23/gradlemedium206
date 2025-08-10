@@ -1,0 +1,327 @@
+{
+    "module": "ProductCatalog",
+    "description": "Product catalog management module that handles all product-related operations including product creation, categorization, search functionality, and catalog management. This module manages product information, categories, attributes, pricing, product images, search indexing with Elasticsearch, product recommendations, and catalog browsing functionality. It provides comprehensive product search capabilities, category management, product comparison features, and supports complex product hierarchies and variations.",
+    "file_count": 30,
+    "module_path": "product-catalog",
+    "internal_dependencies": ["common"],
+    "external_dependencies": {
+        "spring-boot-starter-data-jpa": "2.0.0.RELEASE",
+        "spring-boot-starter-cache": "2.0.0.RELEASE",
+        "hibernate-search-orm": "5.9.0.Final",
+        "elasticsearch": "6.2.0"
+    },
+    "classes": [
+        {
+            "name": "Product",
+            "package": "com.ecommerce.productcatalog.model",
+            "type": "model",
+            "description": "Core product entity representing a product in the catalog with all essential attributes",
+            "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Category", "com.ecommerce.productcatalog.model.ProductAttribute", "com.ecommerce.productcatalog.model.ProductImage"],
+            "implements": [],
+            "extends": "com.ecommerce.common.model.BaseEntity"
+        },
+        {
+            "name": "Category",
+            "package": "com.ecommerce.productcatalog.model",
+            "type": "model",
+            "description": "Product category entity representing hierarchical product categorization",
+            "dependencies": ["com.ecommerce.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.ecommerce.common.model.BaseEntity"
+        },
+        {
+            "name": "ProductAttribute",
+            "package": "com.ecommerce.productcatalog.model",
+            "type": "model",
+            "description": "Product attribute entity for storing dynamic product properties and specifications",
+            "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+            "implements": [],
+            "extends": "com.ecommerce.common.model.BaseEntity"
+        },
+        {
+            "name": "ProductImage",
+            "package": "com.ecommerce.productcatalog.model",
+            "type": "model",
+            "description": "Product image entity for storing product image information and metadata",
+            "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+            "implements": [],
+            "extends": "com.ecommerce.common.model.BaseEntity"
+        },
+        {
+            "name": "ProductReview",
+            "package": "com.ecommerce.productcatalog.model",
+            "type": "model",
+            "description": "Product review entity for storing customer reviews and ratings",
+            "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+            "implements": [],
+            "extends": "com.ecommerce.common.model.BaseEntity"
+        },
+        {
+            "name": "ProductVariation",
+            "package": "com.ecommerce.productcatalog.model",
+            "type": "model",
+            "description": "Product variation entity for handling product variants like size, color, etc.",
+            "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+            "implements": [],
+            "extends": "com.ecommerce.common.model.BaseEntity"
+        },
+        {
+            "name": "ProductRecommendation",
+            "package": "com.ecommerce.productcatalog.model",
+            "type": "model",
+            "description": "Product recommendation entity for storing product recommendation relationships",
+            "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+            "implements": [],
+            "extends": "com.ecommerce.common.model.BaseEntity"
+        },
+        {
+            "name": "ProductDTO",
+            "package": "com.ecommerce.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for product information exchange between layers",
+            "dependencies": ["com.ecommerce.productcatalog.dto.CategoryDTO", "com.ecommerce.productcatalog.dto.ProductAttributeDTO", "com.ecommerce.productcatalog.dto.ProductImageDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryDTO",
+            "package": "com.ecommerce.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for category information exchange",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductAttributeDTO",
+            "package": "com.ecommerce.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for product attribute information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductImageDTO",
+            "package": "com.ecommerce.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for product image information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductSearchDTO",
+            "package": "com.ecommerce.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for product search requests and responses",
+            "dependencies": ["com.ecommerce.productcatalog.dto.ProductDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductRepository",
+            "package": "com.ecommerce.productcatalog.repository",
+            "type": "repository",
+            "description": "JPA repository interface for product data access operations",
+            "dependencies": ["com.ecommerce.productcatalog.model.Product", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "CategoryRepository",
+            "package": "com.ecommerce.productcatalog.repository",
+            "type": "repository",
+            "description": "JPA repository interface for category data access operations",
+            "dependencies": ["com.ecommerce.productcatalog.model.Category", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ProductAttributeRepository",
+            "package": "com.ecommerce.productcatalog.repository",
+            "type": "repository",
+            "description": "JPA repository interface for product attribute data access operations",
+            "dependencies": ["com.ecommerce.productcatalog.model.ProductAttribute", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ProductImageRepository",
+            "package": "com.ecommerce.productcatalog.repository",
+            "type": "repository",
+            "description": "JPA repository interface for product image data access operations",
+            "dependencies": ["com.ecommerce.productcatalog.model.ProductImage", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ProductReviewRepository",
+            "package": "com.ecommerce.productcatalog.repository",
+            "type": "repository",
+            "description": "JPA repository interface for product review data access operations",
+            "dependencies": ["com.ecommerce.productcatalog.model.ProductReview", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ProductVariationRepository",
+            "package": "com.ecommerce.productcatalog.repository",
+            "type": "repository",
+            "description": "JPA repository interface for product variation data access operations",
+            "dependencies": ["com.ecommerce.productcatalog.model.ProductVariation", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ProductRecommendationRepository",
+            "package": "com.ecommerce.productcatalog.repository",
+            "type": "repository",
+            "description": "JPA repository interface for product recommendation data access operations",
+            "dependencies": ["com.ecommerce.productcatalog.model.ProductRecommendation", "org.springframework.data.jpa.repository.JpaRepository"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ProductService",
+            "package": "com.ecommerce.productcatalog.service",
+            "type": "service",
+            "description": "Core product service providing business logic for product operations",
+            "dependencies": ["com.ecommerce.productcatalog.repository.ProductRepository", "com.ecommerce.productcatalog.repository.ProductAttributeRepository", "com.ecommerce.productcatalog.repository.ProductImageRepository", "com.ecommerce.productcatalog.service.ProductSearchService", "com.ecommerce.productcatalog.service.ProductMapper"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryService",
+            "package": "com.ecommerce.productcatalog.service",
+            "type": "service",
+            "description": "Category service providing business logic for category management operations",
+            "dependencies": ["com.ecommerce.productcatalog.repository.CategoryRepository", "com.ecommerce.productcatalog.service.CategoryMapper"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductSearchService",
+            "package": "com.ecommerce.productcatalog.service",
+            "type": "service",
+            "description": "Product search service providing Elasticsearch-based search functionality",
+            "dependencies": ["org.elasticsearch.client.RestHighLevelClient", "com.ecommerce.productcatalog.repository.ProductRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductRecommendationService",
+            "package": "com.ecommerce.productcatalog.service",
+            "type": "service",
+            "description": "Product recommendation service providing intelligent product recommendations",
+            "dependencies": ["com.ecommerce.productcatalog.repository.ProductRecommendationRepository", "com.ecommerce.productcatalog.repository.ProductRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductMapper",
+            "package": "com.ecommerce.productcatalog.service",
+            "type": "mapper",
+            "description": "Mapper service for converting between product entities and DTOs",
+            "dependencies": ["com.ecommerce.productcatalog.model.Product", "com.ecommerce.productcatalog.dto.ProductDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryMapper",
+            "package": "com.ecommerce.productcatalog.service",
+            "type": "mapper",
+            "description": "Mapper service for converting between category entities and DTOs",
+            "dependencies": ["com.ecommerce.productcatalog.model.Category", "com.ecommerce.productcatalog.dto.CategoryDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductController",
+            "package": "com.ecommerce.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for product-related API endpoints",
+            "dependencies": ["com.ecommerce.productcatalog.service.ProductService", "com.ecommerce.productcatalog.dto.ProductDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryController",
+            "package": "com.ecommerce.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for category-related API endpoints",
+            "dependencies": ["com.ecommerce.productcatalog.service.CategoryService", "com.ecommerce.productcatalog.dto.CategoryDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductSearchController",
+            "package": "com.ecommerce.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for product search API endpoints",
+            "dependencies": ["com.ecommerce.productcatalog.service.ProductSearchService", "com.ecommerce.productcatalog.dto.ProductSearchDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductCatalogConfig",
+            "package": "com.ecommerce.productcatalog.config",
+            "type": "config",
+            "description": "Configuration class for product catalog module settings and beans",
+            "dependencies": ["org.elasticsearch.client.RestHighLevelClient", "org.springframework.cache.CacheManager"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ElasticsearchConfig",
+            "package": "com.ecommerce.productcatalog.config",
+            "type": "config",
+            "description": "Configuration class for Elasticsearch client and search settings",
+            "dependencies": ["org.elasticsearch.client.RestHighLevelClient"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "product-catalog/build.gradle",
+            "description": "Gradle build file for the ProductCatalog module"
+        },
+        {
+            "path": "product-catalog/src/main/resources/application-product-catalog.properties",
+            "description": "Configuration properties specific to the ProductCatalog module"
+        }
+    ],
+    "generationOrder": [
+        "com.ecommerce.productcatalog.dto.CategoryDTO",
+        "com.ecommerce.productcatalog.dto.ProductAttributeDTO",
+        "com.ecommerce.productcatalog.dto.ProductImageDTO",
+        "com.ecommerce.productcatalog.dto.ProductDTO",
+        "com.ecommerce.productcatalog.dto.ProductSearchDTO",
+        "com.ecommerce.productcatalog.model.Category",
+        "com.ecommerce.productcatalog.model.ProductAttribute",
+        "com.ecommerce.productcatalog.model.ProductImage",
+        "com.ecommerce.productcatalog.model.ProductReview",
+        "com.ecommerce.productcatalog.model.ProductVariation",
+        "com.ecommerce.productcatalog.model.ProductRecommendation",
+        "com.ecommerce.productcatalog.model.Product",
+        "com.ecommerce.productcatalog.repository.CategoryRepository",
+        "com.ecommerce.productcatalog.repository.ProductAttributeRepository",
+        "com.ecommerce.productcatalog.repository.ProductImageRepository",
+        "com.ecommerce.productcatalog.repository.ProductReviewRepository",
+        "com.ecommerce.productcatalog.repository.ProductVariationRepository",
+        "com.ecommerce.productcatalog.repository.ProductRecommendationRepository",
+        "com.ecommerce.productcatalog.repository.ProductRepository",
+        "com.ecommerce.productcatalog.service.CategoryMapper",
+        "com.ecommerce.productcatalog.service.ProductMapper",
+        "com.ecommerce.productcatalog.config.ElasticsearchConfig",
+        "com.ecommerce.productcatalog.config.ProductCatalogConfig",
+        "com.ecommerce.productcatalog.service.ProductSearchService",
+        "com.ecommerce.productcatalog.service.ProductRecommendationService",
+        "com.ecommerce.productcatalog.service.CategoryService",
+        "com.ecommerce.productcatalog.service.ProductService",
+        "com.ecommerce.productcatalog.controller.CategoryController",
+        "com.ecommerce.productcatalog.controller.ProductSearchController",
+        "com.ecommerce.productcatalog.controller.ProductController"
+    ]
+}

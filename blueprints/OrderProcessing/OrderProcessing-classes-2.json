@@ -1,0 +1,355 @@
+[
+    {
+        "name": "OrderRepository",
+        "package": "com.gradlemedium206.orderprocessing.repository",
+        "type": "repository",
+        "description": "JPA repository interface for Order entity operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.Order", "com.gradlemedium206.orderprocessing.enums.OrderStatus"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find all orders for a specific user"
+            },
+            {
+                "name": "findByOrderNumber",
+                "returnType": "Optional<Order>",
+                "parameters": [
+                    {
+                        "name": "orderNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find order by order number"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Find orders by status"
+            },
+            {
+                "name": "findByUserIdAndStatus",
+                "returnType": "List<Order>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Find orders by user ID and status"
+            },
+            {
+                "name": "countByStatus",
+                "returnType": "Long",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Count orders by status"
+            }
+        ]
+    },
+    {
+        "name": "OrderItemRepository",
+        "package": "com.gradlemedium206.orderprocessing.repository",
+        "type": "repository",
+        "description": "JPA repository interface for OrderItem entity operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.OrderItem"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<OrderItem>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find all order items for a specific order"
+            },
+            {
+                "name": "findByProductId",
+                "returnType": "List<OrderItem>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find all order items for a specific product"
+            },
+            {
+                "name": "sumTotalPriceByOrderId",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Sum total price of all items in an order"
+            }
+        ]
+    },
+    {
+        "name": "CartRepository",
+        "package": "com.gradlemedium206.orderprocessing.repository",
+        "type": "repository",
+        "description": "JPA repository interface for Cart entity operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.Cart", "com.gradlemedium206.orderprocessing.enums.CartStatus"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "Optional<Cart>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find cart by user ID"
+            },
+            {
+                "name": "findBySessionId",
+                "returnType": "Optional<Cart>",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find cart by session ID"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Cart>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "CartStatus"
+                    }
+                ],
+                "description": "Find carts by status"
+            },
+            {
+                "name": "deleteByUserIdAndStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "CartStatus"
+                    }
+                ],
+                "description": "Delete carts by user ID and status"
+            }
+        ]
+    },
+    {
+        "name": "CartItemRepository",
+        "package": "com.gradlemedium206.orderprocessing.repository",
+        "type": "repository",
+        "description": "JPA repository interface for CartItem entity operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.CartItem"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByCartId",
+                "returnType": "List<CartItem>",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find all cart items for a specific cart"
+            },
+            {
+                "name": "findByCartIdAndProductId",
+                "returnType": "Optional<CartItem>",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find cart item by cart ID and product ID"
+            },
+            {
+                "name": "deleteByCartId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete all cart items for a specific cart"
+            }
+        ]
+    },
+    {
+        "name": "ReturnRequestRepository",
+        "package": "com.gradlemedium206.orderprocessing.repository",
+        "type": "repository",
+        "description": "JPA repository interface for ReturnRequest entity operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.ReturnRequest", "com.gradlemedium206.orderprocessing.enums.ReturnStatus"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<ReturnRequest>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find all return requests for a specific order"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<ReturnRequest>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "ReturnStatus"
+                    }
+                ],
+                "description": "Find return requests by status"
+            },
+            {
+                "name": "findByOrderIdAndStatus",
+                "returnType": "Optional<ReturnRequest>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "ReturnStatus"
+                    }
+                ],
+                "description": "Find return request by order ID and status"
+            }
+        ]
+    },
+    {
+        "name": "OrderHistoryRepository",
+        "package": "com.gradlemedium206.orderprocessing.repository",
+        "type": "repository",
+        "description": "JPA repository interface for OrderHistory entity operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.OrderHistory"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "List<OrderHistory>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find all history entries for a specific order"
+            },
+            {
+                "name": "findByOrderIdOrderByChangeDateDesc",
+                "returnType": "List<OrderHistory>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find order history ordered by change date descending"
+            }
+        ]
+    },
+    {
+        "name": "OrderTrackingRepository",
+        "package": "com.gradlemedium206.orderprocessing.repository",
+        "type": "repository",
+        "description": "JPA repository interface for OrderTracking entity operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.OrderTracking"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByOrderId",
+                "returnType": "Optional<OrderTracking>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find tracking information for a specific order"
+            },
+            {
+                "name": "findByTrackingNumber",
+                "returnType": "Optional<OrderTracking>",
+                "parameters": [
+                    {
+                        "name": "trackingNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find tracking information by tracking number"
+            },
+            {
+                "name": "findByCarrier",
+                "returnType": "List<OrderTracking>",
+                "parameters": [
+                    {
+                        "name": "carrier",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find tracking information by carrier"
+            }
+        ]
+    }
+]

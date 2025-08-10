@@ -1,0 +1,207 @@
+{
+    "module": "NotificationService",
+    "description": "Notification service module responsible for managing all types of notifications including email, SMS, and push notifications. This module handles notification templates, user notification preferences, delivery tracking, notification scheduling, and multi-channel notification delivery. It integrates with email services, SMS providers like Twilio, and push notification services like Firebase. The module supports notification batching, retry mechanisms, and provides analytics on notification delivery and engagement rates.",
+    "file_count": 18,
+    "module_path": "notification-service",
+    "internal_dependencies": ["common", "user-management"],
+    "external_dependencies": {
+        "spring-boot-starter-mail": "2.0.0.RELEASE",
+        "spring-kafka": "2.1.0.RELEASE",
+        "twilio": "7.17.0",
+        "firebase-admin": "6.8.1"
+    },
+    "classes": [
+        {
+            "name": "NotificationController",
+            "package": "com.gradlemedium206.notification.controller",
+            "type": "controller",
+            "description": "REST controller for notification operations including sending notifications, managing templates, and retrieving notification status",
+            "dependencies": ["com.gradlemedium206.notification.service.NotificationService", "com.gradlemedium206.notification.service.TemplateService", "com.gradlemedium206.notification.service.PreferenceService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationService",
+            "package": "com.gradlemedium206.notification.service",
+            "type": "service",
+            "description": "Core service for managing notification operations including sending, scheduling, and tracking notifications across multiple channels",
+            "dependencies": ["com.gradlemedium206.notification.service.EmailService", "com.gradlemedium206.notification.service.SmsService", "com.gradlemedium206.notification.service.PushNotificationService", "com.gradlemedium206.notification.repository.NotificationRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailService",
+            "package": "com.gradlemedium206.notification.service",
+            "type": "service",
+            "description": "Service for handling email notifications including template processing, SMTP configuration, and delivery tracking",
+            "dependencies": ["com.gradlemedium206.notification.repository.EmailTemplateRepository", "com.gradlemedium206.notification.config.EmailConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SmsService",
+            "package": "com.gradlemedium206.notification.service",
+            "type": "service",
+            "description": "Service for handling SMS notifications through Twilio integration including message formatting and delivery confirmation",
+            "dependencies": ["com.gradlemedium206.notification.config.TwilioConfig", "com.gradlemedium206.notification.repository.SmsLogRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PushNotificationService",
+            "package": "com.gradlemedium206.notification.service",
+            "type": "service",
+            "description": "Service for handling push notifications through Firebase integration including device token management and message delivery",
+            "dependencies": ["com.gradlemedium206.notification.config.FirebaseConfig", "com.gradlemedium206.notification.repository.DeviceTokenRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TemplateService",
+            "package": "com.gradlemedium206.notification.service",
+            "type": "service",
+            "description": "Service for managing notification templates including creation, modification, and template variable substitution",
+            "dependencies": ["com.gradlemedium206.notification.repository.NotificationTemplateRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PreferenceService",
+            "package": "com.gradlemedium206.notification.service",
+            "type": "service",
+            "description": "Service for managing user notification preferences including channel preferences, frequency settings, and opt-out management",
+            "dependencies": ["com.gradlemedium206.notification.repository.UserPreferenceRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationScheduler",
+            "package": "com.gradlemedium206.notification.scheduler",
+            "type": "service",
+            "description": "Scheduler service for handling delayed and recurring notifications including batch processing and retry mechanisms",
+            "dependencies": ["com.gradlemedium206.notification.service.NotificationService", "com.gradlemedium206.notification.repository.ScheduledNotificationRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationRepository",
+            "package": "com.gradlemedium206.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for notification entity persistence including notification history and status tracking",
+            "dependencies": ["com.gradlemedium206.notification.model.Notification"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "NotificationTemplateRepository",
+            "package": "com.gradlemedium206.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for notification template persistence including template versioning and management",
+            "dependencies": ["com.gradlemedium206.notification.model.NotificationTemplate"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "UserPreferenceRepository",
+            "package": "com.gradlemedium206.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for user notification preferences including channel and frequency preferences",
+            "dependencies": ["com.gradlemedium206.notification.model.UserPreference"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "EmailTemplateRepository",
+            "package": "com.gradlemedium206.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for email template persistence including HTML and text template management",
+            "dependencies": ["com.gradlemedium206.notification.model.EmailTemplate"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "SmsLogRepository",
+            "package": "com.gradlemedium206.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for SMS delivery log persistence including delivery status and error tracking",
+            "dependencies": ["com.gradlemedium206.notification.model.SmsLog"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "DeviceTokenRepository",
+            "package": "com.gradlemedium206.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for device token management including push notification device registration",
+            "dependencies": ["com.gradlemedium206.notification.model.DeviceToken"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "ScheduledNotificationRepository",
+            "package": "com.gradlemedium206.notification.repository",
+            "type": "repository",
+            "description": "Repository interface for scheduled notification persistence including delayed and recurring notification management",
+            "dependencies": ["com.gradlemedium206.notification.model.ScheduledNotification"],
+            "implements": [],
+            "extends": "org.springframework.data.jpa.repository.JpaRepository"
+        },
+        {
+            "name": "Notification",
+            "package": "com.gradlemedium206.notification.model",
+            "type": "model",
+            "description": "Entity model representing a notification record including content, recipient, channel, and delivery status",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationTemplate",
+            "package": "com.gradlemedium206.notification.model",
+            "type": "model",
+            "description": "Entity model representing notification templates including template content, variables, and channel-specific formatting",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserPreference",
+            "package": "com.gradlemedium206.notification.model",
+            "type": "model",
+            "description": "Entity model representing user notification preferences including channel preferences and frequency settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "notification-service/build.gradle",
+            "description": "Gradle build configuration for the NotificationService module including dependencies and build settings"
+        },
+        {
+            "path": "notification-service/src/main/resources/application-notification.properties",
+            "description": "Configuration properties for the NotificationService module including email, SMS, and push notification settings"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium206.notification.model.Notification",
+        "com.gradlemedium206.notification.model.NotificationTemplate",
+        "com.gradlemedium206.notification.model.UserPreference",
+        "com.gradlemedium206.notification.repository.NotificationRepository",
+        "com.gradlemedium206.notification.repository.NotificationTemplateRepository",
+        "com.gradlemedium206.notification.repository.UserPreferenceRepository",
+        "com.gradlemedium206.notification.repository.EmailTemplateRepository",
+        "com.gradlemedium206.notification.repository.SmsLogRepository",
+        "com.gradlemedium206.notification.repository.DeviceTokenRepository",
+        "com.gradlemedium206.notification.repository.ScheduledNotificationRepository",
+        "com.gradlemedium206.notification.service.EmailService",
+        "com.gradlemedium206.notification.service.SmsService",
+        "com.gradlemedium206.notification.service.PushNotificationService",
+        "com.gradlemedium206.notification.service.TemplateService",
+        "com.gradlemedium206.notification.service.PreferenceService",
+        "com.gradlemedium206.notification.scheduler.NotificationScheduler",
+        "com.gradlemedium206.notification.service.NotificationService",
+        "com.gradlemedium206.notification.controller.NotificationController"
+    ]
+}

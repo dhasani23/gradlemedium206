@@ -1,0 +1,377 @@
+{
+    "module": "OrderProcessing",
+    "description": "Comprehensive order processing module that manages the complete order lifecycle from cart management to order fulfillment. This module handles shopping cart operations, order creation and validation, order status tracking, order history, return and refund processing, and order notifications. It implements state machine patterns for order workflow management, integrates with inventory for stock validation, manages order cancellations and modifications, and provides comprehensive order tracking and reporting capabilities.",
+    "file_count": 35,
+    "module_path": "order-processing",
+    "internal_dependencies": ["common", "user-management", "product-catalog", "inventory-management"],
+    "external_dependencies": {
+        "spring-boot-starter-data-jpa": "2.0.0.RELEASE",
+        "spring-statemachine-core": "2.0.0.RELEASE",
+        "spring-kafka": "2.1.0.RELEASE",
+        "spring-boot-starter-mail": "2.0.0.RELEASE"
+    },
+    "classes": [
+        {
+            "name": "OrderStatus",
+            "package": "com.gradlemedium206.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining all possible order states in the order lifecycle",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderEvent",
+            "package": "com.gradlemedium206.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining all possible order events that trigger state transitions",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartStatus",
+            "package": "com.gradlemedium206.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining shopping cart states",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ReturnStatus",
+            "package": "com.gradlemedium206.orderprocessing.enums",
+            "type": "enum",
+            "description": "Enumeration defining return request states",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Order",
+            "package": "com.gradlemedium206.orderprocessing.model",
+            "type": "model",
+            "description": "JPA entity representing an order in the system",
+            "dependencies": ["com.gradlemedium206.orderprocessing.enums.OrderStatus", "com.gradlemedium206.orderprocessing.model.OrderItem", "com.gradlemedium206.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.model.BaseEntity"
+        },
+        {
+            "name": "OrderItem",
+            "package": "com.gradlemedium206.orderprocessing.model",
+            "type": "model",
+            "description": "JPA entity representing an item within an order",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.Order", "com.gradlemedium206.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.model.BaseEntity"
+        },
+        {
+            "name": "Cart",
+            "package": "com.gradlemedium206.orderprocessing.model",
+            "type": "model",
+            "description": "JPA entity representing a shopping cart",
+            "dependencies": ["com.gradlemedium206.orderprocessing.enums.CartStatus", "com.gradlemedium206.orderprocessing.model.CartItem", "com.gradlemedium206.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.model.BaseEntity"
+        },
+        {
+            "name": "CartItem",
+            "package": "com.gradlemedium206.orderprocessing.model",
+            "type": "model",
+            "description": "JPA entity representing an item in a shopping cart",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.Cart", "com.gradlemedium206.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.model.BaseEntity"
+        },
+        {
+            "name": "ReturnRequest",
+            "package": "com.gradlemedium206.orderprocessing.model",
+            "type": "model",
+            "description": "JPA entity representing a return request for an order",
+            "dependencies": ["com.gradlemedium206.orderprocessing.enums.ReturnStatus", "com.gradlemedium206.orderprocessing.model.Order", "com.gradlemedium206.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.model.BaseEntity"
+        },
+        {
+            "name": "OrderHistory",
+            "package": "com.gradlemedium206.orderprocessing.model",
+            "type": "model",
+            "description": "JPA entity representing order history and audit trail",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.Order", "com.gradlemedium206.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.model.BaseEntity"
+        },
+        {
+            "name": "OrderTracking",
+            "package": "com.gradlemedium206.orderprocessing.model",
+            "type": "model",
+            "description": "JPA entity representing order tracking information",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.Order", "com.gradlemedium206.common.model.BaseEntity"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.model.BaseEntity"
+        },
+        {
+            "name": "OrderDTO",
+            "package": "com.gradlemedium206.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for order information",
+            "dependencies": ["com.gradlemedium206.orderprocessing.enums.OrderStatus", "com.gradlemedium206.orderprocessing.dto.OrderItemDTO", "com.gradlemedium206.common.dto.BaseDto"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.dto.BaseDto"
+        },
+        {
+            "name": "OrderItemDTO",
+            "package": "com.gradlemedium206.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for order item information",
+            "dependencies": ["com.gradlemedium206.common.dto.BaseDto"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.dto.BaseDto"
+        },
+        {
+            "name": "CartDTO",
+            "package": "com.gradlemedium206.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for shopping cart information",
+            "dependencies": ["com.gradlemedium206.orderprocessing.enums.CartStatus", "com.gradlemedium206.orderprocessing.dto.CartItemDTO", "com.gradlemedium206.common.dto.BaseDto"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.dto.BaseDto"
+        },
+        {
+            "name": "CartItemDTO",
+            "package": "com.gradlemedium206.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for cart item information",
+            "dependencies": ["com.gradlemedium206.common.dto.BaseDto"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.dto.BaseDto"
+        },
+        {
+            "name": "ReturnRequestDTO",
+            "package": "com.gradlemedium206.orderprocessing.dto",
+            "type": "dto",
+            "description": "Data Transfer Object for return request information",
+            "dependencies": ["com.gradlemedium206.orderprocessing.enums.ReturnStatus", "com.gradlemedium206.common.dto.BaseDto"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.dto.BaseDto"
+        },
+        {
+            "name": "OrderCreateRequest",
+            "package": "com.gradlemedium206.orderprocessing.dto",
+            "type": "dto",
+            "description": "Request DTO for creating new orders",
+            "dependencies": ["com.gradlemedium206.orderprocessing.dto.OrderItemDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderRepository",
+            "package": "com.gradlemedium206.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository interface for Order entity operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.Order", "com.gradlemedium206.orderprocessing.enums.OrderStatus"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "OrderItemRepository",
+            "package": "com.gradlemedium206.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository interface for OrderItem entity operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.OrderItem"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "CartRepository",
+            "package": "com.gradlemedium206.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository interface for Cart entity operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.Cart", "com.gradlemedium206.orderprocessing.enums.CartStatus"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "CartItemRepository",
+            "package": "com.gradlemedium206.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository interface for CartItem entity operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.CartItem"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ReturnRequestRepository",
+            "package": "com.gradlemedium206.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository interface for ReturnRequest entity operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.ReturnRequest", "com.gradlemedium206.orderprocessing.enums.ReturnStatus"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "OrderHistoryRepository",
+            "package": "com.gradlemedium206.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository interface for OrderHistory entity operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.OrderHistory"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "OrderTrackingRepository",
+            "package": "com.gradlemedium206.orderprocessing.repository",
+            "type": "repository",
+            "description": "JPA repository interface for OrderTracking entity operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.model.OrderTracking"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "OrderService",
+            "package": "com.gradlemedium206.orderprocessing.service",
+            "type": "service",
+            "description": "Service interface defining order management operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.dto.OrderDTO", "com.gradlemedium206.orderprocessing.dto.OrderCreateRequest", "com.gradlemedium206.orderprocessing.enums.OrderStatus"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartService",
+            "package": "com.gradlemedium206.orderprocessing.service",
+            "type": "service",
+            "description": "Service interface defining shopping cart operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.dto.CartDTO", "com.gradlemedium206.orderprocessing.dto.CartItemDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ReturnService",
+            "package": "com.gradlemedium206.orderprocessing.service",
+            "type": "service",
+            "description": "Service interface defining return request operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.dto.ReturnRequestDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderStateMachineService",
+            "package": "com.gradlemedium206.orderprocessing.service",
+            "type": "service",
+            "description": "Service interface for managing order state machine operations",
+            "dependencies": ["com.gradlemedium206.orderprocessing.enums.OrderStatus", "com.gradlemedium206.orderprocessing.enums.OrderEvent"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderProcessingServiceImpl",
+            "package": "com.gradlemedium206.orderprocessing.service.impl",
+            "type": "service",
+            "description": "Implementation of OrderService interface providing order management functionality",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderService", "com.gradlemedium206.orderprocessing.repository.OrderRepository", "com.gradlemedium206.orderprocessing.repository.OrderItemRepository", "com.gradlemedium206.orderprocessing.service.OrderStateMachineService"],
+            "implements": ["com.gradlemedium206.orderprocessing.service.OrderService"],
+            "extends": ""
+        },
+        {
+            "name": "CartServiceImpl",
+            "package": "com.gradlemedium206.orderprocessing.service.impl",
+            "type": "service",
+            "description": "Implementation of CartService interface providing shopping cart functionality",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.CartService", "com.gradlemedium206.orderprocessing.repository.CartRepository", "com.gradlemedium206.orderprocessing.repository.CartItemRepository"],
+            "implements": ["com.gradlemedium206.orderprocessing.service.CartService"],
+            "extends": ""
+        },
+        {
+            "name": "ReturnServiceImpl",
+            "package": "com.gradlemedium206.orderprocessing.service.impl",
+            "type": "service",
+            "description": "Implementation of ReturnService interface providing return request functionality",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.ReturnService", "com.gradlemedium206.orderprocessing.repository.ReturnRequestRepository", "com.gradlemedium206.orderprocessing.repository.OrderRepository"],
+            "implements": ["com.gradlemedium206.orderprocessing.service.ReturnService"],
+            "extends": ""
+        },
+        {
+            "name": "OrderStateMachineServiceImpl",
+            "package": "com.gradlemedium206.orderprocessing.service.impl",
+            "type": "service",
+            "description": "Implementation of OrderStateMachineService providing order state machine functionality",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderStateMachineService", "com.gradlemedium206.orderprocessing.repository.OrderRepository"],
+            "implements": ["com.gradlemedium206.orderprocessing.service.OrderStateMachineService"],
+            "extends": ""
+        },
+        {
+            "name": "OrderController",
+            "package": "com.gradlemedium206.orderprocessing.controller",
+            "type": "controller",
+            "description": "REST controller handling order-related HTTP requests",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderService", "com.gradlemedium206.orderprocessing.dto.OrderDTO", "com.gradlemedium206.orderprocessing.dto.OrderCreateRequest"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartController",
+            "package": "com.gradlemedium206.orderprocessing.controller",
+            "type": "controller",
+            "description": "REST controller handling shopping cart HTTP requests",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.CartService", "com.gradlemedium206.orderprocessing.dto.CartDTO", "com.gradlemedium206.orderprocessing.dto.CartItemDTO"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ReturnController",
+            "package": "com.gradlemedium206.orderprocessing.controller",
+            "type": "controller",
+            "description": "REST controller handling return request HTTP requests",
+            "dependencies": ["com.gradlemedium206.orderprocessing.service.ReturnService", "com.gradlemedium206.orderprocessing.dto.ReturnRequestDTO"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "order-processing/build.gradle",
+            "description": "Gradle build configuration for the OrderProcessing module"
+        },
+        {
+            "path": "order-processing/src/main/resources/application-order-processing.yml",
+            "description": "Configuration properties for the OrderProcessing module"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium206.orderprocessing.enums.OrderStatus",
+        "com.gradlemedium206.orderprocessing.enums.OrderEvent",
+        "com.gradlemedium206.orderprocessing.enums.CartStatus",
+        "com.gradlemedium206.orderprocessing.enums.ReturnStatus",
+        "com.gradlemedium206.orderprocessing.dto.OrderItemDTO",
+        "com.gradlemedium206.orderprocessing.dto.CartItemDTO",
+        "com.gradlemedium206.orderprocessing.dto.OrderDTO",
+        "com.gradlemedium206.orderprocessing.dto.CartDTO",
+        "com.gradlemedium206.orderprocessing.dto.ReturnRequestDTO",
+        "com.gradlemedium206.orderprocessing.dto.OrderCreateRequest",
+        "com.gradlemedium206.orderprocessing.model.OrderItem",
+        "com.gradlemedium206.orderprocessing.model.Order",
+        "com.gradlemedium206.orderprocessing.model.CartItem",
+        "com.gradlemedium206.orderprocessing.model.Cart",
+        "com.gradlemedium206.orderprocessing.model.ReturnRequest",
+        "com.gradlemedium206.orderprocessing.model.OrderHistory",
+        "com.gradlemedium206.orderprocessing.model.OrderTracking",
+        "com.gradlemedium206.orderprocessing.repository.OrderRepository",
+        "com.gradlemedium206.orderprocessing.repository.OrderItemRepository",
+        "com.gradlemedium206.orderprocessing.repository.CartRepository",
+        "com.gradlemedium206.orderprocessing.repository.CartItemRepository",
+        "com.gradlemedium206.orderprocessing.repository.ReturnRequestRepository",
+        "com.gradlemedium206.orderprocessing.repository.OrderHistoryRepository",
+        "com.gradlemedium206.orderprocessing.repository.OrderTrackingRepository",
+        "com.gradlemedium206.orderprocessing.service.OrderService",
+        "com.gradlemedium206.orderprocessing.service.CartService",
+        "com.gradlemedium206.orderprocessing.service.ReturnService",
+        "com.gradlemedium206.orderprocessing.service.OrderStateMachineService",
+        "com.gradlemedium206.orderprocessing.service.impl.OrderStateMachineServiceImpl",
+        "com.gradlemedium206.orderprocessing.service.impl.ReturnServiceImpl",
+        "com.gradlemedium206.orderprocessing.service.impl.CartServiceImpl",
+        "com.gradlemedium206.orderprocessing.service.impl.OrderProcessingServiceImpl",
+        "com.gradlemedium206.orderprocessing.controller.ReturnController",
+        "com.gradlemedium206.orderprocessing.controller.CartController",
+        "com.gradlemedium206.orderprocessing.controller.OrderController"
+    ]
+}

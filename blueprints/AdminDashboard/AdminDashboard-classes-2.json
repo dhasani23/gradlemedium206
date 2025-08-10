@@ -1,0 +1,137 @@
+[
+    {
+        "name": "PaymentMonitoringController",
+        "package": "com.gradlemedium206.admindashboard.controller",
+        "type": "controller",
+        "description": "Controller for payment transaction monitoring and financial reporting dashboards",
+        "dependencies": ["com.gradlemedium206.admindashboard.service.PaymentMonitoringService", "org.springframework.web.bind.annotation.RestController", "org.springframework.web.bind.annotation.RequestMapping"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentMonitoringService",
+                "type": "com.gradlemedium206.admindashboard.service.PaymentMonitoringService",
+                "description": "Service for payment monitoring operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPaymentOverview",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.PaymentOverviewDto>",
+                "parameters": [],
+                "description": "Returns payment overview with transaction summaries"
+            },
+            {
+                "name": "getFailedPayments",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.PaymentSummaryDto>>",
+                "parameters": [
+                    {
+                        "name": "hours",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns failed payments within specified hours"
+            },
+            {
+                "name": "getRevenueReport",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.RevenueReportDto>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "String"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns detailed revenue report for date range"
+            },
+            {
+                "name": "getPaymentMethodStatistics",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.PaymentMethodStatsDto>>",
+                "parameters": [],
+                "description": "Returns payment method statistics"
+            }
+        ]
+    },
+    {
+        "name": "SystemHealthController",
+        "package": "com.gradlemedium206.admindashboard.controller",
+        "type": "controller",
+        "description": "Controller for system health monitoring and performance metrics display",
+        "dependencies": ["com.gradlemedium206.admindashboard.service.SystemHealthService", "org.springframework.web.bind.annotation.RestController", "org.springframework.web.bind.annotation.RequestMapping"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "systemHealthService",
+                "type": "com.gradlemedium206.admindashboard.service.SystemHealthService",
+                "description": "Service for system health monitoring"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSystemHealth",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.SystemHealthDto>",
+                "parameters": [],
+                "description": "Returns current system health status"
+            },
+            {
+                "name": "getPerformanceMetrics",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.PerformanceMetricDto>>",
+                "parameters": [
+                    {
+                        "name": "hours",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns performance metrics for specified hours"
+            },
+            {
+                "name": "getErrorRateMetrics",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.ErrorRateDto>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "String"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns error rate metrics for date range"
+            },
+            {
+                "name": "getSystemAlerts",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.SystemAlertDto>>",
+                "parameters": [],
+                "description": "Returns current system alerts"
+            }
+        ]
+    },
+    {
+        "name": "AdminDashboardApplication",
+        "package": "com.gradlemedium206.admindashboard",
+        "type": "application",
+        "description": "Main application class for AdminDashboard module with Spring Boot configuration and component scanning",
+        "dependencies": ["org.springframework.boot.SpringApplication", "org.springframework.boot.autoconfigure.SpringBootApplication"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method to start the AdminDashboard application"
+            }
+        ]
+    }
+]

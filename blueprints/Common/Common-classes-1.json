@@ -1,0 +1,956 @@
+[
+    {
+        "name": "ErrorCode",
+        "package": "com.gradlemedium206.common.enums",
+        "type": "enum",
+        "description": "Centralized error codes enumeration for consistent error handling across modules",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "VALIDATION_ERROR",
+                "type": "ErrorCode",
+                "description": "Error code for validation failures"
+            },
+            {
+                "name": "RESOURCE_NOT_FOUND",
+                "type": "ErrorCode",
+                "description": "Error code for resource not found scenarios"
+            },
+            {
+                "name": "UNAUTHORIZED_ACCESS",
+                "type": "ErrorCode",
+                "description": "Error code for unauthorized access attempts"
+            },
+            {
+                "name": "BUSINESS_RULE_VIOLATION",
+                "type": "ErrorCode",
+                "description": "Error code for business rule violations"
+            },
+            {
+                "name": "INTERNAL_SERVER_ERROR",
+                "type": "ErrorCode",
+                "description": "Error code for internal server errors"
+            },
+            {
+                "name": "code",
+                "type": "String",
+                "description": "String code representation"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Default error message"
+            },
+            {
+                "name": "httpStatus",
+                "type": "int",
+                "description": "HTTP status code associated with this error"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ErrorCode",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "httpStatus",
+                        "type": "int"
+                    }
+                ],
+                "description": "Constructor for error code enum"
+            },
+            {
+                "name": "getCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the error code"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the default error message"
+            },
+            {
+                "name": "getHttpStatus",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets the HTTP status code"
+            },
+            {
+                "name": "fromCode",
+                "returnType": "ErrorCode",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets error code enum from code string"
+            }
+        ]
+    },
+    {
+        "name": "DateTimeUtil",
+        "package": "com.gradlemedium206.common.util",
+        "type": "utility",
+        "description": "Utility class for date and time operations, formatting, parsing, and timezone handling",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_DATE_FORMAT",
+                "type": "String",
+                "description": "Default date format pattern"
+            },
+            {
+                "name": "DEFAULT_DATETIME_FORMAT",
+                "type": "String",
+                "description": "Default datetime format pattern"
+            },
+            {
+                "name": "DEFAULT_TIME_FORMAT",
+                "type": "String",
+                "description": "Default time format pattern"
+            },
+            {
+                "name": "UTC_ZONE",
+                "type": "ZoneId",
+                "description": "UTC timezone identifier"
+            }
+        ],
+        "methods": [
+            {
+                "name": "formatDate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Formats a LocalDate to string using default format"
+            },
+            {
+                "name": "formatDate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Formats a LocalDate to string using custom pattern"
+            },
+            {
+                "name": "formatDateTime",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Formats a LocalDateTime to string using default format"
+            },
+            {
+                "name": "formatDateTime",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "dateTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Formats a LocalDateTime to string using custom pattern"
+            },
+            {
+                "name": "parseDate",
+                "returnType": "LocalDate",
+                "parameters": [
+                    {
+                        "name": "dateString",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses a date string using default format"
+            },
+            {
+                "name": "parseDate",
+                "returnType": "LocalDate",
+                "parameters": [
+                    {
+                        "name": "dateString",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses a date string using custom pattern"
+            },
+            {
+                "name": "parseDateTime",
+                "returnType": "LocalDateTime",
+                "parameters": [
+                    {
+                        "name": "dateTimeString",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses a datetime string using default format"
+            },
+            {
+                "name": "parseDateTime",
+                "returnType": "LocalDateTime",
+                "parameters": [
+                    {
+                        "name": "dateTimeString",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parses a datetime string using custom pattern"
+            },
+            {
+                "name": "convertToUtc",
+                "returnType": "ZonedDateTime",
+                "parameters": [
+                    {
+                        "name": "localDateTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "fromZone",
+                        "type": "ZoneId"
+                    }
+                ],
+                "description": "Converts LocalDateTime from specified zone to UTC"
+            },
+            {
+                "name": "convertFromUtc",
+                "returnType": "ZonedDateTime",
+                "parameters": [
+                    {
+                        "name": "utcDateTime",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "toZone",
+                        "type": "ZoneId"
+                    }
+                ],
+                "description": "Converts UTC LocalDateTime to specified zone"
+            },
+            {
+                "name": "getCurrentUtcDateTime",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Gets current datetime in UTC"
+            },
+            {
+                "name": "isValidDateFormat",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "dateString",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if a date string matches the given pattern"
+            },
+            {
+                "name": "getDaysBetween",
+                "returnType": "long",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDate"
+                    }
+                ],
+                "description": "Calculates the number of days between two dates"
+            },
+            {
+                "name": "addDays",
+                "returnType": "LocalDate",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "LocalDate"
+                    },
+                    {
+                        "name": "days",
+                        "type": "long"
+                    }
+                ],
+                "description": "Adds specified number of days to a date"
+            }
+        ]
+    },
+    {
+        "name": "StringUtil",
+        "package": "com.gradlemedium206.common.util",
+        "type": "utility",
+        "description": "Utility class for string manipulation, validation, formatting, and common string operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMPTY_STRING",
+                "type": "String",
+                "description": "Constant for empty string"
+            },
+            {
+                "name": "DEFAULT_DELIMITER",
+                "type": "String",
+                "description": "Default delimiter for string operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isBlank",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is null, empty or contains only whitespace"
+            },
+            {
+                "name": "isNotBlank",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is not null, not empty and contains non-whitespace characters"
+            },
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is null or empty"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string is not null and not empty"
+            },
+            {
+                "name": "defaultIfBlank",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "defaultStr",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns default string if input is blank"
+            },
+            {
+                "name": "defaultIfEmpty",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "defaultStr",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns default string if input is empty"
+            },
+            {
+                "name": "capitalize",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Capitalizes the first character of the string"
+            },
+            {
+                "name": "camelCase",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Converts string to camelCase format"
+            },
+            {
+                "name": "kebabCase",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Converts string to kebab-case format"
+            },
+            {
+                "name": "snakeCase",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Converts string to snake_case format"
+            },
+            {
+                "name": "join",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "elements",
+                        "type": "List<String>"
+                    },
+                    {
+                        "name": "delimiter",
+                        "type": "String"
+                    }
+                ],
+                "description": "Joins list of strings with delimiter"
+            },
+            {
+                "name": "split",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "delimiter",
+                        "type": "String"
+                    }
+                ],
+                "description": "Splits string by delimiter into list"
+            },
+            {
+                "name": "truncate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Truncates string to maximum length"
+            },
+            {
+                "name": "truncate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "suffix",
+                        "type": "String"
+                    }
+                ],
+                "description": "Truncates string to maximum length with suffix"
+            },
+            {
+                "name": "removeSpecialCharacters",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Removes special characters from string"
+            },
+            {
+                "name": "generateRandomString",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generates a random alphanumeric string of specified length"
+            }
+        ]
+    },
+    {
+        "name": "ValidationUtil",
+        "package": "com.gradlemedium206.common.util",
+        "type": "utility",
+        "description": "Utility class for custom validation logic, email validation, phone validation, and business rule validation",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMAIL_PATTERN",
+                "type": "Pattern",
+                "description": "Regex pattern for email validation"
+            },
+            {
+                "name": "PHONE_PATTERN",
+                "type": "Pattern",
+                "description": "Regex pattern for phone number validation"
+            },
+            {
+                "name": "PASSWORD_PATTERN",
+                "type": "Pattern",
+                "description": "Regex pattern for password strength validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isValidEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates email address format"
+            },
+            {
+                "name": "isValidPhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates phone number format"
+            },
+            {
+                "name": "isStrongPassword",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates password strength requirements"
+            },
+            {
+                "name": "isValidUrl",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "url",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates URL format"
+            },
+            {
+                "name": "isNumeric",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string contains only numeric characters"
+            },
+            {
+                "name": "isAlphabetic",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string contains only alphabetic characters"
+            },
+            {
+                "name": "isAlphanumeric",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if string contains only alphanumeric characters"
+            },
+            {
+                "name": "validateRequired",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates if required field is not null or empty"
+            },
+            {
+                "name": "validateLength",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "minLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    }
+                ],
+                "description": "Validates string length constraints"
+            },
+            {
+                "name": "validateRange",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "min",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "max",
+                        "type": "Number"
+                    }
+                ],
+                "description": "Validates numeric range constraints"
+            },
+            {
+                "name": "validatePattern",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "Pattern"
+                    },
+                    {
+                        "name": "errorMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates string against regex pattern"
+            },
+            {
+                "name": "validateCollection",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "collection",
+                        "type": "Collection<?>"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "minSize",
+                        "type": "int"
+                    },
+                    {
+                        "name": "maxSize",
+                        "type": "int"
+                    }
+                ],
+                "description": "Validates collection size constraints"
+            }
+        ]
+    },
+    {
+        "name": "EncryptionUtil",
+        "package": "com.gradlemedium206.common.util",
+        "type": "utility",
+        "description": "Utility class for encryption, decryption, hashing, and security-related operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_ALGORITHM",
+                "type": "String",
+                "description": "Default encryption algorithm"
+            },
+            {
+                "name": "DEFAULT_HASH_ALGORITHM",
+                "type": "String",
+                "description": "Default hashing algorithm"
+            },
+            {
+                "name": "SALT_LENGTH",
+                "type": "int",
+                "description": "Default salt length for hashing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "encrypt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "plainText",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Encrypts plain text with given key"
+            },
+            {
+                "name": "decrypt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "encryptedText",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Decrypts encrypted text with given key"
+            },
+            {
+                "name": "hash",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates hash of input string using default algorithm"
+            },
+            {
+                "name": "hash",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    },
+                    {
+                        "name": "salt",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates salted hash of input string"
+            },
+            {
+                "name": "generateSalt",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a random salt for hashing"
+            },
+            {
+                "name": "generateSalt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generates a random salt of specified length"
+            },
+            {
+                "name": "verifyHash",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    },
+                    {
+                        "name": "hash",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verifies if input matches the hash"
+            },
+            {
+                "name": "verifyHash",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    },
+                    {
+                        "name": "hash",
+                        "type": "String"
+                    },
+                    {
+                        "name": "salt",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verifies if input with salt matches the hash"
+            },
+            {
+                "name": "generateKey",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates a random encryption key"
+            },
+            {
+                "name": "generateKey",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generates a random encryption key of specified length"
+            },
+            {
+                "name": "base64Encode",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    }
+                ],
+                "description": "Encodes string to Base64"
+            },
+            {
+                "name": "base64Decode",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "encodedInput",
+                        "type": "String"
+                    }
+                ],
+                "description": "Decodes Base64 string"
+            },
+            {
+                "name": "md5Hash",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates MD5 hash of input string"
+            },
+            {
+                "name": "sha256Hash",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates SHA-256 hash of input string"
+            }
+        ]
+    }
+]

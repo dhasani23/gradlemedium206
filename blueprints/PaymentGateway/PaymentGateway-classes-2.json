@@ -1,0 +1,546 @@
+[
+  {
+    "name": "PaymentValidationService",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Service for validating payment requests, card details, and payment business rules with comprehensive validation logic",
+    "dependencies": ["com.gradlemedium206.paymentgateway.util.PaymentValidator"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "paymentValidator",
+        "type": "PaymentValidator",
+        "description": "Payment validator utility"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validatePaymentRequest",
+        "returnType": "ValidationResult",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Validates payment request comprehensively"
+      },
+      {
+        "name": "validateBusinessRules",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Validates payment against business rules"
+      },
+      {
+        "name": "checkDuplicatePayment",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "Checks for duplicate payment attempts"
+      }
+    ]
+  },
+  {
+    "name": "PaymentAuditService",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Service for maintaining payment audit trails and compliance logging with comprehensive audit capabilities",
+    "dependencies": ["com.gradlemedium206.paymentgateway.repository.PaymentAuditRepository"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "auditRepository",
+        "type": "PaymentAuditRepository",
+        "description": "Payment audit repository"
+      }
+    ],
+    "methods": [
+      {
+        "name": "auditPaymentEvent",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "payment",
+            "type": "Payment"
+          },
+          {
+            "name": "eventType",
+            "type": "String"
+          },
+          {
+            "name": "description",
+            "type": "String"
+          }
+        ],
+        "description": "Records payment audit event"
+      },
+      {
+        "name": "getAuditTrail",
+        "returnType": "List<PaymentAudit>",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Retrieves audit trail for payment"
+      },
+      {
+        "name": "generateComplianceReport",
+        "returnType": "ComplianceReport",
+        "parameters": [
+          {
+            "name": "startDate",
+            "type": "LocalDateTime"
+          },
+          {
+            "name": "endDate",
+            "type": "LocalDateTime"
+          }
+        ],
+        "description": "Generates compliance report"
+      }
+    ]
+  },
+  {
+    "name": "RefundService",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Service responsible for handling refund operations and refund processing workflows with multi-provider support",
+    "dependencies": ["com.gradlemedium206.paymentgateway.repository.RefundRepository", "com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "refundRepository",
+        "type": "RefundRepository",
+        "description": "Refund repository"
+      },
+      {
+        "name": "paymentProviders",
+        "type": "List<PaymentProvider>",
+        "description": "List of payment providers"
+      }
+    ],
+    "methods": [
+      {
+        "name": "processRefund",
+        "returnType": "RefundResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "RefundRequest"
+          }
+        ],
+        "description": "Processes refund request"
+      },
+      {
+        "name": "getRefundStatus",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "refundId",
+            "type": "String"
+          }
+        ],
+        "description": "Gets refund status"
+      },
+      {
+        "name": "cancelRefund",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "refundId",
+            "type": "String"
+          }
+        ],
+        "description": "Cancels pending refund"
+      },
+      {
+        "name": "getRefundHistory",
+        "returnType": "List<Refund>",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Gets refund history for payment"
+      }
+    ]
+  },
+  {
+    "name": "PaymentAnalyticsService",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Service for generating payment analytics, reports, and business intelligence with comprehensive metrics",
+    "dependencies": ["com.gradlemedium206.paymentgateway.repository.PaymentRepository"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "paymentRepository",
+        "type": "PaymentRepository",
+        "description": "Payment repository"
+      }
+    ],
+    "methods": [
+      {
+        "name": "generatePaymentReport",
+        "returnType": "PaymentReport",
+        "parameters": [
+          {
+            "name": "startDate",
+            "type": "LocalDateTime"
+          },
+          {
+            "name": "endDate",
+            "type": "LocalDateTime"
+          }
+        ],
+        "description": "Generates payment analytics report"
+      },
+      {
+        "name": "getPaymentMetrics",
+        "returnType": "PaymentMetrics",
+        "parameters": [
+          {
+            "name": "period",
+            "type": "String"
+          }
+        ],
+        "description": "Gets payment metrics for period"
+      },
+      {
+        "name": "getSuccessRate",
+        "returnType": "Double",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "String"
+          }
+        ],
+        "description": "Calculates success rate by provider"
+      },
+      {
+        "name": "getRevenueAnalytics",
+        "returnType": "RevenueAnalytics",
+        "parameters": [
+          {
+            "name": "timeframe",
+            "type": "String"
+          }
+        ],
+        "description": "Gets revenue analytics"
+      }
+    ]
+  },
+  {
+    "name": "PaymentNotificationService",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Service for handling payment notifications and webhooks from payment providers with event processing",
+    "dependencies": ["com.gradlemedium206.paymentgateway.service.PaymentService"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "paymentService",
+        "type": "PaymentService",
+        "description": "Payment service"
+      }
+    ],
+    "methods": [
+      {
+        "name": "handleWebhook",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "String"
+          },
+          {
+            "name": "payload",
+            "type": "String"
+          },
+          {
+            "name": "headers",
+            "type": "Map<String, String>"
+          }
+        ],
+        "description": "Handles webhook notifications from providers"
+      },
+      {
+        "name": "processPaymentNotification",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "notification",
+            "type": "PaymentNotification"
+          }
+        ],
+        "description": "Processes payment status notifications"
+      },
+      {
+        "name": "verifyWebhookSignature",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "payload",
+            "type": "String"
+          },
+          {
+            "name": "signature",
+            "type": "String"
+          },
+          {
+            "name": "provider",
+            "type": "String"
+          }
+        ],
+        "description": "Verifies webhook signature"
+      }
+    ]
+  },
+  {
+    "name": "PaymentService",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Core service that orchestrates payment processing operations across different payment providers with comprehensive payment management",
+    "dependencies": ["com.gradlemedium206.paymentgateway.service.StripePaymentProvider", "com.gradlemedium206.paymentgateway.service.PayPalPaymentProvider", "com.gradlemedium206.paymentgateway.repository.PaymentRepository"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "paymentRepository",
+        "type": "PaymentRepository",
+        "description": "Payment repository"
+      },
+      {
+        "name": "paymentProviders",
+        "type": "Map<String, PaymentProvider>",
+        "description": "Map of payment providers"
+      },
+      {
+        "name": "validationService",
+        "type": "PaymentValidationService",
+        "description": "Payment validation service"
+      },
+      {
+        "name": "auditService",
+        "type": "PaymentAuditService",
+        "description": "Payment audit service"
+      }
+    ],
+    "methods": [
+      {
+        "name": "processPayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Processes payment through appropriate provider"
+      },
+      {
+        "name": "getPaymentStatus",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Gets payment status"
+      },
+      {
+        "name": "cancelPayment",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Cancels pending payment"
+      },
+      {
+        "name": "getPaymentHistory",
+        "returnType": "List<Payment>",
+        "parameters": [
+          {
+            "name": "customerId",
+            "type": "String"
+          }
+        ],
+        "description": "Gets payment history for customer"
+      },
+      {
+        "name": "selectPaymentProvider",
+        "returnType": "PaymentProvider",
+        "parameters": [
+          {
+            "name": "paymentMethod",
+            "type": "PaymentMethod"
+          }
+        ],
+        "description": "Selects appropriate payment provider"
+      }
+    ]
+  },
+  {
+    "name": "PaymentExceptionHandler",
+    "package": "com.gradlemedium206.paymentgateway.exception",
+    "type": "handler",
+    "description": "Global exception handler for payment module exceptions and error responses with comprehensive error handling",
+    "dependencies": ["com.gradlemedium206.paymentgateway.exception.PaymentException"],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "handlePaymentException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "PaymentException"
+          }
+        ],
+        "description": "Handles payment-specific exceptions"
+      },
+      {
+        "name": "handleValidationException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "ValidationException"
+          }
+        ],
+        "description": "Handles validation exceptions"
+      },
+      {
+        "name": "handleGenericException",
+        "returnType": "ResponseEntity<ErrorResponse>",
+        "parameters": [
+          {
+            "name": "ex",
+            "type": "Exception"
+          }
+        ],
+        "description": "Handles generic exceptions"
+      }
+    ]
+  },
+  {
+    "name": "PaymentController",
+    "package": "com.gradlemedium206.paymentgateway.controller",
+    "type": "controller",
+    "description": "REST controller that handles payment-related HTTP requests and coordinates payment operations with comprehensive payment endpoints",
+    "dependencies": ["com.gradlemedium206.paymentgateway.service.PaymentService", "com.gradlemedium206.paymentgateway.service.RefundService"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "paymentService",
+        "type": "PaymentService",
+        "description": "Payment service"
+      },
+      {
+        "name": "refundService",
+        "type": "RefundService",
+        "description": "Refund service"
+      }
+    ],
+    "methods": [
+      {
+        "name": "processPayment",
+        "returnType": "ResponseEntity<PaymentResponse>",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Processes payment request"
+      },
+      {
+        "name": "getPaymentStatus",
+        "returnType": "ResponseEntity<PaymentResponse>",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Gets payment status"
+      },
+      {
+        "name": "cancelPayment",
+        "returnType": "ResponseEntity<Void>",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Cancels payment"
+      },
+      {
+        "name": "processRefund",
+        "returnType": "ResponseEntity<RefundResponse>",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "RefundRequest"
+          }
+        ],
+        "description": "Processes refund request"
+      },
+      {
+        "name": "getPaymentHistory",
+        "returnType": "ResponseEntity<List<Payment>>",
+        "parameters": [
+          {
+            "name": "customerId",
+            "type": "String"
+          }
+        ],
+        "description": "Gets payment history"
+      },
+      {
+        "name": "handleWebhook",
+        "returnType": "ResponseEntity<Void>",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "String"
+          },
+          {
+            "name": "payload",
+            "type": "String"
+          },
+          {
+            "name": "headers",
+            "type": "HttpHeaders"
+          }
+        ],
+        "description": "Handles payment provider webhooks"
+      }
+    ]
+  }
+]

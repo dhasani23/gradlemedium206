@@ -1,0 +1,557 @@
+[
+    {
+        "name": "InventoryDashboardService",
+        "package": "com.gradlemedium206.admindashboard.service",
+        "type": "service",
+        "description": "Service layer for inventory monitoring providing stock alerts and inventory analytics",
+        "dependencies": ["com.gradlemedium206.inventorymanagement.service.InventoryService", "com.gradlemedium206.admindashboard.repository.InventoryDashboardRepository", "org.springframework.stereotype.Service"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "com.gradlemedium206.inventorymanagement.service.InventoryService",
+                "description": "External inventory service for inventory operations"
+            },
+            {
+                "name": "inventoryDashboardRepository",
+                "type": "com.gradlemedium206.admindashboard.repository.InventoryDashboardRepository",
+                "description": "Repository for inventory dashboard queries"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getInventoryOverview",
+                "returnType": "com.gradlemedium206.admindashboard.dto.InventoryOverviewDto",
+                "parameters": [],
+                "description": "Returns comprehensive inventory overview with stock levels and alerts"
+            },
+            {
+                "name": "getLowStockAlerts",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.StockAlertDto>",
+                "parameters": [
+                    {
+                        "name": "threshold",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns list of products with stock below threshold as alerts"
+            },
+            {
+                "name": "getInventoryMovements",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.InventoryMovementDto>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "java.time.LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "java.time.LocalDateTime"
+                    }
+                ],
+                "description": "Returns inventory movements within the specified date range"
+            },
+            {
+                "name": "getInventoryValue",
+                "returnType": "java.math.BigDecimal",
+                "parameters": [],
+                "description": "Returns total value of current inventory"
+            }
+        ]
+    },
+    {
+        "name": "OrderManagementService",
+        "package": "com.gradlemedium206.admindashboard.service",
+        "type": "service",
+        "description": "Service layer for order management operations including order tracking and status management",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderService", "com.gradlemedium206.admindashboard.repository.OrderManagementRepository", "org.springframework.stereotype.Service"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "com.gradlemedium206.orderprocessing.service.OrderService",
+                "description": "External order service for order operations"
+            },
+            {
+                "name": "orderManagementRepository",
+                "type": "com.gradlemedium206.admindashboard.repository.OrderManagementRepository",
+                "description": "Repository for order management queries"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllOrders",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.OrderSummaryDto>",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns paginated list of all orders with summary information"
+            },
+            {
+                "name": "getOrdersByStatus",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.OrderSummaryDto>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns orders filtered by their status"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates order status and returns success indicator"
+            },
+            {
+                "name": "getOrderStatistics",
+                "returnType": "com.gradlemedium206.admindashboard.dto.OrderStatisticsDto",
+                "parameters": [],
+                "description": "Returns comprehensive order statistics and metrics"
+            }
+        ]
+    },
+    {
+        "name": "PaymentMonitoringService",
+        "package": "com.gradlemedium206.admindashboard.service",
+        "type": "service",
+        "description": "Service layer for payment monitoring providing transaction analytics and financial reporting",
+        "dependencies": ["com.gradlemedium206.paymentgateway.service.PaymentService", "com.gradlemedium206.admindashboard.repository.PaymentMonitoringRepository", "org.springframework.stereotype.Service"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "paymentService",
+                "type": "com.gradlemedium206.paymentgateway.service.PaymentService",
+                "description": "External payment service for payment operations"
+            },
+            {
+                "name": "paymentMonitoringRepository",
+                "type": "com.gradlemedium206.admindashboard.repository.PaymentMonitoringRepository",
+                "description": "Repository for payment monitoring queries"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPaymentOverview",
+                "returnType": "com.gradlemedium206.admindashboard.dto.PaymentOverviewDto",
+                "parameters": [],
+                "description": "Returns comprehensive payment overview with transaction summaries"
+            },
+            {
+                "name": "getFailedPayments",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.PaymentSummaryDto>",
+                "parameters": [
+                    {
+                        "name": "hours",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns failed payments within the last specified hours"
+            },
+            {
+                "name": "getRevenueReport",
+                "returnType": "com.gradlemedium206.admindashboard.dto.RevenueReportDto",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "java.time.LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "java.time.LocalDateTime"
+                    }
+                ],
+                "description": "Returns detailed revenue report for the specified date range"
+            },
+            {
+                "name": "getPaymentMethodStatistics",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.PaymentMethodStatsDto>",
+                "parameters": [],
+                "description": "Returns statistics grouped by payment method"
+            }
+        ]
+    },
+    {
+        "name": "SystemHealthService",
+        "package": "com.gradlemedium206.admindashboard.service",
+        "type": "service",
+        "description": "Service layer for system health monitoring and performance metrics collection",
+        "dependencies": ["com.gradlemedium206.admindashboard.repository.SystemHealthRepository", "org.springframework.stereotype.Service"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "systemHealthRepository",
+                "type": "com.gradlemedium206.admindashboard.repository.SystemHealthRepository",
+                "description": "Repository for system health queries"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSystemHealth",
+                "returnType": "com.gradlemedium206.admindashboard.dto.SystemHealthDto",
+                "parameters": [],
+                "description": "Returns current system health status with key indicators"
+            },
+            {
+                "name": "getPerformanceMetrics",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.PerformanceMetricDto>",
+                "parameters": [
+                    {
+                        "name": "hours",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns performance metrics for the last specified hours"
+            },
+            {
+                "name": "getErrorRateMetrics",
+                "returnType": "com.gradlemedium206.admindashboard.dto.ErrorRateDto",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "java.time.LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "java.time.LocalDateTime"
+                    }
+                ],
+                "description": "Returns error rate metrics within the specified date range"
+            },
+            {
+                "name": "getSystemAlerts",
+                "returnType": "java.util.List<com.gradlemedium206.admindashboard.dto.SystemAlertDto>",
+                "parameters": [],
+                "description": "Returns list of current system alerts and warnings"
+            }
+        ]
+    },
+    {
+        "name": "DashboardController",
+        "package": "com.gradlemedium206.admindashboard.controller",
+        "type": "controller",
+        "description": "Main dashboard controller that provides endpoints for administrative dashboard views and summary statistics",
+        "dependencies": ["com.gradlemedium206.admindashboard.service.DashboardService", "org.springframework.web.bind.annotation.RestController", "org.springframework.web.bind.annotation.RequestMapping"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dashboardService",
+                "type": "com.gradlemedium206.admindashboard.service.DashboardService",
+                "description": "Service for dashboard operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDashboard",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.DashboardSummaryDto>",
+                "parameters": [],
+                "description": "Returns main dashboard view with summary statistics"
+            },
+            {
+                "name": "getRevenueMetrics",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.RevenueMetricsDto>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "String"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns revenue metrics for specified date range"
+            },
+            {
+                "name": "getOrderTrends",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.OrderTrendDto>>",
+                "parameters": [
+                    {
+                        "name": "days",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns order trends for specified number of days"
+            },
+            {
+                "name": "getSystemOverview",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.SystemOverviewDto>",
+                "parameters": [],
+                "description": "Returns system overview with key metrics"
+            }
+        ]
+    },
+    {
+        "name": "UserManagementController",
+        "package": "com.gradlemedium206.admindashboard.controller",
+        "type": "controller",
+        "description": "Controller for user management operations including user listing, creation, updates, and role management",
+        "dependencies": ["com.gradlemedium206.admindashboard.service.UserManagementService", "org.springframework.web.bind.annotation.RestController", "org.springframework.web.bind.annotation.RequestMapping"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userManagementService",
+                "type": "com.gradlemedium206.admindashboard.service.UserManagementService",
+                "description": "Service for user management operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllUsers",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.UserSummaryDto>>",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns paginated list of all users"
+            },
+            {
+                "name": "getUsersByRole",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.UserSummaryDto>>",
+                "parameters": [
+                    {
+                        "name": "role",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns users filtered by role"
+            },
+            {
+                "name": "updateUserStatus",
+                "returnType": "org.springframework.http.ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates user status"
+            },
+            {
+                "name": "getUserStatistics",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.UserStatisticsDto>",
+                "parameters": [],
+                "description": "Returns user statistics and metrics"
+            }
+        ]
+    },
+    {
+        "name": "ProductAdminController",
+        "package": "com.gradlemedium206.admindashboard.controller",
+        "type": "controller",
+        "description": "Controller for product catalog administration including product CRUD operations and category management",
+        "dependencies": ["com.gradlemedium206.admindashboard.service.ProductAdminService", "org.springframework.web.bind.annotation.RestController", "org.springframework.web.bind.annotation.RequestMapping"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productAdminService",
+                "type": "com.gradlemedium206.admindashboard.service.ProductAdminService",
+                "description": "Service for product administration operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllProducts",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.ProductSummaryDto>>",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns paginated list of all products"
+            },
+            {
+                "name": "getLowStockProducts",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.ProductSummaryDto>>",
+                "parameters": [
+                    {
+                        "name": "threshold",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns products with low stock"
+            },
+            {
+                "name": "updateProductStatus",
+                "returnType": "org.springframework.http.ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates product status"
+            },
+            {
+                "name": "getProductStatistics",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.ProductStatisticsDto>",
+                "parameters": [],
+                "description": "Returns product statistics and metrics"
+            }
+        ]
+    },
+    {
+        "name": "InventoryDashboardController",
+        "package": "com.gradlemedium206.admindashboard.controller",
+        "type": "controller",
+        "description": "Controller for inventory monitoring dashboard with stock level alerts and inventory reports",
+        "dependencies": ["com.gradlemedium206.admindashboard.service.InventoryDashboardService", "org.springframework.web.bind.annotation.RestController", "org.springframework.web.bind.annotation.RequestMapping"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryDashboardService",
+                "type": "com.gradlemedium206.admindashboard.service.InventoryDashboardService",
+                "description": "Service for inventory dashboard operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getInventoryOverview",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.InventoryOverviewDto>",
+                "parameters": [],
+                "description": "Returns inventory overview with stock levels"
+            },
+            {
+                "name": "getLowStockAlerts",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.StockAlertDto>>",
+                "parameters": [
+                    {
+                        "name": "threshold",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns low stock alerts"
+            },
+            {
+                "name": "getInventoryMovements",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.InventoryMovementDto>>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "String"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns inventory movements for date range"
+            },
+            {
+                "name": "getInventoryValue",
+                "returnType": "org.springframework.http.ResponseEntity<java.math.BigDecimal>",
+                "parameters": [],
+                "description": "Returns total inventory value"
+            }
+        ]
+    },
+    {
+        "name": "OrderManagementController",
+        "package": "com.gradlemedium206.admindashboard.controller",
+        "type": "controller",
+        "description": "Controller for order management operations including order tracking, status updates, and order reports",
+        "dependencies": ["com.gradlemedium206.admindashboard.service.OrderManagementService", "org.springframework.web.bind.annotation.RestController", "org.springframework.web.bind.annotation.RequestMapping"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderManagementService",
+                "type": "com.gradlemedium206.admindashboard.service.OrderManagementService",
+                "description": "Service for order management operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllOrders",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.OrderSummaryDto>>",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Returns paginated list of all orders"
+            },
+            {
+                "name": "getOrdersByStatus",
+                "returnType": "org.springframework.http.ResponseEntity<java.util.List<com.gradlemedium206.admindashboard.dto.OrderSummaryDto>>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns orders by status"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "org.springframework.http.ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates order status"
+            },
+            {
+                "name": "getOrderStatistics",
+                "returnType": "org.springframework.http.ResponseEntity<com.gradlemedium206.admindashboard.dto.OrderStatisticsDto>",
+                "parameters": [],
+                "description": "Returns order statistics and metrics"
+            }
+        ]
+    }
+]

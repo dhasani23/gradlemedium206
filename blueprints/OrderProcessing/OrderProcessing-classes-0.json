@@ -1,0 +1,314 @@
+[
+    {
+        "name": "OrderStatus",
+        "package": "com.gradlemedium206.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining all possible order states in the order lifecycle",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": []
+    },
+    {
+        "name": "OrderEvent",
+        "package": "com.gradlemedium206.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining all possible order events that trigger state transitions",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": []
+    },
+    {
+        "name": "CartStatus",
+        "package": "com.gradlemedium206.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining shopping cart states",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": []
+    },
+    {
+        "name": "ReturnStatus",
+        "package": "com.gradlemedium206.orderprocessing.enums",
+        "type": "enum",
+        "description": "Enumeration defining return request states",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": []
+    },
+    {
+        "name": "Order",
+        "package": "com.gradlemedium206.orderprocessing.model",
+        "type": "model",
+        "description": "JPA entity representing an order in the system",
+        "dependencies": ["com.gradlemedium206.orderprocessing.enums.OrderStatus", "com.gradlemedium206.orderprocessing.model.OrderItem", "com.gradlemedium206.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "orderNumber",
+                "type": "String",
+                "description": "Unique order number identifier"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user who placed the order"
+            },
+            {
+                "name": "orderDate",
+                "type": "LocalDateTime",
+                "description": "Date and time when the order was placed"
+            },
+            {
+                "name": "status",
+                "type": "OrderStatus",
+                "description": "Current status of the order"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount of the order"
+            },
+            {
+                "name": "shippingAddress",
+                "type": "String",
+                "description": "Shipping address for the order"
+            },
+            {
+                "name": "billingAddress",
+                "type": "String",
+                "description": "Billing address for the order"
+            },
+            {
+                "name": "orderItems",
+                "type": "List<OrderItem>",
+                "description": "List of items in the order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotal",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculate the total amount of the order based on order items"
+            },
+            {
+                "name": "updateStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "newStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Update the order status"
+            },
+            {
+                "name": "canBeCancelled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the order can be cancelled in its current state"
+            }
+        ]
+    },
+    {
+        "name": "OrderItem",
+        "package": "com.gradlemedium206.orderprocessing.model",
+        "type": "model",
+        "description": "JPA entity representing an item within an order",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.Order", "com.gradlemedium206.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "order",
+                "type": "Order",
+                "description": "The order this item belongs to"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "ID of the product"
+            },
+            {
+                "name": "productName",
+                "type": "String",
+                "description": "Name of the product at the time of order"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Quantity of the product ordered"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Unit price of the product at the time of order"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this item (quantity * unit price)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculate the total price for this order item"
+            },
+            {
+                "name": "updateQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "newQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update the quantity and recalculate total price"
+            }
+        ]
+    },
+    {
+        "name": "Cart",
+        "package": "com.gradlemedium206.orderprocessing.model",
+        "type": "model",
+        "description": "JPA entity representing a shopping cart",
+        "dependencies": ["com.gradlemedium206.orderprocessing.enums.CartStatus", "com.gradlemedium206.orderprocessing.model.CartItem", "com.gradlemedium206.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user who owns the cart"
+            },
+            {
+                "name": "status",
+                "type": "CartStatus",
+                "description": "Current status of the cart"
+            },
+            {
+                "name": "sessionId",
+                "type": "String",
+                "description": "Session ID for anonymous users"
+            },
+            {
+                "name": "cartItems",
+                "type": "List<CartItem>",
+                "description": "List of items in the cart"
+            },
+            {
+                "name": "totalAmount",
+                "type": "BigDecimal",
+                "description": "Total amount of all items in the cart"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cartItem",
+                        "type": "CartItem"
+                    }
+                ],
+                "description": "Add an item to the cart"
+            },
+            {
+                "name": "removeItem",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "itemId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove an item from the cart"
+            },
+            {
+                "name": "calculateTotal",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculate the total amount of all items in the cart"
+            },
+            {
+                "name": "clear",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Clear all items from the cart"
+            }
+        ]
+    },
+    {
+        "name": "CartItem",
+        "package": "com.gradlemedium206.orderprocessing.model",
+        "type": "model",
+        "description": "JPA entity representing an item in a shopping cart",
+        "dependencies": ["com.gradlemedium206.orderprocessing.model.Cart", "com.gradlemedium206.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "cart",
+                "type": "Cart",
+                "description": "The cart this item belongs to"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "ID of the product"
+            },
+            {
+                "name": "productName",
+                "type": "String",
+                "description": "Name of the product"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Quantity of the product in the cart"
+            },
+            {
+                "name": "unitPrice",
+                "type": "BigDecimal",
+                "description": "Current unit price of the product"
+            },
+            {
+                "name": "totalPrice",
+                "type": "BigDecimal",
+                "description": "Total price for this item (quantity * unit price)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "updateQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "newQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update the quantity and recalculate total price"
+            },
+            {
+                "name": "calculateTotalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Calculate the total price for this cart item"
+            }
+        ]
+    }
+]

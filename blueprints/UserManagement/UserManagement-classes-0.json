@@ -1,0 +1,903 @@
+[
+    {
+        "name": "Permission",
+        "package": "com.gradlemedium206.usermanagement.model",
+        "type": "model",
+        "description": "Permission entity representing individual permissions that can be granted to roles",
+        "dependencies": ["com.gradlemedium206.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the permission"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Unique name of the permission"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Human-readable description of the permission"
+            },
+            {
+                "name": "resource",
+                "type": "String",
+                "description": "The resource this permission applies to"
+            },
+            {
+                "name": "action",
+                "type": "String",
+                "description": "The action allowed by this permission (CREATE, READ, UPDATE, DELETE)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "Permission",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "Permission",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "description",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with name and description"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get permission ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set permission ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get permission name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set permission name"
+            },
+            {
+                "name": "getDescription",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get permission description"
+            },
+            {
+                "name": "setDescription",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "description",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set permission description"
+            }
+        ]
+    },
+    {
+        "name": "Role",
+        "package": "com.gradlemedium206.usermanagement.model",
+        "type": "model",
+        "description": "Role entity representing user roles and permissions in the system",
+        "dependencies": ["com.gradlemedium206.common.model.BaseEntity", "com.gradlemedium206.usermanagement.model.Permission"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the role"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Unique name of the role"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Human-readable description of the role"
+            },
+            {
+                "name": "permissions",
+                "type": "Set<Permission>",
+                "description": "Set of permissions assigned to this role"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Whether this role is currently active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "Role",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "Role",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "description",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with name and description"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get role ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set role ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get role name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set role name"
+            },
+            {
+                "name": "addPermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "Permission"
+                    }
+                ],
+                "description": "Add a permission to this role"
+            },
+            {
+                "name": "removePermission",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "permission",
+                        "type": "Permission"
+                    }
+                ],
+                "description": "Remove a permission from this role"
+            }
+        ]
+    },
+    {
+        "name": "User",
+        "package": "com.gradlemedium206.usermanagement.model",
+        "type": "model",
+        "description": "Core user entity representing a user in the system with all personal information and authentication details",
+        "dependencies": ["com.gradlemedium206.common.model.BaseEntity", "com.gradlemedium206.usermanagement.model.UserRole"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the user"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Unique username for authentication"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "User's email address"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Encrypted password"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's phone number"
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "LocalDate",
+                "description": "User's date of birth"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Whether the user account is enabled"
+            },
+            {
+                "name": "accountNonExpired",
+                "type": "boolean",
+                "description": "Whether the user account is not expired"
+            },
+            {
+                "name": "credentialsNonExpired",
+                "type": "boolean",
+                "description": "Whether the user credentials are not expired"
+            },
+            {
+                "name": "accountNonLocked",
+                "type": "boolean",
+                "description": "Whether the user account is not locked"
+            },
+            {
+                "name": "lastLoginDate",
+                "type": "LocalDateTime",
+                "description": "Timestamp of the user's last login"
+            },
+            {
+                "name": "userRoles",
+                "type": "Set<UserRole>",
+                "description": "Set of roles assigned to this user"
+            }
+        ],
+        "methods": [
+            {
+                "name": "User",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "User",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    },
+                    {
+                        "name": "email",
+                        "type": "String"
+                    },
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with basic user information"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set user ID"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set username"
+            },
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get user's full name"
+            },
+            {
+                "name": "isActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if user is active and can login"
+            }
+        ]
+    },
+    {
+        "name": "UserRole",
+        "package": "com.gradlemedium206.usermanagement.model",
+        "type": "model",
+        "description": "Junction entity representing the many-to-many relationship between users and roles",
+        "dependencies": ["com.gradlemedium206.common.model.BaseEntity", "com.gradlemedium206.usermanagement.model.User", "com.gradlemedium206.usermanagement.model.Role"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the user-role relationship"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "The user in this relationship"
+            },
+            {
+                "name": "role",
+                "type": "Role",
+                "description": "The role in this relationship"
+            },
+            {
+                "name": "assignedDate",
+                "type": "LocalDateTime",
+                "description": "When this role was assigned to the user"
+            },
+            {
+                "name": "expiryDate",
+                "type": "LocalDateTime",
+                "description": "When this role assignment expires (optional)"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Whether this role assignment is currently active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "UserRole",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "UserRole",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    },
+                    {
+                        "name": "role",
+                        "type": "Role"
+                    }
+                ],
+                "description": "Constructor with user and role"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get user-role ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set user-role ID"
+            },
+            {
+                "name": "getUser",
+                "returnType": "User",
+                "parameters": [],
+                "description": "Get user"
+            },
+            {
+                "name": "setUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Set user"
+            },
+            {
+                "name": "getRole",
+                "returnType": "Role",
+                "parameters": [],
+                "description": "Get role"
+            },
+            {
+                "name": "setRole",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "role",
+                        "type": "Role"
+                    }
+                ],
+                "description": "Set role"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if this role assignment has expired"
+            }
+        ]
+    },
+    {
+        "name": "UserSession",
+        "package": "com.gradlemedium206.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing active user sessions for session management and security tracking",
+        "dependencies": ["com.gradlemedium206.common.model.BaseEntity", "com.gradlemedium206.usermanagement.model.User"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the session"
+            },
+            {
+                "name": "sessionId",
+                "type": "String",
+                "description": "Unique session identifier"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "The user associated with this session"
+            },
+            {
+                "name": "creationTime",
+                "type": "LocalDateTime",
+                "description": "When the session was created"
+            },
+            {
+                "name": "lastAccessTime",
+                "type": "LocalDateTime",
+                "description": "When the session was last accessed"
+            },
+            {
+                "name": "expiryTime",
+                "type": "LocalDateTime",
+                "description": "When the session expires"
+            },
+            {
+                "name": "ipAddress",
+                "type": "String",
+                "description": "IP address from which the session was created"
+            },
+            {
+                "name": "userAgent",
+                "type": "String",
+                "description": "User agent string from the client"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Whether the session is currently active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "UserSession",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "UserSession",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Constructor with session ID and user"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get session ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set session ID"
+            },
+            {
+                "name": "getSessionId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get session identifier"
+            },
+            {
+                "name": "setSessionId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sessionId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set session identifier"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the session has expired"
+            },
+            {
+                "name": "updateLastAccessTime",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Update the last access time to current time"
+            }
+        ]
+    },
+    {
+        "name": "PasswordResetToken",
+        "package": "com.gradlemedium206.usermanagement.model",
+        "type": "model",
+        "description": "Entity representing password reset tokens for secure password recovery functionality",
+        "dependencies": ["com.gradlemedium206.common.model.BaseEntity", "com.gradlemedium206.usermanagement.model.User"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the reset token"
+            },
+            {
+                "name": "token",
+                "type": "String",
+                "description": "The password reset token"
+            },
+            {
+                "name": "user",
+                "type": "User",
+                "description": "The user associated with this reset token"
+            },
+            {
+                "name": "expiryDate",
+                "type": "LocalDateTime",
+                "description": "When the token expires"
+            },
+            {
+                "name": "used",
+                "type": "boolean",
+                "description": "Whether the token has been used"
+            },
+            {
+                "name": "createdDate",
+                "type": "LocalDateTime",
+                "description": "When the token was created"
+            }
+        ],
+        "methods": [
+            {
+                "name": "PasswordResetToken",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "PasswordResetToken",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    },
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Constructor with token and user"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get token ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set token ID"
+            },
+            {
+                "name": "getToken",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get reset token"
+            },
+            {
+                "name": "setToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set reset token"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the token has expired"
+            },
+            {
+                "name": "isValid",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if the token is valid (not used and not expired)"
+            }
+        ]
+    },
+    {
+        "name": "PermissionRepository",
+        "package": "com.gradlemedium206.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for permission data access operations",
+        "dependencies": ["com.gradlemedium206.usermanagement.model.Permission"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<Permission>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find permission by name"
+            },
+            {
+                "name": "findByResource",
+                "returnType": "List<Permission>",
+                "parameters": [
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find permissions by resource"
+            },
+            {
+                "name": "findByResourceAndAction",
+                "returnType": "Optional<Permission>",
+                "parameters": [
+                    {
+                        "name": "resource",
+                        "type": "String"
+                    },
+                    {
+                        "name": "action",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find permission by resource and action"
+            }
+        ]
+    },
+    {
+        "name": "RoleRepository",
+        "package": "com.gradlemedium206.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for role data access operations and role-based queries",
+        "dependencies": ["com.gradlemedium206.usermanagement.model.Role"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<Role>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find role by name"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Role>",
+                "parameters": [],
+                "description": "Find all active roles"
+            },
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Role>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find roles by name containing text (case insensitive)"
+            }
+        ]
+    },
+    {
+        "name": "UserRepository",
+        "package": "com.gradlemedium206.usermanagement.repository",
+        "type": "repository",
+        "description": "Repository interface for user data access operations and custom user queries",
+        "dependencies": ["com.gradlemedium206.usermanagement.model.User"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUsername",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username"
+            },
+            {
+                "name": "findByEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by email"
+            },
+            {
+                "name": "findByUsernameOrEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    },
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username or email"
+            },
+            {
+                "name": "findByEnabledTrue",
+                "returnType": "List<User>",
+                "parameters": [],
+                "description": "Find all enabled users"
+            },
+            {
+                "name": "existsByUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if username exists"
+            },
+            {
+                "name": "existsByEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if email exists"
+            }
+        ]
+    }
+]

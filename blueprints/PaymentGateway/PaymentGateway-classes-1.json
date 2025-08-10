@@ -1,0 +1,552 @@
+[
+  {
+    "name": "PaymentValidator",
+    "package": "com.gradlemedium206.paymentgateway.util",
+    "type": "utility",
+    "description": "Utility class for payment validation logic including card validation, amount validation, and business rule checks",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "validatePaymentRequest",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Validates payment request for completeness and correctness"
+      },
+      {
+        "name": "validateAmount",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "amount",
+            "type": "BigDecimal"
+          }
+        ],
+        "description": "Validates payment amount is positive and within limits"
+      },
+      {
+        "name": "validateCurrency",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "currency",
+            "type": "String"
+          }
+        ],
+        "description": "Validates currency code is supported"
+      },
+      {
+        "name": "validateCardToken",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "token",
+            "type": "String"
+          }
+        ],
+        "description": "Validates card token format and integrity"
+      }
+    ]
+  },
+  {
+    "name": "StripeConfig",
+    "package": "com.gradlemedium206.paymentgateway.config",
+    "type": "configuration",
+    "description": "Configuration class for Stripe payment provider settings, API keys, and webhook configurations",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "apiKey",
+        "type": "String",
+        "description": "Stripe API key"
+      },
+      {
+        "name": "publishableKey",
+        "type": "String",
+        "description": "Stripe publishable key"
+      },
+      {
+        "name": "webhookSecret",
+        "type": "String",
+        "description": "Stripe webhook secret"
+      },
+      {
+        "name": "apiVersion",
+        "type": "String",
+        "description": "Stripe API version"
+      }
+    ],
+    "methods": [
+      {
+        "name": "stripeClient",
+        "returnType": "Stripe",
+        "parameters": [],
+        "description": "Creates configured Stripe client instance"
+      }
+    ]
+  },
+  {
+    "name": "PayPalConfig",
+    "package": "com.gradlemedium206.paymentgateway.config",
+    "type": "configuration",
+    "description": "Configuration class for PayPal payment provider settings, client credentials, and environment configurations",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "clientId",
+        "type": "String",
+        "description": "PayPal client ID"
+      },
+      {
+        "name": "clientSecret",
+        "type": "String",
+        "description": "PayPal client secret"
+      },
+      {
+        "name": "environment",
+        "type": "String",
+        "description": "PayPal environment (sandbox/production)"
+      },
+      {
+        "name": "baseUrl",
+        "type": "String",
+        "description": "PayPal API base URL"
+      }
+    ],
+    "methods": [
+      {
+        "name": "payPalEnvironment",
+        "returnType": "PayPalEnvironment",
+        "parameters": [],
+        "description": "Creates PayPal environment configuration"
+      }
+    ]
+  },
+  {
+    "name": "VaultConfig",
+    "package": "com.gradlemedium206.paymentgateway.config",
+    "type": "configuration",
+    "description": "Configuration class for Spring Vault integration providing secure credential management for payment providers",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "vaultUri",
+        "type": "String",
+        "description": "Vault server URI"
+      },
+      {
+        "name": "namespace",
+        "type": "String",
+        "description": "Vault namespace"
+      },
+      {
+        "name": "roleId",
+        "type": "String",
+        "description": "AppRole role ID"
+      },
+      {
+        "name": "secretId",
+        "type": "String",
+        "description": "AppRole secret ID"
+      }
+    ],
+    "methods": [
+      {
+        "name": "vaultTemplate",
+        "returnType": "VaultTemplate",
+        "parameters": [],
+        "description": "Creates configured VaultTemplate instance"
+      }
+    ]
+  },
+  {
+    "name": "PaymentRepository",
+    "package": "com.gradlemedium206.paymentgateway.repository",
+    "type": "repository",
+    "description": "Repository interface for payment entity database operations including complex queries for payment analytics",
+    "dependencies": ["com.gradlemedium206.paymentgateway.entity.Payment"],
+    "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByOrderId",
+        "returnType": "List<Payment>",
+        "parameters": [
+          {
+            "name": "orderId",
+            "type": "String"
+          }
+        ],
+        "description": "Finds payments by order ID"
+      },
+      {
+        "name": "findByCustomerId",
+        "returnType": "List<Payment>",
+        "parameters": [
+          {
+            "name": "customerId",
+            "type": "String"
+          }
+        ],
+        "description": "Finds payments by customer ID"
+      },
+      {
+        "name": "findByStatus",
+        "returnType": "List<Payment>",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "PaymentStatus"
+          }
+        ],
+        "description": "Finds payments by status"
+      },
+      {
+        "name": "findByTransactionId",
+        "returnType": "Optional<Payment>",
+        "parameters": [
+          {
+            "name": "transactionId",
+            "type": "String"
+          }
+        ],
+        "description": "Finds payment by transaction ID"
+      },
+      {
+        "name": "findPaymentsByDateRange",
+        "returnType": "List<Payment>",
+        "parameters": [
+          {
+            "name": "startDate",
+            "type": "LocalDateTime"
+          },
+          {
+            "name": "endDate",
+            "type": "LocalDateTime"
+          }
+        ],
+        "description": "Finds payments within date range"
+      }
+    ]
+  },
+  {
+    "name": "RefundRepository",
+    "package": "com.gradlemedium206.paymentgateway.repository",
+    "type": "repository",
+    "description": "Repository interface for refund entity database operations including refund history and status queries",
+    "dependencies": ["com.gradlemedium206.paymentgateway.entity.Refund"],
+    "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByPaymentId",
+        "returnType": "List<Refund>",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Finds refunds by payment ID"
+      },
+      {
+        "name": "findByStatus",
+        "returnType": "List<Refund>",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "String"
+          }
+        ],
+        "description": "Finds refunds by status"
+      },
+      {
+        "name": "findByRequestedBy",
+        "returnType": "List<Refund>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "String"
+          }
+        ],
+        "description": "Finds refunds requested by user"
+      }
+    ]
+  },
+  {
+    "name": "PaymentAuditRepository",
+    "package": "com.gradlemedium206.paymentgateway.repository",
+    "type": "repository",
+    "description": "Repository interface for payment audit entity database operations including audit trail queries and compliance reporting",
+    "dependencies": ["com.gradlemedium206.paymentgateway.entity.PaymentAudit"],
+    "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "findByPaymentId",
+        "returnType": "List<PaymentAudit>",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          }
+        ],
+        "description": "Finds audit records by payment ID"
+      },
+      {
+        "name": "findByEventType",
+        "returnType": "List<PaymentAudit>",
+        "parameters": [
+          {
+            "name": "eventType",
+            "type": "String"
+          }
+        ],
+        "description": "Finds audit records by event type"
+      },
+      {
+        "name": "findByUserId",
+        "returnType": "List<PaymentAudit>",
+        "parameters": [
+          {
+            "name": "userId",
+            "type": "String"
+          }
+        ],
+        "description": "Finds audit records by user ID"
+      }
+    ]
+  },
+  {
+    "name": "PaymentProvider",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "interface",
+    "description": "Interface defining common payment provider operations for different payment gateways including payment processing and refund operations",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [],
+    "methods": [
+      {
+        "name": "processPayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Processes payment through the provider"
+      },
+      {
+        "name": "verifyPayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "transactionId",
+            "type": "String"
+          }
+        ],
+        "description": "Verifies payment status with provider"
+      },
+      {
+        "name": "processRefund",
+        "returnType": "RefundResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "RefundRequest"
+          }
+        ],
+        "description": "Processes refund through the provider"
+      },
+      {
+        "name": "getProviderName",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns the name of the payment provider"
+      },
+      {
+        "name": "isSupported",
+        "returnType": "boolean",
+        "parameters": [
+          {
+            "name": "paymentMethod",
+            "type": "PaymentMethod"
+          }
+        ],
+        "description": "Checks if payment method is supported by provider"
+      }
+    ]
+  },
+  {
+    "name": "StripePaymentProvider",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Implementation of payment provider interface for Stripe payment processing with Stripe-specific payment handling",
+    "dependencies": ["com.gradlemedium206.paymentgateway.config.StripeConfig", "com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+    "implements": ["com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "stripeConfig",
+        "type": "StripeConfig",
+        "description": "Stripe configuration"
+      }
+    ],
+    "methods": [
+      {
+        "name": "processPayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Processes payment through Stripe API"
+      },
+      {
+        "name": "verifyPayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "transactionId",
+            "type": "String"
+          }
+        ],
+        "description": "Verifies payment with Stripe"
+      },
+      {
+        "name": "processRefund",
+        "returnType": "RefundResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "RefundRequest"
+          }
+        ],
+        "description": "Processes refund through Stripe"
+      },
+      {
+        "name": "createPaymentIntent",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Creates Stripe payment intent"
+      },
+      {
+        "name": "handleWebhook",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "payload",
+            "type": "String"
+          },
+          {
+            "name": "signature",
+            "type": "String"
+          }
+        ],
+        "description": "Handles Stripe webhook events"
+      }
+    ]
+  },
+  {
+    "name": "PayPalPaymentProvider",
+    "package": "com.gradlemedium206.paymentgateway.service",
+    "type": "service",
+    "description": "Implementation of payment provider interface for PayPal payment processing with PayPal-specific integration",
+    "dependencies": ["com.gradlemedium206.paymentgateway.config.PayPalConfig", "com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+    "implements": ["com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+    "extends": "",
+    "fields": [
+      {
+        "name": "payPalConfig",
+        "type": "PayPalConfig",
+        "description": "PayPal configuration"
+      }
+    ],
+    "methods": [
+      {
+        "name": "processPayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Processes payment through PayPal API"
+      },
+      {
+        "name": "verifyPayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "transactionId",
+            "type": "String"
+          }
+        ],
+        "description": "Verifies payment with PayPal"
+      },
+      {
+        "name": "processRefund",
+        "returnType": "RefundResponse",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "RefundRequest"
+          }
+        ],
+        "description": "Processes refund through PayPal"
+      },
+      {
+        "name": "createPayment",
+        "returnType": "String",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "PaymentRequest"
+          }
+        ],
+        "description": "Creates PayPal payment"
+      },
+      {
+        "name": "executePayment",
+        "returnType": "PaymentResponse",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "type": "String"
+          },
+          {
+            "name": "payerId",
+            "type": "String"
+          }
+        ],
+        "description": "Executes approved PayPal payment"
+      }
+    ]
+  }
+]

@@ -1,0 +1,625 @@
+[
+    {
+        "name": "InventoryController",
+        "package": "com.gradlemedium206.inventory.controller",
+        "type": "controller",
+        "description": "REST controller for inventory management operations including stock level queries, inventory updates, and reservation management",
+        "dependencies": ["com.gradlemedium206.inventory.service.InventoryService", "com.gradlemedium206.inventory.service.StockReservationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory management operations"
+            },
+            {
+                "name": "stockReservationService",
+                "type": "StockReservationService",
+                "description": "Service for stock reservation management"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getInventoryByProductId",
+                "returnType": "ResponseEntity<InventoryResponse>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get inventory information for a specific product"
+            },
+            {
+                "name": "updateInventory",
+                "returnType": "ResponseEntity<InventoryResponse>",
+                "parameters": [
+                    {
+                        "name": "inventoryRequest",
+                        "type": "InventoryRequest"
+                    }
+                ],
+                "description": "Update inventory information for a product"
+            },
+            {
+                "name": "reserveStock",
+                "returnType": "ResponseEntity<StockReservationResponse>",
+                "parameters": [
+                    {
+                        "name": "reservationRequest",
+                        "type": "StockReservationRequest"
+                    }
+                ],
+                "description": "Reserve stock for pending orders"
+            },
+            {
+                "name": "releaseReservation",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Release a stock reservation"
+            }
+        ]
+    },
+    {
+        "name": "StockController",
+        "package": "com.gradlemedium206.inventory.controller",
+        "type": "controller",
+        "description": "REST controller for stock management operations including stock adjustments, reorder management, and stock reporting",
+        "dependencies": ["com.gradlemedium206.inventory.service.StockService", "com.gradlemedium206.inventory.service.ReorderService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "stockService",
+                "type": "StockService",
+                "description": "Service for stock management operations"
+            },
+            {
+                "name": "reorderService",
+                "type": "ReorderService",
+                "description": "Service for reorder management"
+            }
+        ],
+        "methods": [
+            {
+                "name": "adjustStock",
+                "returnType": "ResponseEntity<StockResponse>",
+                "parameters": [
+                    {
+                        "name": "stockAdjustmentRequest",
+                        "type": "StockAdjustmentRequest"
+                    }
+                ],
+                "description": "Adjust stock levels for a product"
+            },
+            {
+                "name": "getStockMovements",
+                "returnType": "ResponseEntity<List<StockMovementResponse>>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Get stock movement history for a product"
+            },
+            {
+                "name": "triggerReorder",
+                "returnType": "ResponseEntity<ReorderResponse>",
+                "parameters": [
+                    {
+                        "name": "reorderRequest",
+                        "type": "ReorderRequest"
+                    }
+                ],
+                "description": "Trigger reorder process for low stock items"
+            }
+        ]
+    },
+    {
+        "name": "WarehouseController",
+        "package": "com.gradlemedium206.inventory.controller",
+        "type": "controller",
+        "description": "REST controller for warehouse management operations including warehouse inventory tracking and transfers",
+        "dependencies": ["com.gradlemedium206.inventory.service.WarehouseService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "warehouseService",
+                "type": "WarehouseService",
+                "description": "Service for warehouse management operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getWarehouseInventory",
+                "returnType": "ResponseEntity<List<WarehouseInventoryResponse>>",
+                "parameters": [
+                    {
+                        "name": "warehouseId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get inventory for a specific warehouse"
+            },
+            {
+                "name": "transferStock",
+                "returnType": "ResponseEntity<StockTransferResponse>",
+                "parameters": [
+                    {
+                        "name": "transferRequest",
+                        "type": "StockTransferRequest"
+                    }
+                ],
+                "description": "Transfer stock between warehouses"
+            },
+            {
+                "name": "getAllWarehouses",
+                "returnType": "ResponseEntity<List<WarehouseResponse>>",
+                "parameters": [],
+                "description": "Get all warehouses"
+            }
+        ]
+    },
+    {
+        "name": "InventoryService",
+        "package": "com.gradlemedium206.inventory.service",
+        "type": "service",
+        "description": "Main service for inventory management operations including stock level tracking, inventory updates, and integration with product catalog",
+        "dependencies": ["com.gradlemedium206.inventory.repository.InventoryRepository", "com.gradlemedium206.inventory.service.StockEventPublisher", "com.gradlemedium206.inventory.service.InventoryMetricsService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryRepository",
+                "type": "InventoryRepository",
+                "description": "Repository for inventory data access"
+            },
+            {
+                "name": "stockEventPublisher",
+                "type": "StockEventPublisher",
+                "description": "Publisher for stock-related events"
+            },
+            {
+                "name": "inventoryMetricsService",
+                "type": "InventoryMetricsService",
+                "description": "Service for inventory metrics collection"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getInventoryByProductId",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get inventory information for a specific product"
+            },
+            {
+                "name": "updateInventory",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Update inventory information"
+            },
+            {
+                "name": "checkStockAvailability",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Check if sufficient stock is available"
+            },
+            {
+                "name": "getAllInventories",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Get all inventory records"
+            }
+        ]
+    },
+    {
+        "name": "StockService",
+        "package": "com.gradlemedium206.inventory.service",
+        "type": "service",
+        "description": "Service for stock management operations including stock adjustments, stock movements, and stock validation",
+        "dependencies": ["com.gradlemedium206.inventory.repository.StockRepository", "com.gradlemedium206.inventory.repository.StockMovementRepository", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "stockRepository",
+                "type": "StockRepository",
+                "description": "Repository for stock data access"
+            },
+            {
+                "name": "stockMovementRepository",
+                "type": "StockMovementRepository",
+                "description": "Repository for stock movement data access"
+            },
+            {
+                "name": "stockEventPublisher",
+                "type": "StockEventPublisher",
+                "description": "Publisher for stock-related events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "adjustStock",
+                "returnType": "Stock",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "adjustment",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "reason",
+                        "type": "String"
+                    }
+                ],
+                "description": "Adjust stock levels for a product"
+            },
+            {
+                "name": "getStockByProductId",
+                "returnType": "Stock",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get stock information for a product"
+            },
+            {
+                "name": "recordStockMovement",
+                "returnType": "StockMovement",
+                "parameters": [
+                    {
+                        "name": "stockMovement",
+                        "type": "StockMovement"
+                    }
+                ],
+                "description": "Record a stock movement for audit trail"
+            },
+            {
+                "name": "getStockMovements",
+                "returnType": "List<StockMovement>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Get stock movement history for a product"
+            }
+        ]
+    },
+    {
+        "name": "StockReservationService",
+        "package": "com.gradlemedium206.inventory.service",
+        "type": "service",
+        "description": "Service for managing stock reservations for pending orders, reservation expiration, and reservation cleanup",
+        "dependencies": ["com.gradlemedium206.inventory.repository.StockReservationRepository", "com.gradlemedium206.inventory.service.StockService", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "stockReservationRepository",
+                "type": "StockReservationRepository",
+                "description": "Repository for stock reservation data access"
+            },
+            {
+                "name": "stockService",
+                "type": "StockService",
+                "description": "Service for stock operations"
+            },
+            {
+                "name": "stockEventPublisher",
+                "type": "StockEventPublisher",
+                "description": "Publisher for stock-related events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "reserveStock",
+                "returnType": "StockReservation",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Reserve stock for a pending order"
+            },
+            {
+                "name": "releaseReservation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Release a stock reservation"
+            },
+            {
+                "name": "confirmReservation",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Confirm a stock reservation when order is completed"
+            },
+            {
+                "name": "cleanupExpiredReservations",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Clean up expired reservations and return count of cleaned reservations"
+            }
+        ]
+    },
+    {
+        "name": "ReorderService",
+        "package": "com.gradlemedium206.inventory.service",
+        "type": "service",
+        "description": "Service for managing automatic reorder notifications, reorder point calculations, and supplier management",
+        "dependencies": ["com.gradlemedium206.inventory.repository.ReorderRepository", "com.gradlemedium206.inventory.service.InventoryService", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "reorderRepository",
+                "type": "ReorderRepository",
+                "description": "Repository for reorder data access"
+            },
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory operations"
+            },
+            {
+                "name": "stockEventPublisher",
+                "type": "StockEventPublisher",
+                "description": "Publisher for stock-related events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "checkReorderPoints",
+                "returnType": "List<Reorder>",
+                "parameters": [],
+                "description": "Check all products for reorder point triggers"
+            },
+            {
+                "name": "createReorderRequest",
+                "returnType": "Reorder",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Create a reorder request for a product"
+            },
+            {
+                "name": "updateReorderPoint",
+                "returnType": "Reorder",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "reorderPoint",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update reorder point for a product"
+            }
+        ]
+    },
+    {
+        "name": "WarehouseService",
+        "package": "com.gradlemedium206.inventory.service",
+        "type": "service",
+        "description": "Service for warehouse management operations including warehouse inventory tracking, stock transfers, and warehouse reporting",
+        "dependencies": ["com.gradlemedium206.inventory.repository.WarehouseRepository", "com.gradlemedium206.inventory.repository.WarehouseInventoryRepository", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "warehouseRepository",
+                "type": "WarehouseRepository",
+                "description": "Repository for warehouse data access"
+            },
+            {
+                "name": "warehouseInventoryRepository",
+                "type": "WarehouseInventoryRepository",
+                "description": "Repository for warehouse inventory data access"
+            },
+            {
+                "name": "stockEventPublisher",
+                "type": "StockEventPublisher",
+                "description": "Publisher for stock-related events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getWarehouseInventory",
+                "returnType": "List<WarehouseInventory>",
+                "parameters": [
+                    {
+                        "name": "warehouseId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get inventory for a specific warehouse"
+            },
+            {
+                "name": "transferStock",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "fromWarehouseId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "toWarehouseId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Transfer stock between warehouses"
+            },
+            {
+                "name": "getAllWarehouses",
+                "returnType": "List<Warehouse>",
+                "parameters": [],
+                "description": "Get all warehouses"
+            }
+        ]
+    },
+    {
+        "name": "StockEventPublisher",
+        "package": "com.gradlemedium206.inventory.service",
+        "type": "service",
+        "description": "Service for publishing stock-related events to Kafka for real-time inventory updates and notifications",
+        "dependencies": ["org.springframework.kafka.core.KafkaTemplate"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "kafkaTemplate",
+                "type": "KafkaTemplate<String, Object>",
+                "description": "Kafka template for publishing messages"
+            },
+            {
+                "name": "inventoryTopicName",
+                "type": "String",
+                "description": "Topic name for inventory events"
+            }
+        ],
+        "methods": [
+            {
+                "name": "publishStockUpdateEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "previousQuantity",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "newQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Publish stock update event to Kafka"
+            },
+            {
+                "name": "publishStockReservationEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "reservationId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Publish stock reservation event to Kafka"
+            },
+            {
+                "name": "publishReorderEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "currentStock",
+                        "type": "Integer"
+                    },
+                    {
+                        "name": "reorderPoint",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Publish reorder event to Kafka"
+            }
+        ]
+    }
+]

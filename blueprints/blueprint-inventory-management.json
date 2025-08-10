@@ -1,0 +1,226 @@
+{
+    "module": "InventoryManagement",
+    "description": "Inventory management module responsible for tracking product stock levels, managing inventory updates, handling stock reservations, and providing real-time inventory information. This module implements stock level monitoring, automatic reorder notifications, inventory adjustment workflows, stock reservation for pending orders, warehouse management integration, and inventory reporting. It uses Kafka for real-time inventory updates and provides metrics for inventory monitoring and analytics.",
+    "file_count": 22,
+    "module_path": "inventory-management",
+    "internal_dependencies": ["common", "product-catalog"],
+    "external_dependencies": {
+        "spring-boot-starter-data-jpa": "2.0.0.RELEASE",
+        "spring-kafka": "2.1.0.RELEASE",
+        "micrometer-registry-prometheus": "1.0.0"
+    },
+    "classes": [
+        {
+            "name": "InventoryController",
+            "package": "com.gradlemedium206.inventory.controller",
+            "type": "controller",
+            "description": "REST controller for inventory management operations including stock level queries, inventory updates, and reservation management",
+            "dependencies": ["com.gradlemedium206.inventory.service.InventoryService", "com.gradlemedium206.inventory.service.StockReservationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StockController",
+            "package": "com.gradlemedium206.inventory.controller",
+            "type": "controller",
+            "description": "REST controller for stock management operations including stock adjustments, reorder management, and stock reporting",
+            "dependencies": ["com.gradlemedium206.inventory.service.StockService", "com.gradlemedium206.inventory.service.ReorderService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "WarehouseController",
+            "package": "com.gradlemedium206.inventory.controller",
+            "type": "controller",
+            "description": "REST controller for warehouse management operations including warehouse inventory tracking and transfers",
+            "dependencies": ["com.gradlemedium206.inventory.service.WarehouseService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryService",
+            "package": "com.gradlemedium206.inventory.service",
+            "type": "service",
+            "description": "Main service for inventory management operations including stock level tracking, inventory updates, and integration with product catalog",
+            "dependencies": ["com.gradlemedium206.inventory.repository.InventoryRepository", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StockService",
+            "package": "com.gradlemedium206.inventory.service",
+            "type": "service",
+            "description": "Service for stock management operations including stock adjustments, stock movements, and stock validation",
+            "dependencies": ["com.gradlemedium206.inventory.repository.StockRepository", "com.gradlemedium206.inventory.repository.StockMovementRepository", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StockReservationService",
+            "package": "com.gradlemedium206.inventory.service",
+            "type": "service",
+            "description": "Service for managing stock reservations for pending orders, reservation expiration, and reservation cleanup",
+            "dependencies": ["com.gradlemedium206.inventory.repository.StockReservationRepository", "com.gradlemedium206.inventory.service.StockService", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ReorderService",
+            "package": "com.gradlemedium206.inventory.service",
+            "type": "service",
+            "description": "Service for managing automatic reorder notifications, reorder point calculations, and supplier management",
+            "dependencies": ["com.gradlemedium206.inventory.repository.ReorderRepository", "com.gradlemedium206.inventory.service.InventoryService", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "WarehouseService",
+            "package": "com.gradlemedium206.inventory.service",
+            "type": "service",
+            "description": "Service for warehouse management operations including warehouse inventory tracking, stock transfers, and warehouse reporting",
+            "dependencies": ["com.gradlemedium206.inventory.repository.WarehouseRepository", "com.gradlemedium206.inventory.repository.WarehouseInventoryRepository", "com.gradlemedium206.inventory.service.StockEventPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StockEventPublisher",
+            "package": "com.gradlemedium206.inventory.service",
+            "type": "service",
+            "description": "Service for publishing stock-related events to Kafka for real-time inventory updates and notifications",
+            "dependencies": ["org.springframework.kafka.core.KafkaTemplate"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryRepository",
+            "package": "com.gradlemedium206.inventory.repository",
+            "type": "repository",
+            "description": "JPA repository for inventory entity operations including stock level queries and inventory data persistence",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Inventory"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "StockRepository",
+            "package": "com.gradlemedium206.inventory.repository",
+            "type": "repository",
+            "description": "JPA repository for stock entity operations including stock queries and stock data persistence",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Stock"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "StockMovementRepository",
+            "package": "com.gradlemedium206.inventory.repository",
+            "type": "repository",
+            "description": "JPA repository for stock movement entity operations including movement history and audit trails",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.StockMovement"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "StockReservationRepository",
+            "package": "com.gradlemedium206.inventory.repository",
+            "type": "repository",
+            "description": "JPA repository for stock reservation entity operations including reservation queries and management",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.StockReservation"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "ReorderRepository",
+            "package": "com.gradlemedium206.inventory.repository",
+            "type": "repository",
+            "description": "JPA repository for reorder entity operations including reorder point management and supplier information",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Reorder"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "WarehouseRepository",
+            "package": "com.gradlemedium206.inventory.repository",
+            "type": "repository",
+            "description": "JPA repository for warehouse entity operations including warehouse information and management",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.Warehouse"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "WarehouseInventoryRepository",
+            "package": "com.gradlemedium206.inventory.repository",
+            "type": "repository",
+            "description": "JPA repository for warehouse inventory entity operations including warehouse-specific inventory tracking",
+            "dependencies": ["org.springframework.data.jpa.repository.JpaRepository", "com.gradlemedium206.inventory.model.WarehouseInventory"],
+            "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+            "extends": ""
+        },
+        {
+            "name": "Inventory",
+            "package": "com.gradlemedium206.inventory.model",
+            "type": "model",
+            "description": "JPA entity representing inventory information including product stock levels, availability, and inventory metadata",
+            "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Stock",
+            "package": "com.gradlemedium206.inventory.model",
+            "type": "model",
+            "description": "JPA entity representing stock information including current stock levels, reserved stock, and stock thresholds",
+            "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StockMovement",
+            "package": "com.gradlemedium206.inventory.model",
+            "type": "model",
+            "description": "JPA entity representing stock movement records including movement type, quantity, and timestamp for audit trails",
+            "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StockReservation",
+            "package": "com.gradlemedium206.inventory.model",
+            "type": "model",
+            "description": "JPA entity representing stock reservations including reservation details, expiration time, and reservation status",
+            "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "inventory-management/build.gradle",
+            "description": "Gradle build file for the InventoryManagement module"
+        },
+        {
+            "path": "inventory-management/src/main/resources/application.yml",
+            "description": "Configuration properties for the InventoryManagement module including database, Kafka, and metrics settings"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium206.inventory.model.Inventory",
+        "com.gradlemedium206.inventory.model.Stock",
+        "com.gradlemedium206.inventory.model.StockMovement",
+        "com.gradlemedium206.inventory.model.StockReservation",
+        "com.gradlemedium206.inventory.repository.InventoryRepository",
+        "com.gradlemedium206.inventory.repository.StockRepository",
+        "com.gradlemedium206.inventory.repository.StockMovementRepository",
+        "com.gradlemedium206.inventory.repository.StockReservationRepository",
+        "com.gradlemedium206.inventory.repository.ReorderRepository",
+        "com.gradlemedium206.inventory.repository.WarehouseRepository",
+        "com.gradlemedium206.inventory.repository.WarehouseInventoryRepository",
+        "com.gradlemedium206.inventory.service.StockEventPublisher",
+        "com.gradlemedium206.inventory.service.StockService",
+        "com.gradlemedium206.inventory.service.StockReservationService",
+        "com.gradlemedium206.inventory.service.ReorderService",
+        "com.gradlemedium206.inventory.service.WarehouseService",
+        "com.gradlemedium206.inventory.service.InventoryService",
+        "com.gradlemedium206.inventory.controller.InventoryController",
+        "com.gradlemedium206.inventory.controller.StockController",
+        "com.gradlemedium206.inventory.controller.WarehouseController"
+    ]
+}

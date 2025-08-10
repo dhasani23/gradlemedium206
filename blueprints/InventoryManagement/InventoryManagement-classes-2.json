@@ -1,0 +1,380 @@
+[
+    {
+        "name": "StockMovement",
+        "package": "com.gradlemedium206.inventory.model",
+        "type": "model",
+        "description": "JPA entity representing stock movement records including movement type, quantity, and timestamp for audit trails",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for stock movement"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "warehouseId",
+                "type": "Long",
+                "description": "Warehouse identifier"
+            },
+            {
+                "name": "movementType",
+                "type": "String",
+                "description": "Type of movement (IN, OUT, TRANSFER, ADJUSTMENT)"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Quantity moved"
+            },
+            {
+                "name": "reason",
+                "type": "String",
+                "description": "Reason for movement"
+            },
+            {
+                "name": "reference",
+                "type": "String",
+                "description": "Reference number or ID"
+            },
+            {
+                "name": "movementDate",
+                "type": "LocalDateTime",
+                "description": "Date and time of movement"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "User who initiated the movement"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isInboundMovement",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if movement is inbound (increases stock)"
+            },
+            {
+                "name": "isOutboundMovement",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if movement is outbound (decreases stock)"
+            }
+        ]
+    },
+    {
+        "name": "StockReservation",
+        "package": "com.gradlemedium206.inventory.model",
+        "type": "model",
+        "description": "JPA entity representing stock reservations including reservation details, expiration time, and reservation status",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for stock reservation"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "orderId",
+                "type": "Long",
+                "description": "Order identifier"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Reserved quantity"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Reservation status (ACTIVE, EXPIRED, CONFIRMED, CANCELLED)"
+            },
+            {
+                "name": "createdDate",
+                "type": "LocalDateTime",
+                "description": "Date reservation was created"
+            },
+            {
+                "name": "expirationTime",
+                "type": "LocalDateTime",
+                "description": "Expiration time of reservation"
+            },
+            {
+                "name": "confirmedDate",
+                "type": "LocalDateTime",
+                "description": "Date reservation was confirmed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if reservation is expired"
+            },
+            {
+                "name": "confirm",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Confirm the reservation"
+            },
+            {
+                "name": "cancel",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Cancel the reservation"
+            }
+        ]
+    },
+    {
+        "name": "Reorder",
+        "package": "com.gradlemedium206.inventory.model",
+        "type": "model",
+        "description": "JPA entity representing reorder information including reorder points, reorder quantities, and supplier details",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for reorder"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "supplierId",
+                "type": "Long",
+                "description": "Supplier identifier"
+            },
+            {
+                "name": "reorderPoint",
+                "type": "Integer",
+                "description": "Stock level that triggers reorder"
+            },
+            {
+                "name": "reorderQuantity",
+                "type": "Integer",
+                "description": "Quantity to reorder"
+            },
+            {
+                "name": "leadTime",
+                "type": "Integer",
+                "description": "Lead time in days"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Reorder status (PENDING, ORDERED, RECEIVED, CANCELLED)"
+            },
+            {
+                "name": "createdDate",
+                "type": "LocalDateTime",
+                "description": "Date reorder was created"
+            },
+            {
+                "name": "lastOrderDate",
+                "type": "LocalDateTime",
+                "description": "Date of last order"
+            }
+        ],
+        "methods": [
+            {
+                "name": "shouldReorder",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "currentStock",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Check if reorder should be triggered based on current stock"
+            },
+            {
+                "name": "markAsOrdered",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Mark reorder as ordered"
+            }
+        ]
+    },
+    {
+        "name": "Warehouse",
+        "package": "com.gradlemedium206.inventory.model",
+        "type": "model",
+        "description": "JPA entity representing warehouse information including warehouse details, location, and capacity",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for warehouse"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Warehouse name"
+            },
+            {
+                "name": "location",
+                "type": "String",
+                "description": "Warehouse location"
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "description": "Warehouse address"
+            },
+            {
+                "name": "capacity",
+                "type": "Integer",
+                "description": "Warehouse capacity"
+            },
+            {
+                "name": "managerId",
+                "type": "Long",
+                "description": "Warehouse manager ID"
+            },
+            {
+                "name": "active",
+                "type": "Boolean",
+                "description": "Whether warehouse is active"
+            },
+            {
+                "name": "createdDate",
+                "type": "LocalDateTime",
+                "description": "Date warehouse was created"
+            }
+        ],
+        "methods": [
+            {
+                "name": "activate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Activate the warehouse"
+            },
+            {
+                "name": "deactivate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Deactivate the warehouse"
+            },
+            {
+                "name": "hasCapacity",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "additionalItems",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Check if warehouse has capacity for additional items"
+            }
+        ]
+    },
+    {
+        "name": "WarehouseInventory",
+        "package": "com.gradlemedium206.inventory.model",
+        "type": "model",
+        "description": "JPA entity representing warehouse-specific inventory including warehouse stock levels and location-specific inventory data",
+        "dependencies": ["javax.persistence.Entity", "javax.persistence.Id", "javax.persistence.GeneratedValue"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Primary key for warehouse inventory"
+            },
+            {
+                "name": "warehouseId",
+                "type": "Long",
+                "description": "Warehouse identifier"
+            },
+            {
+                "name": "productId",
+                "type": "Long",
+                "description": "Product identifier"
+            },
+            {
+                "name": "quantity",
+                "type": "Integer",
+                "description": "Product quantity in warehouse"
+            },
+            {
+                "name": "reservedQuantity",
+                "type": "Integer",
+                "description": "Reserved quantity in warehouse"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "Integer",
+                "description": "Available quantity in warehouse"
+            },
+            {
+                "name": "locationCode",
+                "type": "String",
+                "description": "Location code within warehouse"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "updateQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "newQuantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update warehouse inventory quantity"
+            },
+            {
+                "name": "reserveQuantity",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "reserveAmount",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Reserve quantity if available"
+            },
+            {
+                "name": "releaseReservedQuantity",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "releaseAmount",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Release reserved quantity"
+            }
+        ]
+    }
+]

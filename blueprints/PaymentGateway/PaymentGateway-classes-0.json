@@ -1,0 +1,591 @@
+[
+  {
+    "name": "PaymentStatus",
+    "package": "com.gradlemedium206.paymentgateway.enums",
+    "type": "enum",
+    "description": "Enumeration defining possible payment transaction statuses including PENDING, PROCESSING, COMPLETED, FAILED, CANCELLED, and REFUNDED",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "PENDING",
+        "type": "PaymentStatus",
+        "description": "Payment is pending confirmation"
+      },
+      {
+        "name": "PROCESSING",
+        "type": "PaymentStatus",
+        "description": "Payment is being processed"
+      },
+      {
+        "name": "COMPLETED",
+        "type": "PaymentStatus",
+        "description": "Payment has been completed successfully"
+      },
+      {
+        "name": "FAILED",
+        "type": "PaymentStatus",
+        "description": "Payment has failed"
+      },
+      {
+        "name": "CANCELLED",
+        "type": "PaymentStatus",
+        "description": "Payment has been cancelled"
+      },
+      {
+        "name": "REFUNDED",
+        "type": "PaymentStatus",
+        "description": "Payment has been refunded"
+      }
+    ],
+    "methods": [
+      {
+        "name": "getDescription",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns human-readable description of the payment status"
+      }
+    ]
+  },
+  {
+    "name": "PaymentMethod",
+    "package": "com.gradlemedium206.paymentgateway.enums",
+    "type": "enum",
+    "description": "Enumeration defining supported payment methods including CREDIT_CARD, DEBIT_CARD, PAYPAL, STRIPE, BANK_TRANSFER, and DIGITAL_WALLET",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "CREDIT_CARD",
+        "type": "PaymentMethod",
+        "description": "Credit card payment method"
+      },
+      {
+        "name": "DEBIT_CARD",
+        "type": "PaymentMethod",
+        "description": "Debit card payment method"
+      },
+      {
+        "name": "PAYPAL",
+        "type": "PaymentMethod",
+        "description": "PayPal payment method"
+      },
+      {
+        "name": "STRIPE",
+        "type": "PaymentMethod",
+        "description": "Stripe payment method"
+      },
+      {
+        "name": "BANK_TRANSFER",
+        "type": "PaymentMethod",
+        "description": "Bank transfer payment method"
+      },
+      {
+        "name": "DIGITAL_WALLET",
+        "type": "PaymentMethod",
+        "description": "Digital wallet payment method"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isCardBased",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Returns true if payment method is card-based"
+      },
+      {
+        "name": "getDisplayName",
+        "returnType": "String",
+        "parameters": [],
+        "description": "Returns display name for the payment method"
+      }
+    ]
+  },
+  {
+    "name": "PaymentException",
+    "package": "com.gradlemedium206.paymentgateway.exception",
+    "type": "exception",
+    "description": "Custom exception class for payment-related errors and exceptional scenarios with error codes and context information",
+    "dependencies": ["com.gradlemedium206.common.exception.BaseException"],
+    "implements": [],
+    "extends": "com.gradlemedium206.common.exception.BaseException",
+    "fields": [
+      {
+        "name": "errorCode",
+        "type": "String",
+        "description": "Specific error code for the payment exception"
+      },
+      {
+        "name": "paymentId",
+        "type": "String",
+        "description": "ID of the payment that caused the exception"
+      }
+    ],
+    "methods": [
+      {
+        "name": "PaymentException",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with error message"
+      },
+      {
+        "name": "PaymentException",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "errorCode",
+            "type": "String"
+          }
+        ],
+        "description": "Constructor with error message and error code"
+      },
+      {
+        "name": "PaymentException",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "message",
+            "type": "String"
+          },
+          {
+            "name": "cause",
+            "type": "Throwable"
+          }
+        ],
+        "description": "Constructor with error message and cause"
+      }
+    ]
+  },
+  {
+    "name": "PaymentRequest",
+    "package": "com.gradlemedium206.paymentgateway.dto",
+    "type": "model",
+    "description": "DTO for payment request data containing payment details, customer information, and transaction metadata",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "orderId",
+        "type": "String",
+        "description": "ID of the order being paid for"
+      },
+      {
+        "name": "amount",
+        "type": "BigDecimal",
+        "description": "Payment amount"
+      },
+      {
+        "name": "currency",
+        "type": "String",
+        "description": "Currency code for the payment"
+      },
+      {
+        "name": "paymentMethod",
+        "type": "PaymentMethod",
+        "description": "Selected payment method"
+      },
+      {
+        "name": "customerEmail",
+        "type": "String",
+        "description": "Customer email address"
+      },
+      {
+        "name": "cardToken",
+        "type": "String",
+        "description": "Tokenized card information"
+      },
+      {
+        "name": "description",
+        "type": "String",
+        "description": "Payment description"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Validates the payment request data"
+      }
+    ]
+  },
+  {
+    "name": "PaymentResponse",
+    "package": "com.gradlemedium206.paymentgateway.dto",
+    "type": "model",
+    "description": "DTO for payment response data containing transaction results, status, and processing details",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "paymentId",
+        "type": "String",
+        "description": "Unique payment identifier"
+      },
+      {
+        "name": "transactionId",
+        "type": "String",
+        "description": "Transaction ID from payment provider"
+      },
+      {
+        "name": "status",
+        "type": "PaymentStatus",
+        "description": "Current payment status"
+      },
+      {
+        "name": "amount",
+        "type": "BigDecimal",
+        "description": "Payment amount"
+      },
+      {
+        "name": "currency",
+        "type": "String",
+        "description": "Currency code"
+      },
+      {
+        "name": "message",
+        "type": "String",
+        "description": "Response message from payment provider"
+      },
+      {
+        "name": "timestamp",
+        "type": "LocalDateTime",
+        "description": "Timestamp of payment processing"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isSuccessful",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Returns true if payment was successful"
+      }
+    ]
+  },
+  {
+    "name": "RefundRequest",
+    "package": "com.gradlemedium206.paymentgateway.dto",
+    "type": "model",
+    "description": "DTO for refund request data containing refund details, reason, and original payment reference",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "paymentId",
+        "type": "String",
+        "description": "ID of the original payment to refund"
+      },
+      {
+        "name": "amount",
+        "type": "BigDecimal",
+        "description": "Refund amount"
+      },
+      {
+        "name": "reason",
+        "type": "String",
+        "description": "Reason for the refund"
+      },
+      {
+        "name": "requestedBy",
+        "type": "String",
+        "description": "User who requested the refund"
+      }
+    ],
+    "methods": [
+      {
+        "name": "validate",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Validates the refund request data"
+      }
+    ]
+  },
+  {
+    "name": "RefundResponse",
+    "package": "com.gradlemedium206.paymentgateway.dto",
+    "type": "model",
+    "description": "DTO for refund response data containing refund results, status, and processing information",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "refundId",
+        "type": "String",
+        "description": "Unique refund identifier"
+      },
+      {
+        "name": "paymentId",
+        "type": "String",
+        "description": "Original payment ID"
+      },
+      {
+        "name": "amount",
+        "type": "BigDecimal",
+        "description": "Refunded amount"
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "description": "Refund status"
+      },
+      {
+        "name": "message",
+        "type": "String",
+        "description": "Response message"
+      },
+      {
+        "name": "timestamp",
+        "type": "LocalDateTime",
+        "description": "Refund processing timestamp"
+      }
+    ],
+    "methods": [
+      {
+        "name": "isSuccessful",
+        "returnType": "boolean",
+        "parameters": [],
+        "description": "Returns true if refund was successful"
+      }
+    ]
+  },
+  {
+    "name": "Payment",
+    "package": "com.gradlemedium206.paymentgateway.entity",
+    "type": "model",
+    "description": "Entity representing a payment transaction with all relevant payment information, audit fields, and relationships",
+    "dependencies": [],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "description": "Unique payment identifier"
+      },
+      {
+        "name": "orderId",
+        "type": "String",
+        "description": "Associated order ID"
+      },
+      {
+        "name": "customerId",
+        "type": "String",
+        "description": "Customer ID who made the payment"
+      },
+      {
+        "name": "amount",
+        "type": "BigDecimal",
+        "description": "Payment amount"
+      },
+      {
+        "name": "currency",
+        "type": "String",
+        "description": "Currency code"
+      },
+      {
+        "name": "paymentMethod",
+        "type": "PaymentMethod",
+        "description": "Payment method used"
+      },
+      {
+        "name": "status",
+        "type": "PaymentStatus",
+        "description": "Current payment status"
+      },
+      {
+        "name": "transactionId",
+        "type": "String",
+        "description": "External transaction ID"
+      },
+      {
+        "name": "providerName",
+        "type": "String",
+        "description": "Payment provider name"
+      },
+      {
+        "name": "createdAt",
+        "type": "LocalDateTime",
+        "description": "Payment creation timestamp"
+      },
+      {
+        "name": "updatedAt",
+        "type": "LocalDateTime",
+        "description": "Last update timestamp"
+      }
+    ],
+    "methods": [
+      {
+        "name": "updateStatus",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "newStatus",
+            "type": "PaymentStatus"
+          }
+        ],
+        "description": "Updates payment status and timestamp"
+      }
+    ]
+  },
+  {
+    "name": "Refund",
+    "package": "com.gradlemedium206.paymentgateway.entity",
+    "type": "model",
+    "description": "Entity representing a refund transaction linked to original payment with refund details and status tracking",
+    "dependencies": ["com.gradlemedium206.paymentgateway.entity.Payment"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "description": "Unique refund identifier"
+      },
+      {
+        "name": "payment",
+        "type": "Payment",
+        "description": "Associated payment entity"
+      },
+      {
+        "name": "amount",
+        "type": "BigDecimal",
+        "description": "Refund amount"
+      },
+      {
+        "name": "reason",
+        "type": "String",
+        "description": "Refund reason"
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "description": "Refund status"
+      },
+      {
+        "name": "requestedBy",
+        "type": "String",
+        "description": "User who requested refund"
+      },
+      {
+        "name": "processedBy",
+        "type": "String",
+        "description": "User who processed refund"
+      },
+      {
+        "name": "createdAt",
+        "type": "LocalDateTime",
+        "description": "Refund creation timestamp"
+      },
+      {
+        "name": "processedAt",
+        "type": "LocalDateTime",
+        "description": "Refund processing timestamp"
+      }
+    ],
+    "methods": [
+      {
+        "name": "process",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "processedBy",
+            "type": "String"
+          }
+        ],
+        "description": "Marks refund as processed"
+      }
+    ]
+  },
+  {
+    "name": "PaymentAudit",
+    "package": "com.gradlemedium206.paymentgateway.entity",
+    "type": "model",
+    "description": "Entity for storing payment audit trail and compliance information including all payment events and state changes",
+    "dependencies": ["com.gradlemedium206.paymentgateway.entity.Payment"],
+    "implements": [],
+    "extends": "",
+    "fields": [
+      {
+        "name": "id",
+        "type": "String",
+        "description": "Unique audit record identifier"
+      },
+      {
+        "name": "payment",
+        "type": "Payment",
+        "description": "Associated payment entity"
+      },
+      {
+        "name": "eventType",
+        "type": "String",
+        "description": "Type of audit event"
+      },
+      {
+        "name": "eventDescription",
+        "type": "String",
+        "description": "Detailed description of the event"
+      },
+      {
+        "name": "oldValue",
+        "type": "String",
+        "description": "Previous value before change"
+      },
+      {
+        "name": "newValue",
+        "type": "String",
+        "description": "New value after change"
+      },
+      {
+        "name": "userId",
+        "type": "String",
+        "description": "User who triggered the event"
+      },
+      {
+        "name": "ipAddress",
+        "type": "String",
+        "description": "IP address of the user"
+      },
+      {
+        "name": "timestamp",
+        "type": "LocalDateTime",
+        "description": "Event timestamp"
+      }
+    ],
+    "methods": [
+      {
+        "name": "create",
+        "returnType": "PaymentAudit",
+        "parameters": [
+          {
+            "name": "payment",
+            "type": "Payment"
+          },
+          {
+            "name": "eventType",
+            "type": "String"
+          },
+          {
+            "name": "description",
+            "type": "String"
+          }
+        ],
+        "description": "Creates new audit record"
+      }
+    ]
+  }
+]

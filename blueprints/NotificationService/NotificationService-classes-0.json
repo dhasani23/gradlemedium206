@@ -1,0 +1,597 @@
+[
+    {
+        "name": "Notification",
+        "package": "com.gradlemedium206.notification.model",
+        "type": "model",
+        "description": "Entity model representing a notification record including content, recipient, channel, and delivery status",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the notification"
+            },
+            {
+                "name": "recipientId",
+                "type": "String",
+                "description": "Identifier of the notification recipient"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Channel through which notification is sent (EMAIL, SMS, PUSH)"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Subject or title of the notification"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Content body of the notification"
+            },
+            {
+                "name": "status",
+                "type": "NotificationStatus",
+                "description": "Current status of the notification (PENDING, SENT, FAILED, DELIVERED)"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the notification was created"
+            },
+            {
+                "name": "sentAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the notification was sent"
+            },
+            {
+                "name": "deliveredAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the notification was delivered"
+            },
+            {
+                "name": "errorMessage",
+                "type": "String",
+                "description": "Error message if notification failed"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the notification ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the notification ID"
+            },
+            {
+                "name": "markAsSent",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Mark the notification as sent with current timestamp"
+            },
+            {
+                "name": "markAsDelivered",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Mark the notification as delivered with current timestamp"
+            },
+            {
+                "name": "markAsFailed",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "errorMessage",
+                        "type": "String"
+                    }
+                ],
+                "description": "Mark the notification as failed with error message"
+            }
+        ]
+    },
+    {
+        "name": "NotificationTemplate",
+        "package": "com.gradlemedium206.notification.model",
+        "type": "model",
+        "description": "Entity model representing notification templates including template content, variables, and channel-specific formatting",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the template"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the template"
+            },
+            {
+                "name": "channel",
+                "type": "NotificationChannel",
+                "description": "Channel for which this template is designed"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Template subject with variable placeholders"
+            },
+            {
+                "name": "content",
+                "type": "String",
+                "description": "Template content with variable placeholders"
+            },
+            {
+                "name": "variables",
+                "type": "Set<String>",
+                "description": "Set of variable names used in this template"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Whether the template is currently active"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the template was created"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the template ID"
+            },
+            {
+                "name": "processContent",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "variables",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Process template content by replacing variables with actual values"
+            },
+            {
+                "name": "addVariable",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "variableName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Add a variable to the template's variable set"
+            },
+            {
+                "name": "activate",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Activate the template"
+            }
+        ]
+    },
+    {
+        "name": "UserPreference",
+        "package": "com.gradlemedium206.notification.model",
+        "type": "model",
+        "description": "Entity model representing user notification preferences including channel preferences and frequency settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the preference record"
+            },
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "User identifier"
+            },
+            {
+                "name": "emailEnabled",
+                "type": "Boolean",
+                "description": "Whether email notifications are enabled"
+            },
+            {
+                "name": "smsEnabled",
+                "type": "Boolean",
+                "description": "Whether SMS notifications are enabled"
+            },
+            {
+                "name": "pushEnabled",
+                "type": "Boolean",
+                "description": "Whether push notifications are enabled"
+            },
+            {
+                "name": "frequency",
+                "type": "NotificationFrequency",
+                "description": "Preferred notification frequency (IMMEDIATE, DAILY, WEEKLY)"
+            },
+            {
+                "name": "quietHoursStart",
+                "type": "LocalTime",
+                "description": "Start time for quiet hours"
+            },
+            {
+                "name": "quietHoursEnd",
+                "type": "LocalTime",
+                "description": "End time for quiet hours"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the preference ID"
+            },
+            {
+                "name": "isChannelEnabled",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Check if a specific notification channel is enabled"
+            },
+            {
+                "name": "enableChannel",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Enable a specific notification channel"
+            },
+            {
+                "name": "isInQuietHours",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "currentTime",
+                        "type": "LocalTime"
+                    }
+                ],
+                "description": "Check if current time falls within quiet hours"
+            }
+        ]
+    },
+    {
+        "name": "NotificationRepository",
+        "package": "com.gradlemedium206.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for notification entity persistence including notification history and status tracking",
+        "dependencies": ["com.gradlemedium206.notification.model.Notification"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByRecipientId",
+                "returnType": "List<Notification>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find all notifications for a specific recipient"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Notification>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "NotificationStatus"
+                    }
+                ],
+                "description": "Find notifications by status"
+            },
+            {
+                "name": "findByCreatedAtBetween",
+                "returnType": "List<Notification>",
+                "parameters": [
+                    {
+                        "name": "startDate",
+                        "type": "LocalDateTime"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find notifications created within a date range"
+            },
+            {
+                "name": "countByChannelAndStatus",
+                "returnType": "Long",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    },
+                    {
+                        "name": "status",
+                        "type": "NotificationStatus"
+                    }
+                ],
+                "description": "Count notifications by channel and status"
+            }
+        ]
+    },
+    {
+        "name": "NotificationTemplateRepository",
+        "package": "com.gradlemedium206.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for notification template persistence including template versioning and management",
+        "dependencies": ["com.gradlemedium206.notification.model.NotificationTemplate"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find template by name"
+            },
+            {
+                "name": "findByChannelAndIsActiveTrue",
+                "returnType": "List<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Find active templates for a specific channel"
+            },
+            {
+                "name": "findActiveTemplates",
+                "returnType": "List<NotificationTemplate>",
+                "parameters": [],
+                "description": "Find all active templates"
+            }
+        ]
+    },
+    {
+        "name": "UserPreferenceRepository",
+        "package": "com.gradlemedium206.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for user notification preferences including channel and frequency preferences",
+        "dependencies": ["com.gradlemedium206.notification.model.UserPreference"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "Optional<UserPreference>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user preferences by user ID"
+            },
+            {
+                "name": "findUsersWithEmailEnabled",
+                "returnType": "List<UserPreference>",
+                "parameters": [],
+                "description": "Find all users with email notifications enabled"
+            },
+            {
+                "name": "findByFrequency",
+                "returnType": "List<UserPreference>",
+                "parameters": [
+                    {
+                        "name": "frequency",
+                        "type": "NotificationFrequency"
+                    }
+                ],
+                "description": "Find users by notification frequency preference"
+            }
+        ]
+    },
+    {
+        "name": "EmailTemplateRepository",
+        "package": "com.gradlemedium206.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for email template persistence including HTML and text template management",
+        "dependencies": ["com.gradlemedium206.notification.model.EmailTemplate"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByTemplateId",
+                "returnType": "Optional<EmailTemplate>",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find email template by base template ID"
+            },
+            {
+                "name": "findByFromAddress",
+                "returnType": "List<EmailTemplate>",
+                "parameters": [
+                    {
+                        "name": "fromAddress",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find email templates by sender address"
+            }
+        ]
+    },
+    {
+        "name": "SmsLogRepository",
+        "package": "com.gradlemedium206.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for SMS delivery log persistence including delivery status and error tracking",
+        "dependencies": ["com.gradlemedium206.notification.model.SmsLog"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByNotificationId",
+                "returnType": "List<SmsLog>",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find SMS logs by notification ID"
+            },
+            {
+                "name": "findByPhoneNumber",
+                "returnType": "List<SmsLog>",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find SMS logs by phone number"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<SmsLog>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "SmsStatus"
+                    }
+                ],
+                "description": "Find SMS logs by delivery status"
+            }
+        ]
+    },
+    {
+        "name": "DeviceTokenRepository",
+        "package": "com.gradlemedium206.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for device token management including push notification device registration",
+        "dependencies": ["com.gradlemedium206.notification.model.DeviceToken"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<DeviceToken>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find all device tokens for a user"
+            },
+            {
+                "name": "findByToken",
+                "returnType": "Optional<DeviceToken>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find device token by token value"
+            },
+            {
+                "name": "findByPlatformAndIsActiveTrue",
+                "returnType": "List<DeviceToken>",
+                "parameters": [
+                    {
+                        "name": "platform",
+                        "type": "DevicePlatform"
+                    }
+                ],
+                "description": "Find active device tokens by platform"
+            }
+        ]
+    },
+    {
+        "name": "ScheduledNotificationRepository",
+        "package": "com.gradlemedium206.notification.repository",
+        "type": "repository",
+        "description": "Repository interface for scheduled notification persistence including delayed and recurring notification management",
+        "dependencies": ["com.gradlemedium206.notification.model.ScheduledNotification"],
+        "implements": [],
+        "extends": "org.springframework.data.jpa.repository.JpaRepository",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByNotificationId",
+                "returnType": "Optional<ScheduledNotification>",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find scheduled notification by notification ID"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<ScheduledNotification>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "ScheduleStatus"
+                    }
+                ],
+                "description": "Find scheduled notifications by status"
+            },
+            {
+                "name": "findReadyToExecute",
+                "returnType": "List<ScheduledNotification>",
+                "parameters": [
+                    {
+                        "name": "currentTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Find notifications ready to be executed"
+            }
+        ]
+    }
+]

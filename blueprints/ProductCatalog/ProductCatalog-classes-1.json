@@ -1,0 +1,687 @@
+[
+    {
+        "name": "ProductRecommendation",
+        "package": "com.ecommerce.productcatalog.model",
+        "type": "model",
+        "description": "Product recommendation entity for storing product recommendation relationships",
+        "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.ecommerce.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "sourceProduct",
+                "type": "Product",
+                "description": "Product that triggers the recommendation"
+            },
+            {
+                "name": "recommendedProduct",
+                "type": "Product",
+                "description": "Product being recommended"
+            },
+            {
+                "name": "recommendationType",
+                "type": "String",
+                "description": "Type of recommendation (similar, complementary, etc.)"
+            },
+            {
+                "name": "score",
+                "type": "Double",
+                "description": "Recommendation score indicating relevance"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if this recommendation is active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getSourceProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get the source product"
+            },
+            {
+                "name": "setSourceProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "sourceProduct",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set the source product"
+            },
+            {
+                "name": "getRecommendedProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get the recommended product"
+            },
+            {
+                "name": "setRecommendedProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "recommendedProduct",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set the recommended product"
+            },
+            {
+                "name": "getScore",
+                "returnType": "Double",
+                "parameters": [],
+                "description": "Get the recommendation score"
+            },
+            {
+                "name": "setScore",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "score",
+                        "type": "Double"
+                    }
+                ],
+                "description": "Set the recommendation score"
+            }
+        ]
+    },
+    {
+        "name": "Product",
+        "package": "com.ecommerce.productcatalog.model",
+        "type": "model",
+        "description": "Core product entity representing a product in the catalog with all essential attributes",
+        "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Category", "com.ecommerce.productcatalog.model.ProductAttribute", "com.ecommerce.productcatalog.model.ProductImage"],
+        "implements": [],
+        "extends": "com.ecommerce.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the product"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Detailed description of the product"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock Keeping Unit identifier"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Base price of the product"
+            },
+            {
+                "name": "category",
+                "type": "Category",
+                "description": "Category to which the product belongs"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Brand name of the product"
+            },
+            {
+                "name": "weight",
+                "type": "Double",
+                "description": "Weight of the product"
+            },
+            {
+                "name": "dimensions",
+                "type": "String",
+                "description": "Dimensions of the product"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if the product is active"
+            },
+            {
+                "name": "featured",
+                "type": "boolean",
+                "description": "Flag indicating if the product is featured"
+            },
+            {
+                "name": "attributes",
+                "type": "List<ProductAttribute>",
+                "description": "List of product attributes"
+            },
+            {
+                "name": "images",
+                "type": "List<ProductImage>",
+                "description": "List of product images"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the product name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get the product price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set the product price"
+            },
+            {
+                "name": "getCategory",
+                "returnType": "Category",
+                "parameters": [],
+                "description": "Get the product category"
+            },
+            {
+                "name": "setCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Set the product category"
+            },
+            {
+                "name": "addAttribute",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attribute",
+                        "type": "ProductAttribute"
+                    }
+                ],
+                "description": "Add a product attribute"
+            },
+            {
+                "name": "addImage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "image",
+                        "type": "ProductImage"
+                    }
+                ],
+                "description": "Add a product image"
+            },
+            {
+                "name": "isActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if product is active"
+            },
+            {
+                "name": "isFeatured",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if product is featured"
+            }
+        ]
+    },
+    {
+        "name": "CategoryRepository",
+        "package": "com.ecommerce.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository interface for category data access operations",
+        "dependencies": ["com.ecommerce.productcatalog.model.Category", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByNameIgnoreCase",
+                "returnType": "Optional<Category>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find category by name ignoring case"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find all active categories"
+            },
+            {
+                "name": "findByParentCategoryIsNull",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find all root categories"
+            },
+            {
+                "name": "findByParentCategoryId",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find categories by parent category ID"
+            },
+            {
+                "name": "findByActiveTrueOrderBySortOrder",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find active categories ordered by sort order"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttributeRepository",
+        "package": "com.ecommerce.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository interface for product attribute data access operations",
+        "dependencies": ["com.ecommerce.productcatalog.model.ProductAttribute", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find attributes by product ID"
+            },
+            {
+                "name": "findByProductIdAndName",
+                "returnType": "Optional<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find attribute by product ID and name"
+            },
+            {
+                "name": "findByName",
+                "returnType": "List<ProductAttribute>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find attributes by name"
+            },
+            {
+                "name": "deleteByProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete all attributes for a product"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageRepository",
+        "package": "com.ecommerce.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository interface for product image data access operations",
+        "dependencies": ["com.ecommerce.productcatalog.model.ProductImage", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find images by product ID"
+            },
+            {
+                "name": "findByProductIdAndIsPrimaryTrue",
+                "returnType": "Optional<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find primary image for a product"
+            },
+            {
+                "name": "findByProductIdOrderBySortOrder",
+                "returnType": "List<ProductImage>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find images by product ID ordered by sort order"
+            },
+            {
+                "name": "deleteByProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete all images for a product"
+            }
+        ]
+    },
+    {
+        "name": "ProductReviewRepository",
+        "package": "com.ecommerce.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository interface for product review data access operations",
+        "dependencies": ["com.ecommerce.productcatalog.model.ProductReview", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductReview>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find reviews by product ID"
+            },
+            {
+                "name": "findByProductIdAndUserId",
+                "returnType": "Optional<ProductReview>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find review by product ID and user ID"
+            },
+            {
+                "name": "findByProductIdOrderByCreatedDateDesc",
+                "returnType": "List<ProductReview>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find reviews by product ID ordered by creation date descending"
+            },
+            {
+                "name": "countByProductId",
+                "returnType": "Long",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Count reviews for a product"
+            },
+            {
+                "name": "findAverageRatingByProductId",
+                "returnType": "Double",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Calculate average rating for a product"
+            }
+        ]
+    },
+    {
+        "name": "ProductVariationRepository",
+        "package": "com.ecommerce.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository interface for product variation data access operations",
+        "dependencies": ["com.ecommerce.productcatalog.model.ProductVariation", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByProductId",
+                "returnType": "List<ProductVariation>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find variations by product ID"
+            },
+            {
+                "name": "findByProductIdAndActiveTrue",
+                "returnType": "List<ProductVariation>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find active variations by product ID"
+            },
+            {
+                "name": "findByVariationType",
+                "returnType": "List<ProductVariation>",
+                "parameters": [
+                    {
+                        "name": "variationType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find variations by type"
+            },
+            {
+                "name": "findBySku",
+                "returnType": "Optional<ProductVariation>",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find variation by SKU"
+            }
+        ]
+    },
+    {
+        "name": "ProductRecommendationRepository",
+        "package": "com.ecommerce.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository interface for product recommendation data access operations",
+        "dependencies": ["com.ecommerce.productcatalog.model.ProductRecommendation", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findBySourceProductId",
+                "returnType": "List<ProductRecommendation>",
+                "parameters": [
+                    {
+                        "name": "sourceProductId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find recommendations by source product ID"
+            },
+            {
+                "name": "findBySourceProductIdAndActiveTrue",
+                "returnType": "List<ProductRecommendation>",
+                "parameters": [
+                    {
+                        "name": "sourceProductId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find active recommendations by source product ID"
+            },
+            {
+                "name": "findBySourceProductIdAndRecommendationType",
+                "returnType": "List<ProductRecommendation>",
+                "parameters": [
+                    {
+                        "name": "sourceProductId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "recommendationType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find recommendations by source product ID and type"
+            },
+            {
+                "name": "findBySourceProductIdOrderByScoreDesc",
+                "returnType": "List<ProductRecommendation>",
+                "parameters": [
+                    {
+                        "name": "sourceProductId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find recommendations ordered by score descending"
+            }
+        ]
+    },
+    {
+        "name": "ProductRepository",
+        "package": "com.ecommerce.productcatalog.repository",
+        "type": "repository",
+        "description": "JPA repository interface for product data access operations",
+        "dependencies": ["com.ecommerce.productcatalog.model.Product", "org.springframework.data.jpa.repository.JpaRepository"],
+        "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByNameContainingIgnoreCase",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by name containing given text"
+            },
+            {
+                "name": "findByCategoryId",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Find products by category ID"
+            },
+            {
+                "name": "findByActiveTrue",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Find all active products"
+            },
+            {
+                "name": "findByFeaturedTrue",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Find all featured products"
+            },
+            {
+                "name": "findByPriceBetween",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Find products within price range"
+            },
+            {
+                "name": "findBySku",
+                "returnType": "Optional<Product>",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find product by SKU"
+            },
+            {
+                "name": "findByBrandIgnoreCase",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "brand",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by brand"
+            }
+        ]
+    }
+]

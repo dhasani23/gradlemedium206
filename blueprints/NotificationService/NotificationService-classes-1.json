@@ -1,0 +1,616 @@
+[
+    {
+        "name": "EmailService",
+        "package": "com.gradlemedium206.notification.service",
+        "type": "service",
+        "description": "Service for handling email notifications including template processing, SMTP configuration, and delivery tracking",
+        "dependencies": ["com.gradlemedium206.notification.repository.EmailTemplateRepository", "com.gradlemedium206.notification.config.EmailConfig"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "javaMailSender",
+                "type": "JavaMailSender",
+                "description": "Spring mail sender for sending emails"
+            },
+            {
+                "name": "emailTemplateRepository",
+                "type": "EmailTemplateRepository",
+                "description": "Repository for email templates"
+            },
+            {
+                "name": "templateEngine",
+                "type": "TemplateEngine",
+                "description": "Template engine for processing email content"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendEmail",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Send an email notification"
+            },
+            {
+                "name": "sendHtmlEmail",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "to",
+                        "type": "String"
+                    },
+                    {
+                        "name": "subject",
+                        "type": "String"
+                    },
+                    {
+                        "name": "htmlContent",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send HTML email"
+            },
+            {
+                "name": "sendTemplatedEmail",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "to",
+                        "type": "String"
+                    },
+                    {
+                        "name": "templateName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "variables",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Send email using a template"
+            },
+            {
+                "name": "validateEmailAddress",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate email address format"
+            }
+        ]
+    },
+    {
+        "name": "SmsService",
+        "package": "com.gradlemedium206.notification.service",
+        "type": "service",
+        "description": "Service for handling SMS notifications through Twilio integration including message formatting and delivery confirmation",
+        "dependencies": ["com.gradlemedium206.notification.config.TwilioConfig", "com.gradlemedium206.notification.repository.SmsLogRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "twilioConfig",
+                "type": "TwilioConfig",
+                "description": "Twilio configuration"
+            },
+            {
+                "name": "smsLogRepository",
+                "type": "SmsLogRepository",
+                "description": "Repository for SMS delivery logs"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendSms",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Send an SMS notification"
+            },
+            {
+                "name": "sendSmsToNumber",
+                "returnType": "SmsLog",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send SMS to a specific phone number"
+            },
+            {
+                "name": "checkDeliveryStatus",
+                "returnType": "SmsStatus",
+                "parameters": [
+                    {
+                        "name": "twilioMessageId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check SMS delivery status from Twilio"
+            },
+            {
+                "name": "validatePhoneNumber",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate phone number format"
+            }
+        ]
+    },
+    {
+        "name": "PushNotificationService",
+        "package": "com.gradlemedium206.notification.service",
+        "type": "service",
+        "description": "Service for handling push notifications through Firebase integration including device token management and message delivery",
+        "dependencies": ["com.gradlemedium206.notification.config.FirebaseConfig", "com.gradlemedium206.notification.repository.DeviceTokenRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "firebaseMessaging",
+                "type": "FirebaseMessaging",
+                "description": "Firebase messaging instance"
+            },
+            {
+                "name": "deviceTokenRepository",
+                "type": "DeviceTokenRepository",
+                "description": "Repository for device tokens"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendPushNotification",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Send push notification to user devices"
+            },
+            {
+                "name": "sendToDevice",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "deviceToken",
+                        "type": "String"
+                    },
+                    {
+                        "name": "title",
+                        "type": "String"
+                    },
+                    {
+                        "name": "body",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send push notification to specific device"
+            },
+            {
+                "name": "registerDeviceToken",
+                "returnType": "DeviceToken",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "token",
+                        "type": "String"
+                    },
+                    {
+                        "name": "platform",
+                        "type": "DevicePlatform"
+                    }
+                ],
+                "description": "Register a new device token for push notifications"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate device token with Firebase"
+            }
+        ]
+    },
+    {
+        "name": "TemplateService",
+        "package": "com.gradlemedium206.notification.service",
+        "type": "service",
+        "description": "Service for managing notification templates including creation, modification, and template variable substitution",
+        "dependencies": ["com.gradlemedium206.notification.repository.NotificationTemplateRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "templateRepository",
+                "type": "NotificationTemplateRepository",
+                "description": "Repository for notification templates"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createTemplate",
+                "returnType": "NotificationTemplate",
+                "parameters": [
+                    {
+                        "name": "templateRequest",
+                        "type": "TemplateRequest"
+                    }
+                ],
+                "description": "Create a new notification template"
+            },
+            {
+                "name": "updateTemplate",
+                "returnType": "NotificationTemplate",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "templateRequest",
+                        "type": "TemplateRequest"
+                    }
+                ],
+                "description": "Update an existing template"
+            },
+            {
+                "name": "getTemplate",
+                "returnType": "Optional<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Get template by name and channel"
+            },
+            {
+                "name": "processTemplate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "NotificationTemplate"
+                    },
+                    {
+                        "name": "variables",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Process template content with variables"
+            }
+        ]
+    },
+    {
+        "name": "PreferenceService",
+        "package": "com.gradlemedium206.notification.service",
+        "type": "service",
+        "description": "Service for managing user notification preferences including channel preferences, frequency settings, and opt-out management",
+        "dependencies": ["com.gradlemedium206.notification.repository.UserPreferenceRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userPreferenceRepository",
+                "type": "UserPreferenceRepository",
+                "description": "Repository for user preferences"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUserPreferences",
+                "returnType": "Optional<UserPreference>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get user notification preferences"
+            },
+            {
+                "name": "updateUserPreferences",
+                "returnType": "UserPreference",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "preferences",
+                        "type": "UserPreferenceRequest"
+                    }
+                ],
+                "description": "Update user notification preferences"
+            },
+            {
+                "name": "createDefaultPreferences",
+                "returnType": "UserPreference",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create default preferences for a new user"
+            },
+            {
+                "name": "isNotificationAllowed",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "channel",
+                        "type": "NotificationChannel"
+                    }
+                ],
+                "description": "Check if notification is allowed for user and channel"
+            }
+        ]
+    },
+    {
+        "name": "NotificationScheduler",
+        "package": "com.gradlemedium206.notification.scheduler",
+        "type": "service",
+        "description": "Scheduler service for handling delayed and recurring notifications including batch processing and retry mechanisms",
+        "dependencies": ["com.gradlemedium206.notification.service.NotificationService", "com.gradlemedium206.notification.repository.ScheduledNotificationRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for sending notifications"
+            },
+            {
+                "name": "scheduledNotificationRepository",
+                "type": "ScheduledNotificationRepository",
+                "description": "Repository for scheduled notifications"
+            },
+            {
+                "name": "batchSize",
+                "type": "Integer",
+                "description": "Size of notification batches to process"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processScheduledNotifications",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Process scheduled notifications that are ready to be sent"
+            },
+            {
+                "name": "scheduleNotification",
+                "returnType": "ScheduledNotification",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    },
+                    {
+                        "name": "scheduledTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Schedule a notification for future delivery"
+            },
+            {
+                "name": "scheduleRecurringNotification",
+                "returnType": "ScheduledNotification",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    },
+                    {
+                        "name": "cronExpression",
+                        "type": "String"
+                    }
+                ],
+                "description": "Schedule a recurring notification with cron expression"
+            },
+            {
+                "name": "cancelScheduledNotification",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancel a scheduled notification"
+            }
+        ]
+    },
+    {
+        "name": "NotificationService",
+        "package": "com.gradlemedium206.notification.service",
+        "type": "service",
+        "description": "Core service for managing notification operations including sending, scheduling, and tracking notifications across multiple channels",
+        "dependencies": ["com.gradlemedium206.notification.service.EmailService", "com.gradlemedium206.notification.service.SmsService", "com.gradlemedium206.notification.service.PushNotificationService", "com.gradlemedium206.notification.repository.NotificationRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "emailService",
+                "type": "EmailService",
+                "description": "Service for email notifications"
+            },
+            {
+                "name": "smsService",
+                "type": "SmsService",
+                "description": "Service for SMS notifications"
+            },
+            {
+                "name": "pushNotificationService",
+                "type": "PushNotificationService",
+                "description": "Service for push notifications"
+            },
+            {
+                "name": "notificationRepository",
+                "type": "NotificationRepository",
+                "description": "Repository for notification persistence"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "Notification",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send a notification through appropriate channel"
+            },
+            {
+                "name": "sendBatchNotifications",
+                "returnType": "List<Notification>",
+                "parameters": [
+                    {
+                        "name": "requests",
+                        "type": "List<NotificationRequest>"
+                    }
+                ],
+                "description": "Send multiple notifications in batch"
+            },
+            {
+                "name": "getNotificationById",
+                "returnType": "Optional<Notification>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retrieve notification by ID"
+            },
+            {
+                "name": "retryFailedNotification",
+                "returnType": "Boolean",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Retry a failed notification"
+            }
+        ]
+    },
+    {
+        "name": "NotificationController",
+        "package": "com.gradlemedium206.notification.controller",
+        "type": "controller",
+        "description": "REST controller for notification operations including sending notifications, managing templates, and retrieving notification status",
+        "dependencies": ["com.gradlemedium206.notification.service.NotificationService", "com.gradlemedium206.notification.service.TemplateService", "com.gradlemedium206.notification.service.PreferenceService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for notification operations"
+            },
+            {
+                "name": "templateService",
+                "type": "TemplateService",
+                "description": "Service for template management"
+            },
+            {
+                "name": "preferenceService",
+                "type": "PreferenceService",
+                "description": "Service for user preference management"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "ResponseEntity<NotificationResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "NotificationRequest"
+                    }
+                ],
+                "description": "Send an immediate notification"
+            },
+            {
+                "name": "scheduleNotification",
+                "returnType": "ResponseEntity<ScheduledNotificationResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "ScheduleNotificationRequest"
+                    }
+                ],
+                "description": "Schedule a notification for future delivery"
+            },
+            {
+                "name": "getNotificationStatus",
+                "returnType": "ResponseEntity<NotificationStatusResponse>",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get the status of a specific notification"
+            },
+            {
+                "name": "updateUserPreferences",
+                "returnType": "ResponseEntity<UserPreferenceResponse>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "preferences",
+                        "type": "UserPreferenceRequest"
+                    }
+                ],
+                "description": "Update user notification preferences"
+            }
+        ]
+    }
+]

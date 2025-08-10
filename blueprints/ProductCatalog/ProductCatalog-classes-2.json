@@ -1,0 +1,909 @@
+[
+    {
+        "name": "CategoryMapper",
+        "package": "com.ecommerce.productcatalog.service",
+        "type": "mapper",
+        "description": "Mapper service for converting between category entities and DTOs",
+        "dependencies": ["com.ecommerce.productcatalog.model.Category", "com.ecommerce.productcatalog.dto.CategoryDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDTO",
+                "returnType": "CategoryDTO",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Convert Category entity to CategoryDTO"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "categoryDTO",
+                        "type": "CategoryDTO"
+                    }
+                ],
+                "description": "Convert CategoryDTO to Category entity"
+            },
+            {
+                "name": "toDTOList",
+                "returnType": "List<CategoryDTO>",
+                "parameters": [
+                    {
+                        "name": "categories",
+                        "type": "List<Category>"
+                    }
+                ],
+                "description": "Convert list of Category entities to DTOs"
+            },
+            {
+                "name": "toEntityList",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "categoryDTOs",
+                        "type": "List<CategoryDTO>"
+                    }
+                ],
+                "description": "Convert list of CategoryDTOs to entities"
+            }
+        ]
+    },
+    {
+        "name": "ProductMapper",
+        "package": "com.ecommerce.productcatalog.service",
+        "type": "mapper",
+        "description": "Mapper service for converting between product entities and DTOs",
+        "dependencies": ["com.ecommerce.productcatalog.model.Product", "com.ecommerce.productcatalog.dto.ProductDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDTO",
+                "returnType": "ProductDTO",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Convert Product entity to ProductDTO"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "productDTO",
+                        "type": "ProductDTO"
+                    }
+                ],
+                "description": "Convert ProductDTO to Product entity"
+            },
+            {
+                "name": "toDTOList",
+                "returnType": "List<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<Product>"
+                    }
+                ],
+                "description": "Convert list of Product entities to DTOs"
+            },
+            {
+                "name": "updateEntityFromDTO",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    },
+                    {
+                        "name": "productDTO",
+                        "type": "ProductDTO"
+                    }
+                ],
+                "description": "Update Product entity from ProductDTO"
+            }
+        ]
+    },
+    {
+        "name": "ElasticsearchConfig",
+        "package": "com.ecommerce.productcatalog.config",
+        "type": "config",
+        "description": "Configuration class for Elasticsearch client and search settings",
+        "dependencies": ["org.elasticsearch.client.RestHighLevelClient"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "elasticsearchHost",
+                "type": "String",
+                "description": "Elasticsearch host configuration"
+            },
+            {
+                "name": "elasticsearchPort",
+                "type": "int",
+                "description": "Elasticsearch port configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "restHighLevelClient",
+                "returnType": "RestHighLevelClient",
+                "parameters": [],
+                "description": "Create and configure Elasticsearch REST client"
+            },
+            {
+                "name": "elasticsearchTemplate",
+                "returnType": "ElasticsearchTemplate",
+                "parameters": [
+                    {
+                        "name": "client",
+                        "type": "RestHighLevelClient"
+                    }
+                ],
+                "description": "Create Elasticsearch template"
+            },
+            {
+                "name": "createIndexIfNotExists",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "indexName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create Elasticsearch index if it doesn't exist"
+            }
+        ]
+    },
+    {
+        "name": "ProductCatalogConfig",
+        "package": "com.ecommerce.productcatalog.config",
+        "type": "config",
+        "description": "Configuration class for product catalog module settings and beans",
+        "dependencies": ["org.elasticsearch.client.RestHighLevelClient", "org.springframework.cache.CacheManager"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cacheNames",
+                "type": "String[]",
+                "description": "Names of caches used in the module"
+            }
+        ],
+        "methods": [
+            {
+                "name": "cacheManager",
+                "returnType": "CacheManager",
+                "parameters": [],
+                "description": "Configure cache manager for product catalog"
+            },
+            {
+                "name": "productCacheConfiguration",
+                "returnType": "CacheConfiguration",
+                "parameters": [],
+                "description": "Configure product cache settings"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Configure task executor for async operations"
+            },
+            {
+                "name": "initializeProductIndex",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Initialize product search index on startup"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchService",
+        "package": "com.ecommerce.productcatalog.service",
+        "type": "service",
+        "description": "Product search service providing Elasticsearch-based search functionality",
+        "dependencies": ["org.elasticsearch.client.RestHighLevelClient", "com.ecommerce.productcatalog.repository.ProductRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "elasticsearchClient",
+                "type": "RestHighLevelClient",
+                "description": "Elasticsearch client for search operations"
+            },
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Product repository for data access"
+            },
+            {
+                "name": "productIndex",
+                "type": "String",
+                "description": "Elasticsearch index name for products"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "ProductSearchDTO",
+                "parameters": [
+                    {
+                        "name": "searchRequest",
+                        "type": "ProductSearchDTO"
+                    }
+                ],
+                "description": "Search products using Elasticsearch"
+            },
+            {
+                "name": "indexProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Index a product in Elasticsearch"
+            },
+            {
+                "name": "removeProductFromIndex",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove product from Elasticsearch index"
+            },
+            {
+                "name": "updateProductInIndex",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Update product in Elasticsearch index"
+            },
+            {
+                "name": "reindexAllProducts",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Reindex all products in Elasticsearch"
+            },
+            {
+                "name": "suggestProducts",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product suggestions for autocomplete"
+            }
+        ]
+    },
+    {
+        "name": "ProductRecommendationService",
+        "package": "com.ecommerce.productcatalog.service",
+        "type": "service",
+        "description": "Product recommendation service providing intelligent product recommendations",
+        "dependencies": ["com.ecommerce.productcatalog.repository.ProductRecommendationRepository", "com.ecommerce.productcatalog.repository.ProductRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "recommendationRepository",
+                "type": "ProductRecommendationRepository",
+                "description": "Repository for product recommendations"
+            },
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Repository for products"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getRecommendations",
+                "returnType": "List<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get product recommendations for a given product"
+            },
+            {
+                "name": "getRecommendationsByType",
+                "returnType": "List<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "recommendationType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get recommendations by type"
+            },
+            {
+                "name": "generateRecommendations",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Generate recommendations for a product"
+            },
+            {
+                "name": "updateRecommendationScore",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "recommendationId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "newScore",
+                        "type": "Double"
+                    }
+                ],
+                "description": "Update recommendation score"
+            },
+            {
+                "name": "getPopularProducts",
+                "returnType": "List<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get popular products based on recommendations"
+            }
+        ]
+    },
+    {
+        "name": "CategoryService",
+        "package": "com.ecommerce.productcatalog.service",
+        "type": "service",
+        "description": "Category service providing business logic for category management operations",
+        "dependencies": ["com.ecommerce.productcatalog.repository.CategoryRepository", "com.ecommerce.productcatalog.service.CategoryMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryRepository",
+                "type": "CategoryRepository",
+                "description": "Repository for category data access"
+            },
+            {
+                "name": "categoryMapper",
+                "type": "CategoryMapper",
+                "description": "Mapper for category entity-DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllCategories",
+                "returnType": "List<CategoryDTO>",
+                "parameters": [],
+                "description": "Get all categories"
+            },
+            {
+                "name": "getActiveCategories",
+                "returnType": "List<CategoryDTO>",
+                "parameters": [],
+                "description": "Get all active categories"
+            },
+            {
+                "name": "getCategoryById",
+                "returnType": "CategoryDTO",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get category by ID"
+            },
+            {
+                "name": "createCategory",
+                "returnType": "CategoryDTO",
+                "parameters": [
+                    {
+                        "name": "categoryDTO",
+                        "type": "CategoryDTO"
+                    }
+                ],
+                "description": "Create a new category"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "CategoryDTO",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "categoryDTO",
+                        "type": "CategoryDTO"
+                    }
+                ],
+                "description": "Update an existing category"
+            },
+            {
+                "name": "deleteCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a category"
+            },
+            {
+                "name": "getRootCategories",
+                "returnType": "List<CategoryDTO>",
+                "parameters": [],
+                "description": "Get root categories"
+            },
+            {
+                "name": "getChildCategories",
+                "returnType": "List<CategoryDTO>",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get child categories for a parent"
+            }
+        ]
+    },
+    {
+        "name": "ProductService",
+        "package": "com.ecommerce.productcatalog.service",
+        "type": "service",
+        "description": "Core product service providing business logic for product operations",
+        "dependencies": ["com.ecommerce.productcatalog.repository.ProductRepository", "com.ecommerce.productcatalog.repository.ProductAttributeRepository", "com.ecommerce.productcatalog.repository.ProductImageRepository", "com.ecommerce.productcatalog.service.ProductSearchService", "com.ecommerce.productcatalog.service.ProductMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Repository for product data access"
+            },
+            {
+                "name": "productAttributeRepository",
+                "type": "ProductAttributeRepository",
+                "description": "Repository for product attributes"
+            },
+            {
+                "name": "productImageRepository",
+                "type": "ProductImageRepository",
+                "description": "Repository for product images"
+            },
+            {
+                "name": "productSearchService",
+                "type": "ProductSearchService",
+                "description": "Service for product search operations"
+            },
+            {
+                "name": "productMapper",
+                "type": "ProductMapper",
+                "description": "Mapper for product entity-DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllProducts",
+                "returnType": "List<ProductDTO>",
+                "parameters": [],
+                "description": "Get all products"
+            },
+            {
+                "name": "getActiveProducts",
+                "returnType": "List<ProductDTO>",
+                "parameters": [],
+                "description": "Get all active products"
+            },
+            {
+                "name": "getProductById",
+                "returnType": "ProductDTO",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get product by ID"
+            },
+            {
+                "name": "getProductBySku",
+                "returnType": "ProductDTO",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product by SKU"
+            },
+            {
+                "name": "createProduct",
+                "returnType": "ProductDTO",
+                "parameters": [
+                    {
+                        "name": "productDTO",
+                        "type": "ProductDTO"
+                    }
+                ],
+                "description": "Create a new product"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ProductDTO",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productDTO",
+                        "type": "ProductDTO"
+                    }
+                ],
+                "description": "Update an existing product"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a product"
+            },
+            {
+                "name": "getProductsByCategory",
+                "returnType": "List<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get products by category"
+            },
+            {
+                "name": "getFeaturedProducts",
+                "returnType": "List<ProductDTO>",
+                "parameters": [],
+                "description": "Get featured products"
+            },
+            {
+                "name": "searchProducts",
+                "returnType": "List<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "searchTerm",
+                        "type": "String"
+                    }
+                ],
+                "description": "Search products by name"
+            }
+        ]
+    },
+    {
+        "name": "CategoryController",
+        "package": "com.ecommerce.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for category-related API endpoints",
+        "dependencies": ["com.ecommerce.productcatalog.service.CategoryService", "com.ecommerce.productcatalog.dto.CategoryDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryService",
+                "type": "CategoryService",
+                "description": "Service for category operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllCategories",
+                "returnType": "ResponseEntity<List<CategoryDTO>>",
+                "parameters": [],
+                "description": "Get all categories endpoint"
+            },
+            {
+                "name": "getActiveCategories",
+                "returnType": "ResponseEntity<List<CategoryDTO>>",
+                "parameters": [],
+                "description": "Get active categories endpoint"
+            },
+            {
+                "name": "getCategoryById",
+                "returnType": "ResponseEntity<CategoryDTO>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get category by ID endpoint"
+            },
+            {
+                "name": "createCategory",
+                "returnType": "ResponseEntity<CategoryDTO>",
+                "parameters": [
+                    {
+                        "name": "categoryDTO",
+                        "type": "CategoryDTO"
+                    }
+                ],
+                "description": "Create category endpoint"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "ResponseEntity<CategoryDTO>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "categoryDTO",
+                        "type": "CategoryDTO"
+                    }
+                ],
+                "description": "Update category endpoint"
+            },
+            {
+                "name": "deleteCategory",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete category endpoint"
+            },
+            {
+                "name": "getRootCategories",
+                "returnType": "ResponseEntity<List<CategoryDTO>>",
+                "parameters": [],
+                "description": "Get root categories endpoint"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchController",
+        "package": "com.ecommerce.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for product search API endpoints",
+        "dependencies": ["com.ecommerce.productcatalog.service.ProductSearchService", "com.ecommerce.productcatalog.dto.ProductSearchDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productSearchService",
+                "type": "ProductSearchService",
+                "description": "Service for product search operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "ResponseEntity<ProductSearchDTO>",
+                "parameters": [
+                    {
+                        "name": "searchRequest",
+                        "type": "ProductSearchDTO"
+                    }
+                ],
+                "description": "Search products endpoint"
+            },
+            {
+                "name": "getProductSuggestions",
+                "returnType": "ResponseEntity<List<String>>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product suggestions for autocomplete"
+            },
+            {
+                "name": "reindexProducts",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [],
+                "description": "Reindex all products endpoint"
+            },
+            {
+                "name": "advancedSearch",
+                "returnType": "ResponseEntity<ProductSearchDTO>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    },
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Advanced product search with filters"
+            }
+        ]
+    },
+    {
+        "name": "ProductController",
+        "package": "com.ecommerce.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for product-related API endpoints",
+        "dependencies": ["com.ecommerce.productcatalog.service.ProductService", "com.ecommerce.productcatalog.dto.ProductDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Service for product operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getAllProducts",
+                "returnType": "ResponseEntity<List<ProductDTO>>",
+                "parameters": [],
+                "description": "Get all products endpoint"
+            },
+            {
+                "name": "getActiveProducts",
+                "returnType": "ResponseEntity<List<ProductDTO>>",
+                "parameters": [],
+                "description": "Get active products endpoint"
+            },
+            {
+                "name": "getProductById",
+                "returnType": "ResponseEntity<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get product by ID endpoint"
+            },
+            {
+                "name": "getProductBySku",
+                "returnType": "ResponseEntity<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "sku",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product by SKU endpoint"
+            },
+            {
+                "name": "createProduct",
+                "returnType": "ResponseEntity<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "productDTO",
+                        "type": "ProductDTO"
+                    }
+                ],
+                "description": "Create product endpoint"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ResponseEntity<ProductDTO>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "productDTO",
+                        "type": "ProductDTO"
+                    }
+                ],
+                "description": "Update product endpoint"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete product endpoint"
+            },
+            {
+                "name": "getProductsByCategory",
+                "returnType": "ResponseEntity<List<ProductDTO>>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get products by category endpoint"
+            },
+            {
+                "name": "getFeaturedProducts",
+                "returnType": "ResponseEntity<List<ProductDTO>>",
+                "parameters": [],
+                "description": "Get featured products endpoint"
+            },
+            {
+                "name": "searchProducts",
+                "returnType": "ResponseEntity<List<ProductDTO>>",
+                "parameters": [
+                    {
+                        "name": "searchTerm",
+                        "type": "String"
+                    }
+                ],
+                "description": "Search products endpoint"
+            }
+        ]
+    }
+]

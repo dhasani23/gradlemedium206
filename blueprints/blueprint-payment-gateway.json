@@ -1,0 +1,308 @@
+{
+  "module": "PaymentGateway",
+  "description": "Payment gateway integration module that handles all payment processing operations including multiple payment methods, transaction management, and financial reporting. This module integrates with various payment providers like Stripe and PayPal, manages secure payment processing, handles payment confirmations and failures, implements refund processing, maintains payment audit trails, and provides payment analytics. It ensures PCI compliance and secure handling of sensitive payment information using Spring Vault for credential management.",
+  "file_count": 28,
+  "module_path": "payment-gateway",
+  "internal_dependencies": ["Common", "UserManagement", "OrderProcessing"],
+  "external_dependencies": {
+    "spring-boot-starter-web": "2.0.0.RELEASE",
+    "spring-boot-starter-security": "2.0.0.RELEASE",
+    "stripe-java": "15.0.0",
+    "paypal-core": "1.7.0",
+    "spring-vault-core": "2.0.0.RELEASE"
+  },
+  "classes": [
+    {
+      "name": "PaymentController",
+      "package": "com.gradlemedium206.paymentgateway.controller",
+      "type": "controller",
+      "description": "REST controller that handles payment-related HTTP requests and coordinates payment operations",
+      "dependencies": ["com.gradlemedium206.paymentgateway.service.PaymentService", "com.gradlemedium206.paymentgateway.service.RefundService"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentService",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Core service that orchestrates payment processing operations across different payment providers",
+      "dependencies": ["com.gradlemedium206.paymentgateway.service.StripePaymentProvider", "com.gradlemedium206.paymentgateway.service.PayPalPaymentProvider", "com.gradlemedium206.paymentgateway.repository.PaymentRepository"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "StripePaymentProvider",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Implementation of payment provider interface for Stripe payment processing",
+      "dependencies": ["com.gradlemedium206.paymentgateway.config.StripeConfig", "com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+      "implements": ["com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+      "extends": ""
+    },
+    {
+      "name": "PayPalPaymentProvider",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Implementation of payment provider interface for PayPal payment processing",
+      "dependencies": ["com.gradlemedium206.paymentgateway.config.PayPalConfig", "com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+      "implements": ["com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+      "extends": ""
+    },
+    {
+      "name": "PaymentProvider",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "interface",
+      "description": "Interface defining common payment provider operations for different payment gateways",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "RefundService",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Service responsible for handling refund operations and refund processing workflows",
+      "dependencies": ["com.gradlemedium206.paymentgateway.repository.RefundRepository", "com.gradlemedium206.paymentgateway.service.PaymentProvider"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentValidationService",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Service for validating payment requests, card details, and payment business rules",
+      "dependencies": ["com.gradlemedium206.paymentgateway.util.PaymentValidator"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentAuditService",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Service for maintaining payment audit trails and compliance logging",
+      "dependencies": ["com.gradlemedium206.paymentgateway.repository.PaymentAuditRepository"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentNotificationService",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Service for handling payment notifications and webhooks from payment providers",
+      "dependencies": ["com.gradlemedium206.paymentgateway.service.PaymentService"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentAnalyticsService",
+      "package": "com.gradlemedium206.paymentgateway.service",
+      "type": "service",
+      "description": "Service for generating payment analytics, reports, and business intelligence",
+      "dependencies": ["com.gradlemedium206.paymentgateway.repository.PaymentRepository"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentRepository",
+      "package": "com.gradlemedium206.paymentgateway.repository",
+      "type": "repository",
+      "description": "Repository interface for payment entity database operations and queries",
+      "dependencies": ["com.gradlemedium206.paymentgateway.entity.Payment"],
+      "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+      "extends": ""
+    },
+    {
+      "name": "RefundRepository",
+      "package": "com.gradlemedium206.paymentgateway.repository",
+      "type": "repository",
+      "description": "Repository interface for refund entity database operations and queries",
+      "dependencies": ["com.gradlemedium206.paymentgateway.entity.Refund"],
+      "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+      "extends": ""
+    },
+    {
+      "name": "PaymentAuditRepository",
+      "package": "com.gradlemedium206.paymentgateway.repository",
+      "type": "repository",
+      "description": "Repository interface for payment audit entity database operations",
+      "dependencies": ["com.gradlemedium206.paymentgateway.entity.PaymentAudit"],
+      "implements": ["org.springframework.data.jpa.repository.JpaRepository"],
+      "extends": ""
+    },
+    {
+      "name": "Payment",
+      "package": "com.gradlemedium206.paymentgateway.entity",
+      "type": "model",
+      "description": "Entity representing a payment transaction with all relevant payment information",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "Refund",
+      "package": "com.gradlemedium206.paymentgateway.entity",
+      "type": "model",
+      "description": "Entity representing a refund transaction linked to original payment",
+      "dependencies": ["com.gradlemedium206.paymentgateway.entity.Payment"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentAudit",
+      "package": "com.gradlemedium206.paymentgateway.entity",
+      "type": "model",
+      "description": "Entity for storing payment audit trail and compliance information",
+      "dependencies": ["com.gradlemedium206.paymentgateway.entity.Payment"],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentRequest",
+      "package": "com.gradlemedium206.paymentgateway.dto",
+      "type": "model",
+      "description": "DTO for payment request data containing payment details and customer information",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentResponse",
+      "package": "com.gradlemedium206.paymentgateway.dto",
+      "type": "model",
+      "description": "DTO for payment response data containing transaction results and status",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "RefundRequest",
+      "package": "com.gradlemedium206.paymentgateway.dto",
+      "type": "model",
+      "description": "DTO for refund request data containing refund details and reason",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "RefundResponse",
+      "package": "com.gradlemedium206.paymentgateway.dto",
+      "type": "model",
+      "description": "DTO for refund response data containing refund results and status",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentStatus",
+      "package": "com.gradlemedium206.paymentgateway.enums",
+      "type": "enum",
+      "description": "Enumeration defining possible payment transaction statuses",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentMethod",
+      "package": "com.gradlemedium206.paymentgateway.enums",
+      "type": "enum",
+      "description": "Enumeration defining supported payment methods and types",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "StripeConfig",
+      "package": "com.gradlemedium206.paymentgateway.config",
+      "type": "configuration",
+      "description": "Configuration class for Stripe payment provider settings and credentials",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PayPalConfig",
+      "package": "com.gradlemedium206.paymentgateway.config",
+      "type": "configuration",
+      "description": "Configuration class for PayPal payment provider settings and credentials",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "VaultConfig",
+      "package": "com.gradlemedium206.paymentgateway.config",
+      "type": "configuration",
+      "description": "Configuration class for Spring Vault integration for secure credential management",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentValidator",
+      "package": "com.gradlemedium206.paymentgateway.util",
+      "type": "utility",
+      "description": "Utility class for payment validation logic and business rule checks",
+      "dependencies": [],
+      "implements": [],
+      "extends": ""
+    },
+    {
+      "name": "PaymentException",
+      "package": "com.gradlemedium206.paymentgateway.exception",
+      "type": "exception",
+      "description": "Custom exception class for payment-related errors and exceptional scenarios",
+      "dependencies": ["com.gradlemedium206.common.exception.BaseException"],
+      "implements": [],
+      "extends": "com.gradlemedium206.common.exception.BaseException"
+    },
+    {
+      "name": "PaymentExceptionHandler",
+      "package": "com.gradlemedium206.paymentgateway.exception",
+      "type": "handler",
+      "description": "Global exception handler for payment module exceptions and error responses",
+      "dependencies": ["com.gradlemedium206.paymentgateway.exception.PaymentException"],
+      "implements": [],
+      "extends": ""
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "payment-gateway/build.gradle",
+      "description": "Gradle build configuration file for the PaymentGateway module"
+    },
+    {
+      "path": "payment-gateway/src/main/resources/application-payment.properties",
+      "description": "Configuration properties for payment gateway settings and provider configurations"
+    }
+  ],
+  "generationOrder": [
+    "com.gradlemedium206.paymentgateway.enums.PaymentStatus",
+    "com.gradlemedium206.paymentgateway.enums.PaymentMethod",
+    "com.gradlemedium206.paymentgateway.exception.PaymentException",
+    "com.gradlemedium206.paymentgateway.dto.PaymentRequest",
+    "com.gradlemedium206.paymentgateway.dto.PaymentResponse",
+    "com.gradlemedium206.paymentgateway.dto.RefundRequest",
+    "com.gradlemedium206.paymentgateway.dto.RefundResponse",
+    "com.gradlemedium206.paymentgateway.entity.Payment",
+    "com.gradlemedium206.paymentgateway.entity.Refund",
+    "com.gradlemedium206.paymentgateway.entity.PaymentAudit",
+    "com.gradlemedium206.paymentgateway.util.PaymentValidator",
+    "com.gradlemedium206.paymentgateway.config.StripeConfig",
+    "com.gradlemedium206.paymentgateway.config.PayPalConfig",
+    "com.gradlemedium206.paymentgateway.config.VaultConfig",
+    "com.gradlemedium206.paymentgateway.repository.PaymentRepository",
+    "com.gradlemedium206.paymentgateway.repository.RefundRepository",
+    "com.gradlemedium206.paymentgateway.repository.PaymentAuditRepository",
+    "com.gradlemedium206.paymentgateway.service.PaymentProvider",
+    "com.gradlemedium206.paymentgateway.service.StripePaymentProvider",
+    "com.gradlemedium206.paymentgateway.service.PayPalPaymentProvider",
+    "com.gradlemedium206.paymentgateway.service.PaymentValidationService",
+    "com.gradlemedium206.paymentgateway.service.PaymentAuditService",
+    "com.gradlemedium206.paymentgateway.service.RefundService",
+    "com.gradlemedium206.paymentgateway.service.PaymentAnalyticsService",
+    "com.gradlemedium206.paymentgateway.service.PaymentNotificationService",
+    "com.gradlemedium206.paymentgateway.service.PaymentService",
+    "com.gradlemedium206.paymentgateway.exception.PaymentExceptionHandler",
+    "com.gradlemedium206.paymentgateway.controller.PaymentController"
+  ]
+}

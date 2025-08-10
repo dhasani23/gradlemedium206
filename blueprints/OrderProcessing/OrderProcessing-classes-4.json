@@ -1,0 +1,289 @@
+[
+    {
+        "name": "OrderController",
+        "package": "com.gradlemedium206.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller handling order-related HTTP requests",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderService", "com.gradlemedium206.orderprocessing.dto.OrderDTO", "com.gradlemedium206.orderprocessing.dto.OrderCreateRequest"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderService",
+                "type": "OrderService",
+                "description": "Service for order operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "ResponseEntity<OrderDTO>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "OrderCreateRequest"
+                    }
+                ],
+                "description": "Create a new order"
+            },
+            {
+                "name": "getOrderById",
+                "returnType": "ResponseEntity<OrderDTO>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get order by ID"
+            },
+            {
+                "name": "getOrdersByUserId",
+                "returnType": "ResponseEntity<List<OrderDTO>>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all orders for a specific user"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "ResponseEntity<OrderDTO>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Update order status"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "ResponseEntity<OrderDTO>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancel an order"
+            },
+            {
+                "name": "getOrderHistory",
+                "returnType": "ResponseEntity<List<OrderHistory>>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get order history"
+            },
+            {
+                "name": "getOrderTracking",
+                "returnType": "ResponseEntity<OrderTracking>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get order tracking information"
+            }
+        ]
+    },
+    {
+        "name": "CartController",
+        "package": "com.gradlemedium206.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller handling shopping cart HTTP requests",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.CartService", "com.gradlemedium206.orderprocessing.dto.CartDTO", "com.gradlemedium206.orderprocessing.dto.CartItemDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cartService",
+                "type": "CartService",
+                "description": "Service for cart operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCart",
+                "returnType": "ResponseEntity<CartDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get cart for user"
+            },
+            {
+                "name": "addItemToCart",
+                "returnType": "ResponseEntity<CartDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "item",
+                        "type": "CartItemDTO"
+                    }
+                ],
+                "description": "Add item to cart"
+            },
+            {
+                "name": "updateCartItem",
+                "returnType": "ResponseEntity<CartDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "itemId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update cart item quantity"
+            },
+            {
+                "name": "removeItemFromCart",
+                "returnType": "ResponseEntity<CartDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "itemId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove item from cart"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clear all items from cart"
+            },
+            {
+                "name": "checkout",
+                "returnType": "ResponseEntity<OrderDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Checkout cart and create order"
+            }
+        ]
+    },
+    {
+        "name": "ReturnController",
+        "package": "com.gradlemedium206.orderprocessing.controller",
+        "type": "controller",
+        "description": "REST controller handling return request HTTP requests",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.ReturnService", "com.gradlemedium206.orderprocessing.dto.ReturnRequestDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "returnService",
+                "type": "ReturnService",
+                "description": "Service for return operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createReturnRequest",
+                "returnType": "ResponseEntity<ReturnRequestDTO>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "ReturnRequestDTO"
+                    }
+                ],
+                "description": "Create a new return request"
+            },
+            {
+                "name": "getReturnRequestById",
+                "returnType": "ResponseEntity<ReturnRequestDTO>",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get return request by ID"
+            },
+            {
+                "name": "getReturnRequestsByOrderId",
+                "returnType": "ResponseEntity<List<ReturnRequestDTO>>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get return requests for a specific order"
+            },
+            {
+                "name": "approveReturnRequest",
+                "returnType": "ResponseEntity<ReturnRequestDTO>",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Approve a return request"
+            },
+            {
+                "name": "rejectReturnRequest",
+                "returnType": "ResponseEntity<ReturnRequestDTO>",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "reason",
+                        "type": "String"
+                    }
+                ],
+                "description": "Reject a return request"
+            },
+            {
+                "name": "processReturnRequest",
+                "returnType": "ResponseEntity<ReturnRequestDTO>",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Process a return request"
+            }
+        ]
+    }
+]

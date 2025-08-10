@@ -1,0 +1,892 @@
+[
+    {
+        "name": "CategoryDTO",
+        "package": "com.ecommerce.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for category information exchange",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the category"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the category"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Description of the category"
+            },
+            {
+                "name": "parentCategoryId",
+                "type": "Long",
+                "description": "ID of the parent category for hierarchical structure"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if the category is active"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Sort order for category display"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the category ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the category name"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttributeDTO",
+        "package": "com.ecommerce.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product attribute information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the product attribute"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the attribute"
+            },
+            {
+                "name": "value",
+                "type": "String",
+                "description": "Value of the attribute"
+            },
+            {
+                "name": "dataType",
+                "type": "String",
+                "description": "Data type of the attribute value"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the attribute ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the attribute ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the attribute name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the attribute name"
+            }
+        ]
+    },
+    {
+        "name": "ProductImageDTO",
+        "package": "com.ecommerce.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product image information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the product image"
+            },
+            {
+                "name": "url",
+                "type": "String",
+                "description": "URL of the product image"
+            },
+            {
+                "name": "altText",
+                "type": "String",
+                "description": "Alternative text for the image"
+            },
+            {
+                "name": "isPrimary",
+                "type": "boolean",
+                "description": "Flag indicating if this is the primary image"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Sort order for image display"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the image ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the image ID"
+            },
+            {
+                "name": "getUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the image URL"
+            },
+            {
+                "name": "setUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "url",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the image URL"
+            }
+        ]
+    },
+    {
+        "name": "ProductDTO",
+        "package": "com.ecommerce.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product information exchange between layers",
+        "dependencies": ["com.ecommerce.productcatalog.dto.CategoryDTO", "com.ecommerce.productcatalog.dto.ProductAttributeDTO", "com.ecommerce.productcatalog.dto.ProductImageDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Unique identifier for the product"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the product"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Detailed description of the product"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock Keeping Unit identifier"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Price of the product"
+            },
+            {
+                "name": "category",
+                "type": "CategoryDTO",
+                "description": "Category to which the product belongs"
+            },
+            {
+                "name": "attributes",
+                "type": "List<ProductAttributeDTO>",
+                "description": "List of product attributes"
+            },
+            {
+                "name": "images",
+                "type": "List<ProductImageDTO>",
+                "description": "List of product images"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if the product is active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the product ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the product name"
+            },
+            {
+                "name": "getPrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get the product price"
+            },
+            {
+                "name": "setPrice",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "price",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Set the product price"
+            }
+        ]
+    },
+    {
+        "name": "ProductSearchDTO",
+        "package": "com.ecommerce.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product search requests and responses",
+        "dependencies": ["com.ecommerce.productcatalog.dto.ProductDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "query",
+                "type": "String",
+                "description": "Search query string"
+            },
+            {
+                "name": "categoryId",
+                "type": "Long",
+                "description": "Category ID to filter search results"
+            },
+            {
+                "name": "minPrice",
+                "type": "BigDecimal",
+                "description": "Minimum price filter"
+            },
+            {
+                "name": "maxPrice",
+                "type": "BigDecimal",
+                "description": "Maximum price filter"
+            },
+            {
+                "name": "sortBy",
+                "type": "String",
+                "description": "Field to sort results by"
+            },
+            {
+                "name": "sortOrder",
+                "type": "String",
+                "description": "Sort order (ASC/DESC)"
+            },
+            {
+                "name": "page",
+                "type": "int",
+                "description": "Page number for pagination"
+            },
+            {
+                "name": "size",
+                "type": "int",
+                "description": "Number of results per page"
+            },
+            {
+                "name": "results",
+                "type": "List<ProductDTO>",
+                "description": "List of search results"
+            },
+            {
+                "name": "totalResults",
+                "type": "long",
+                "description": "Total number of results found"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getQuery",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the search query"
+            },
+            {
+                "name": "setQuery",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the search query"
+            },
+            {
+                "name": "getResults",
+                "returnType": "List<ProductDTO>",
+                "parameters": [],
+                "description": "Get search results"
+            },
+            {
+                "name": "setResults",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "results",
+                        "type": "List<ProductDTO>"
+                    }
+                ],
+                "description": "Set search results"
+            }
+        ]
+    },
+    {
+        "name": "Category",
+        "package": "com.ecommerce.productcatalog.model",
+        "type": "model",
+        "description": "Product category entity representing hierarchical product categorization",
+        "dependencies": ["com.ecommerce.common.model.BaseEntity"],
+        "implements": [],
+        "extends": "com.ecommerce.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the category"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Description of the category"
+            },
+            {
+                "name": "parentCategory",
+                "type": "Category",
+                "description": "Parent category for hierarchical structure"
+            },
+            {
+                "name": "childCategories",
+                "type": "List<Category>",
+                "description": "List of child categories"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if the category is active"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Sort order for category display"
+            },
+            {
+                "name": "imagePath",
+                "type": "String",
+                "description": "Path to category image"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the category name"
+            },
+            {
+                "name": "getParentCategory",
+                "returnType": "Category",
+                "parameters": [],
+                "description": "Get the parent category"
+            },
+            {
+                "name": "setParentCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "parentCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Set the parent category"
+            },
+            {
+                "name": "addChildCategory",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "childCategory",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Add a child category"
+            },
+            {
+                "name": "isActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if category is active"
+            }
+        ]
+    },
+    {
+        "name": "ProductAttribute",
+        "package": "com.ecommerce.productcatalog.model",
+        "type": "model",
+        "description": "Product attribute entity for storing dynamic product properties and specifications",
+        "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.ecommerce.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Product to which this attribute belongs"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Name of the attribute"
+            },
+            {
+                "name": "value",
+                "type": "String",
+                "description": "Value of the attribute"
+            },
+            {
+                "name": "dataType",
+                "type": "String",
+                "description": "Data type of the attribute value"
+            },
+            {
+                "name": "displayOrder",
+                "type": "Integer",
+                "description": "Display order of the attribute"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get the associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set the associated product"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the attribute name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the attribute name"
+            },
+            {
+                "name": "getValue",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the attribute value"
+            },
+            {
+                "name": "setValue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the attribute value"
+            }
+        ]
+    },
+    {
+        "name": "ProductImage",
+        "package": "com.ecommerce.productcatalog.model",
+        "type": "model",
+        "description": "Product image entity for storing product image information and metadata",
+        "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.ecommerce.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Product to which this image belongs"
+            },
+            {
+                "name": "url",
+                "type": "String",
+                "description": "URL of the product image"
+            },
+            {
+                "name": "altText",
+                "type": "String",
+                "description": "Alternative text for the image"
+            },
+            {
+                "name": "isPrimary",
+                "type": "boolean",
+                "description": "Flag indicating if this is the primary image"
+            },
+            {
+                "name": "sortOrder",
+                "type": "Integer",
+                "description": "Sort order for image display"
+            },
+            {
+                "name": "fileName",
+                "type": "String",
+                "description": "Original file name of the image"
+            },
+            {
+                "name": "fileSize",
+                "type": "Long",
+                "description": "Size of the image file in bytes"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get the associated product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set the associated product"
+            },
+            {
+                "name": "getUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the image URL"
+            },
+            {
+                "name": "setUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "url",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the image URL"
+            },
+            {
+                "name": "isPrimary",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if this is the primary image"
+            },
+            {
+                "name": "setPrimary",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "primary",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Set the primary flag"
+            }
+        ]
+    },
+    {
+        "name": "ProductReview",
+        "package": "com.ecommerce.productcatalog.model",
+        "type": "model",
+        "description": "Product review entity for storing customer reviews and ratings",
+        "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.ecommerce.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Product being reviewed"
+            },
+            {
+                "name": "userId",
+                "type": "Long",
+                "description": "ID of the user who wrote the review"
+            },
+            {
+                "name": "rating",
+                "type": "Integer",
+                "description": "Rating given by the user (1-5)"
+            },
+            {
+                "name": "title",
+                "type": "String",
+                "description": "Title of the review"
+            },
+            {
+                "name": "comment",
+                "type": "String",
+                "description": "Review comment text"
+            },
+            {
+                "name": "verified",
+                "type": "boolean",
+                "description": "Flag indicating if this is a verified purchase review"
+            },
+            {
+                "name": "helpful",
+                "type": "Integer",
+                "description": "Number of users who found this review helpful"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get the reviewed product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set the reviewed product"
+            },
+            {
+                "name": "getRating",
+                "returnType": "Integer",
+                "parameters": [],
+                "description": "Get the rating"
+            },
+            {
+                "name": "setRating",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "rating",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Set the rating"
+            },
+            {
+                "name": "incrementHelpful",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increment the helpful count"
+            }
+        ]
+    },
+    {
+        "name": "ProductVariation",
+        "package": "com.ecommerce.productcatalog.model",
+        "type": "model",
+        "description": "Product variation entity for handling product variants like size, color, etc.",
+        "dependencies": ["com.ecommerce.common.model.BaseEntity", "com.ecommerce.productcatalog.model.Product"],
+        "implements": [],
+        "extends": "com.ecommerce.common.model.BaseEntity",
+        "fields": [
+            {
+                "name": "product",
+                "type": "Product",
+                "description": "Parent product for this variation"
+            },
+            {
+                "name": "variationType",
+                "type": "String",
+                "description": "Type of variation (size, color, etc.)"
+            },
+            {
+                "name": "variationValue",
+                "type": "String",
+                "description": "Value of the variation"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "SKU specific to this variation"
+            },
+            {
+                "name": "priceAdjustment",
+                "type": "BigDecimal",
+                "description": "Price adjustment for this variation"
+            },
+            {
+                "name": "stockQuantity",
+                "type": "Integer",
+                "description": "Stock quantity for this variation"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Flag indicating if this variation is active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProduct",
+                "returnType": "Product",
+                "parameters": [],
+                "description": "Get the parent product"
+            },
+            {
+                "name": "setProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Set the parent product"
+            },
+            {
+                "name": "getVariationType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the variation type"
+            },
+            {
+                "name": "setVariationType",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "variationType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the variation type"
+            },
+            {
+                "name": "calculateFinalPrice",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "basePrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Calculate the final price with variation adjustment"
+            }
+        ]
+    }
+]

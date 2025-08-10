@@ -1,0 +1,177 @@
+{
+    "module": "Common",
+    "description": "Common utilities and shared components module that provides foundational classes, DTOs, enums, exceptions, and utility functions used across all other modules. This module contains shared data transfer objects, common validation annotations, utility classes for date/time handling, string manipulation, encryption helpers, and base exception classes. It serves as the foundation layer that other modules depend on for consistent data structures and utility functions.",
+    "file_count": 15,
+    "module_path": "common",
+    "internal_dependencies": [],
+    "external_dependencies": {
+        "spring-boot-starter": "2.0.0.RELEASE",
+        "spring-boot-starter-validation": "2.0.0.RELEASE",
+        "jackson-core": "2.9.0",
+        "slf4j-api": "1.7.25"
+    },
+    "classes": [
+        {
+            "name": "BaseEntity",
+            "package": "com.gradlemedium206.common.entity",
+            "type": "model",
+            "description": "Base entity class that provides common fields like id, createdAt, updatedAt for all database entities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseDto",
+            "package": "com.gradlemedium206.common.dto",
+            "type": "dto",
+            "description": "Base DTO class that provides common fields and validation annotations for all data transfer objects",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiResponse",
+            "package": "com.gradlemedium206.common.dto",
+            "type": "dto",
+            "description": "Generic API response wrapper that standardizes response format across all modules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PageRequest",
+            "package": "com.gradlemedium206.common.dto",
+            "type": "dto",
+            "description": "Pagination request DTO that standardizes pagination parameters across all modules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PageResponse",
+            "package": "com.gradlemedium206.common.dto",
+            "type": "dto",
+            "description": "Pagination response DTO that standardizes paginated response format across all modules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseException",
+            "package": "com.gradlemedium206.common.exception",
+            "type": "exception",
+            "description": "Base exception class that provides common exception handling structure for all custom exceptions",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "ValidationException",
+            "package": "com.gradlemedium206.common.exception",
+            "type": "exception",
+            "description": "Custom exception for validation errors with detailed field-level error information",
+            "dependencies": ["com.gradlemedium206.common.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.exception.BaseException"
+        },
+        {
+            "name": "ResourceNotFoundException",
+            "package": "com.gradlemedium206.common.exception",
+            "type": "exception",
+            "description": "Custom exception for resource not found scenarios with contextual information",
+            "dependencies": ["com.gradlemedium206.common.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.exception.BaseException"
+        },
+        {
+            "name": "BusinessException",
+            "package": "com.gradlemedium206.common.exception",
+            "type": "exception",
+            "description": "Custom exception for business logic violations with error codes and messages",
+            "dependencies": ["com.gradlemedium206.common.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium206.common.exception.BaseException"
+        },
+        {
+            "name": "Status",
+            "package": "com.gradlemedium206.common.enums",
+            "type": "enum",
+            "description": "Common status enumeration for active, inactive, deleted states used across entities",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ErrorCode",
+            "package": "com.gradlemedium206.common.enums",
+            "type": "enum",
+            "description": "Centralized error codes enumeration for consistent error handling across modules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DateTimeUtil",
+            "package": "com.gradlemedium206.common.util",
+            "type": "utility",
+            "description": "Utility class for date and time operations, formatting, parsing, and timezone handling",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StringUtil",
+            "package": "com.gradlemedium206.common.util",
+            "type": "utility",
+            "description": "Utility class for string manipulation, validation, formatting, and common string operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationUtil",
+            "package": "com.gradlemedium206.common.util",
+            "type": "utility",
+            "description": "Utility class for custom validation logic, email validation, phone validation, and business rule validation",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EncryptionUtil",
+            "package": "com.gradlemedium206.common.util",
+            "type": "utility",
+            "description": "Utility class for encryption, decryption, hashing, and security-related operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "common/build.gradle",
+            "description": "Gradle build configuration file for the Common module with dependencies and build settings"
+        },
+        {
+            "path": "common/src/main/resources/application-common.properties",
+            "description": "Common module specific configuration properties"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium206.common.enums.Status",
+        "com.gradlemedium206.common.enums.ErrorCode",
+        "com.gradlemedium206.common.exception.BaseException",
+        "com.gradlemedium206.common.exception.ValidationException",
+        "com.gradlemedium206.common.exception.ResourceNotFoundException",
+        "com.gradlemedium206.common.exception.BusinessException",
+        "com.gradlemedium206.common.entity.BaseEntity",
+        "com.gradlemedium206.common.dto.BaseDto",
+        "com.gradlemedium206.common.dto.ApiResponse",
+        "com.gradlemedium206.common.dto.PageRequest",
+        "com.gradlemedium206.common.dto.PageResponse",
+        "com.gradlemedium206.common.util.DateTimeUtil",
+        "com.gradlemedium206.common.util.StringUtil",
+        "com.gradlemedium206.common.util.ValidationUtil",
+        "com.gradlemedium206.common.util.EncryptionUtil"
+    ]
+}

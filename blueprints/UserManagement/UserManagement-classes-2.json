@@ -1,0 +1,726 @@
+[
+    {
+        "name": "LoginDTO",
+        "package": "com.gradlemedium206.usermanagement.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for user login requests",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username for login"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Password for login"
+            },
+            {
+                "name": "rememberMe",
+                "type": "boolean",
+                "description": "Whether to remember the user session"
+            }
+        ],
+        "methods": [
+            {
+                "name": "LoginDTO",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "LoginDTO",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    },
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with username and password"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set username"
+            },
+            {
+                "name": "getPassword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get password"
+            },
+            {
+                "name": "setPassword",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set password"
+            },
+            {
+                "name": "isRememberMe",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if remember me is enabled"
+            },
+            {
+                "name": "setRememberMe",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "rememberMe",
+                        "type": "boolean"
+                    }
+                ],
+                "description": "Set remember me flag"
+            }
+        ]
+    },
+    {
+        "name": "RegisterDTO",
+        "package": "com.gradlemedium206.usermanagement.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for user registration requests",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username for registration"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Email for registration"
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "description": "Password for registration"
+            },
+            {
+                "name": "confirmPassword",
+                "type": "String",
+                "description": "Password confirmation"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "User's first name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "User's last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "User's phone number"
+            }
+        ],
+        "methods": [
+            {
+                "name": "RegisterDTO",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set username"
+            },
+            {
+                "name": "getEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get email"
+            },
+            {
+                "name": "setEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set email"
+            },
+            {
+                "name": "getPassword",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get password"
+            },
+            {
+                "name": "setPassword",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set password"
+            },
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get full name"
+            },
+            {
+                "name": "isPasswordMatching",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if password and confirm password match"
+            }
+        ]
+    },
+    {
+        "name": "UserDTO",
+        "package": "com.gradlemedium206.usermanagement.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for user information in API responses and requests",
+        "dependencies": ["com.gradlemedium206.common.dto.BaseDTO"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.dto.BaseDTO",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "User ID"
+            },
+            {
+                "name": "username",
+                "type": "String",
+                "description": "Username"
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "description": "Email address"
+            },
+            {
+                "name": "firstName",
+                "type": "String",
+                "description": "First name"
+            },
+            {
+                "name": "lastName",
+                "type": "String",
+                "description": "Last name"
+            },
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "Phone number"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Whether user is enabled"
+            },
+            {
+                "name": "roles",
+                "type": "List<String>",
+                "description": "List of role names assigned to user"
+            },
+            {
+                "name": "lastLoginDate",
+                "type": "LocalDateTime",
+                "description": "Last login timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "UserDTO",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set user ID"
+            },
+            {
+                "name": "getUsername",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get username"
+            },
+            {
+                "name": "setUsername",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set username"
+            },
+            {
+                "name": "getFullName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get full name"
+            },
+            {
+                "name": "hasRole",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "roleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user has specific role"
+            }
+        ]
+    },
+    {
+        "name": "RoleDTO",
+        "package": "com.gradlemedium206.usermanagement.dto",
+        "type": "dto",
+        "description": "Data Transfer Object for role information in API responses and requests",
+        "dependencies": ["com.gradlemedium206.common.dto.BaseDTO"],
+        "implements": [],
+        "extends": "com.gradlemedium206.common.dto.BaseDTO",
+        "fields": [
+            {
+                "name": "id",
+                "type": "Long",
+                "description": "Role ID"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Role name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Role description"
+            },
+            {
+                "name": "permissions",
+                "type": "List<String>",
+                "description": "List of permission names assigned to role"
+            },
+            {
+                "name": "active",
+                "type": "boolean",
+                "description": "Whether role is active"
+            }
+        ],
+        "methods": [
+            {
+                "name": "RoleDTO",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "RoleDTO",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "description",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with name and description"
+            },
+            {
+                "name": "getId",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get role ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set role ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get role name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set role name"
+            },
+            {
+                "name": "hasPermission",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "permissionName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if role has specific permission"
+            }
+        ]
+    },
+    {
+        "name": "AuthController",
+        "package": "com.gradlemedium206.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling authentication-related HTTP requests including login and registration",
+        "dependencies": ["com.gradlemedium206.usermanagement.service.AuthenticationService", "com.gradlemedium206.usermanagement.dto.LoginDTO", "com.gradlemedium206.usermanagement.dto.RegisterDTO", "com.gradlemedium206.usermanagement.dto.UserDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "authenticationService",
+                "type": "AuthenticationService",
+                "description": "Service for authentication operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "login",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "loginDTO",
+                        "type": "LoginDTO"
+                    }
+                ],
+                "description": "Handle user login request"
+            },
+            {
+                "name": "register",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "registerDTO",
+                        "type": "RegisterDTO"
+                    }
+                ],
+                "description": "Handle user registration request"
+            },
+            {
+                "name": "logout",
+                "returnType": "ResponseEntity<Map<String, String>>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Handle user logout request"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Handle token refresh request"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "ResponseEntity<Map<String, Boolean>>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate JWT token"
+            }
+        ]
+    },
+    {
+        "name": "RoleController",
+        "package": "com.gradlemedium206.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling role and permission management HTTP requests",
+        "dependencies": ["com.gradlemedium206.usermanagement.service.RoleService", "com.gradlemedium206.usermanagement.dto.RoleDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "roleService",
+                "type": "RoleService",
+                "description": "Service for role operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createRole",
+                "returnType": "ResponseEntity<RoleDTO>",
+                "parameters": [
+                    {
+                        "name": "roleDTO",
+                        "type": "RoleDTO"
+                    }
+                ],
+                "description": "Create a new role"
+            },
+            {
+                "name": "updateRole",
+                "returnType": "ResponseEntity<RoleDTO>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleDTO",
+                        "type": "RoleDTO"
+                    }
+                ],
+                "description": "Update an existing role"
+            },
+            {
+                "name": "deleteRole",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a role"
+            },
+            {
+                "name": "getRole",
+                "returnType": "ResponseEntity<RoleDTO>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get role by ID"
+            },
+            {
+                "name": "getAllRoles",
+                "returnType": "ResponseEntity<List<RoleDTO>>",
+                "parameters": [],
+                "description": "Get all roles"
+            },
+            {
+                "name": "assignPermissionToRole",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assign permission to role"
+            },
+            {
+                "name": "removePermissionFromRole",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "permissionId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove permission from role"
+            }
+        ]
+    },
+    {
+        "name": "UserController",
+        "package": "com.gradlemedium206.usermanagement.controller",
+        "type": "controller",
+        "description": "REST controller handling user-related HTTP requests and responses",
+        "dependencies": ["com.gradlemedium206.usermanagement.service.UserService", "com.gradlemedium206.usermanagement.dto.UserDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userService",
+                "type": "UserService",
+                "description": "Service for user operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createUser",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Create a new user"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "userDTO",
+                        "type": "UserDTO"
+                    }
+                ],
+                "description": "Update an existing user"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Delete a user"
+            },
+            {
+                "name": "getUser",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get user by ID"
+            },
+            {
+                "name": "getAllUsers",
+                "returnType": "ResponseEntity<List<UserDTO>>",
+                "parameters": [],
+                "description": "Get all users"
+            },
+            {
+                "name": "assignRoleToUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Assign role to user"
+            },
+            {
+                "name": "removeRoleFromUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "roleId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove role from user"
+            },
+            {
+                "name": "getUserProfile",
+                "returnType": "ResponseEntity<UserDTO>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Get current user profile"
+            }
+        ]
+    }
+]

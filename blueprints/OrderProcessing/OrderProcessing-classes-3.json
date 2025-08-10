@@ -1,0 +1,742 @@
+[
+    {
+        "name": "OrderService",
+        "package": "com.gradlemedium206.orderprocessing.service",
+        "type": "service",
+        "description": "Service interface defining order management operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.dto.OrderDTO", "com.gradlemedium206.orderprocessing.dto.OrderCreateRequest", "com.gradlemedium206.orderprocessing.enums.OrderStatus"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "OrderCreateRequest"
+                    }
+                ],
+                "description": "Create a new order"
+            },
+            {
+                "name": "getOrderById",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get order by ID"
+            },
+            {
+                "name": "getOrdersByUserId",
+                "returnType": "List<OrderDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all orders for a specific user"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Update order status"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancel an order"
+            },
+            {
+                "name": "getOrderHistory",
+                "returnType": "List<OrderHistory>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get order history"
+            }
+        ]
+    },
+    {
+        "name": "CartService",
+        "package": "com.gradlemedium206.orderprocessing.service",
+        "type": "service",
+        "description": "Service interface defining shopping cart operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.dto.CartDTO", "com.gradlemedium206.orderprocessing.dto.CartItemDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "getCartByUserId",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get cart by user ID"
+            },
+            {
+                "name": "addItemToCart",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "item",
+                        "type": "CartItemDTO"
+                    }
+                ],
+                "description": "Add item to cart"
+            },
+            {
+                "name": "updateCartItem",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "itemId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update cart item quantity"
+            },
+            {
+                "name": "removeItemFromCart",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "itemId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove item from cart"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clear all items from cart"
+            },
+            {
+                "name": "convertCartToOrder",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Convert cart to order"
+            }
+        ]
+    },
+    {
+        "name": "ReturnService",
+        "package": "com.gradlemedium206.orderprocessing.service",
+        "type": "service",
+        "description": "Service interface defining return request operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.dto.ReturnRequestDTO"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "createReturnRequest",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "ReturnRequestDTO"
+                    }
+                ],
+                "description": "Create a new return request"
+            },
+            {
+                "name": "getReturnRequestById",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get return request by ID"
+            },
+            {
+                "name": "getReturnRequestsByOrderId",
+                "returnType": "List<ReturnRequestDTO>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get return requests for a specific order"
+            },
+            {
+                "name": "approveReturnRequest",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Approve a return request"
+            },
+            {
+                "name": "rejectReturnRequest",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "reason",
+                        "type": "String"
+                    }
+                ],
+                "description": "Reject a return request"
+            },
+            {
+                "name": "processReturnRequest",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Process a return request"
+            }
+        ]
+    },
+    {
+        "name": "OrderStateMachineService",
+        "package": "com.gradlemedium206.orderprocessing.service",
+        "type": "service",
+        "description": "Service interface for managing order state machine operations",
+        "dependencies": ["com.gradlemedium206.orderprocessing.enums.OrderStatus", "com.gradlemedium206.orderprocessing.enums.OrderEvent"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "processEvent",
+                "returnType": "OrderStatus",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "event",
+                        "type": "OrderEvent"
+                    }
+                ],
+                "description": "Process an order event and return new status"
+            },
+            {
+                "name": "canProcessEvent",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "currentStatus",
+                        "type": "OrderStatus"
+                    },
+                    {
+                        "name": "event",
+                        "type": "OrderEvent"
+                    }
+                ],
+                "description": "Check if an event can be processed from current status"
+            },
+            {
+                "name": "getValidTransitions",
+                "returnType": "List<OrderEvent>",
+                "parameters": [
+                    {
+                        "name": "currentStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Get all valid transitions from current status"
+            },
+            {
+                "name": "initializeStateMachine",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Initialize state machine for an order"
+            }
+        ]
+    },
+    {
+        "name": "OrderProcessingServiceImpl",
+        "package": "com.gradlemedium206.orderprocessing.service.impl",
+        "type": "service",
+        "description": "Implementation of OrderService interface providing order management functionality",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderService", "com.gradlemedium206.orderprocessing.repository.OrderRepository", "com.gradlemedium206.orderprocessing.repository.OrderItemRepository", "com.gradlemedium206.orderprocessing.service.OrderStateMachineService"],
+        "implements": ["com.gradlemedium206.orderprocessing.service.OrderService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Repository for order data access"
+            },
+            {
+                "name": "orderItemRepository",
+                "type": "OrderItemRepository",
+                "description": "Repository for order item data access"
+            },
+            {
+                "name": "orderStateMachineService",
+                "type": "OrderStateMachineService",
+                "description": "Service for order state machine operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "OrderCreateRequest"
+                    }
+                ],
+                "description": "Create a new order"
+            },
+            {
+                "name": "getOrderById",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get order by ID"
+            },
+            {
+                "name": "getOrdersByUserId",
+                "returnType": "List<OrderDTO>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get all orders for a specific user"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "status",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Update order status"
+            },
+            {
+                "name": "cancelOrder",
+                "returnType": "OrderDTO",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Cancel an order"
+            },
+            {
+                "name": "validateOrder",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "OrderCreateRequest"
+                    }
+                ],
+                "description": "Validate order request"
+            },
+            {
+                "name": "calculateOrderTotal",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "orderItems",
+                        "type": "List<OrderItemDTO>"
+                    }
+                ],
+                "description": "Calculate total order amount"
+            }
+        ]
+    },
+    {
+        "name": "CartServiceImpl",
+        "package": "com.gradlemedium206.orderprocessing.service.impl",
+        "type": "service",
+        "description": "Implementation of CartService interface providing shopping cart functionality",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.CartService", "com.gradlemedium206.orderprocessing.repository.CartRepository", "com.gradlemedium206.orderprocessing.repository.CartItemRepository"],
+        "implements": ["com.gradlemedium206.orderprocessing.service.CartService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cartRepository",
+                "type": "CartRepository",
+                "description": "Repository for cart data access"
+            },
+            {
+                "name": "cartItemRepository",
+                "type": "CartItemRepository",
+                "description": "Repository for cart item data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCartByUserId",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get cart by user ID"
+            },
+            {
+                "name": "addItemToCart",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "item",
+                        "type": "CartItemDTO"
+                    }
+                ],
+                "description": "Add item to cart"
+            },
+            {
+                "name": "updateCartItem",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "itemId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "Integer"
+                    }
+                ],
+                "description": "Update cart item quantity"
+            },
+            {
+                "name": "removeItemFromCart",
+                "returnType": "CartDTO",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "itemId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Remove item from cart"
+            },
+            {
+                "name": "clearCart",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Clear all items from cart"
+            },
+            {
+                "name": "createOrGetCart",
+                "returnType": "Cart",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Create or get existing cart for user"
+            },
+            {
+                "name": "calculateCartTotal",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "Cart"
+                    }
+                ],
+                "description": "Calculate total amount for cart"
+            }
+        ]
+    },
+    {
+        "name": "ReturnServiceImpl",
+        "package": "com.gradlemedium206.orderprocessing.service.impl",
+        "type": "service",
+        "description": "Implementation of ReturnService interface providing return request functionality",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.ReturnService", "com.gradlemedium206.orderprocessing.repository.ReturnRequestRepository", "com.gradlemedium206.orderprocessing.repository.OrderRepository"],
+        "implements": ["com.gradlemedium206.orderprocessing.service.ReturnService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "returnRequestRepository",
+                "type": "ReturnRequestRepository",
+                "description": "Repository for return request data access"
+            },
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Repository for order data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createReturnRequest",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "ReturnRequestDTO"
+                    }
+                ],
+                "description": "Create a new return request"
+            },
+            {
+                "name": "getReturnRequestById",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get return request by ID"
+            },
+            {
+                "name": "getReturnRequestsByOrderId",
+                "returnType": "List<ReturnRequestDTO>",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Get return requests for a specific order"
+            },
+            {
+                "name": "approveReturnRequest",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Approve a return request"
+            },
+            {
+                "name": "rejectReturnRequest",
+                "returnType": "ReturnRequestDTO",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "reason",
+                        "type": "String"
+                    }
+                ],
+                "description": "Reject a return request"
+            },
+            {
+                "name": "validateReturnRequest",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "ReturnRequestDTO"
+                    }
+                ],
+                "description": "Validate return request"
+            },
+            {
+                "name": "calculateRefundAmount",
+                "returnType": "BigDecimal",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Calculate refund amount for order"
+            }
+        ]
+    },
+    {
+        "name": "OrderStateMachineServiceImpl",
+        "package": "com.gradlemedium206.orderprocessing.service.impl",
+        "type": "service",
+        "description": "Implementation of OrderStateMachineService providing order state machine functionality",
+        "dependencies": ["com.gradlemedium206.orderprocessing.service.OrderStateMachineService", "com.gradlemedium206.orderprocessing.repository.OrderRepository"],
+        "implements": ["com.gradlemedium206.orderprocessing.service.OrderStateMachineService"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orderRepository",
+                "type": "OrderRepository",
+                "description": "Repository for order data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processEvent",
+                "returnType": "OrderStatus",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    },
+                    {
+                        "name": "event",
+                        "type": "OrderEvent"
+                    }
+                ],
+                "description": "Process an order event and return new status"
+            },
+            {
+                "name": "canProcessEvent",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "currentStatus",
+                        "type": "OrderStatus"
+                    },
+                    {
+                        "name": "event",
+                        "type": "OrderEvent"
+                    }
+                ],
+                "description": "Check if an event can be processed from current status"
+            },
+            {
+                "name": "getValidTransitions",
+                "returnType": "List<OrderEvent>",
+                "parameters": [
+                    {
+                        "name": "currentStatus",
+                        "type": "OrderStatus"
+                    }
+                ],
+                "description": "Get all valid transitions from current status"
+            },
+            {
+                "name": "initializeStateMachine",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Initialize state machine for an order"
+            },
+            {
+                "name": "validateTransition",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "fromStatus",
+                        "type": "OrderStatus"
+                    },
+                    {
+                        "name": "toStatus",
+                        "type": "OrderStatus"
+                    },
+                    {
+                        "name": "event",
+                        "type": "OrderEvent"
+                    }
+                ],
+                "description": "Validate state transition"
+            }
+        ]
+    }
+]
